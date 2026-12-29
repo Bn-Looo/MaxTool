@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "MaxTool.SteamDeckHost/0.5.9": {
+        "runtime": {
+          "MaxTool.SteamDeckHost.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "MaxTool.SteamDeckHost/0.5.9": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

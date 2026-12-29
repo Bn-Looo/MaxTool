@@ -1,0 +1,329 @@
+/* MaxTool 0.52 console surfaces. Reuse the existing wallpaper element and settings.
+   Painted alpha colors only: no new backdrop effects, assets, timers or whole-panel opacity. */
+body.mode-console {
+  --mt-glass-panel-hi: rgb(18 47 67 / .75);
+  --mt-glass-panel-lo: rgb(10 24 44 / .85);
+  --mt-glass-chrome: rgb(10 23 43 / .80);
+  --mt-glass-edge: rgb(155 193 221 / .24);
+  --mt-glass-rule: rgb(155 193 221 / .16);
+  --mt-glass-plain: rgb(11 29 47 / .88);
+  --mt-glass-hover: rgb(35 66 90 / .93);
+  --mt-glass-pressed: rgb(30 73 94 / .96);
+  --mt-glass-selected: rgb(30 71 92 / .97);
+  --mt-glass-selected-edge: #699caf;
+  --mt-glass-disabled: rgb(24 43 59 / .89);
+  --mt-glass-ink: #eaf4ff;
+  --mt-glass-muted: #bdd0e2;
+  --mt-glass-disabled-ink: #a5bacb;
+  --mt-glass-focus: #99e6ef;
+  --mt-glass-wall-alpha: .78;
+  --mt-glass-wall-wash: rgb(7 19 35 / .17);
+  --mt-glass-wall-floor: rgb(7 19 35 / .36);
+}
+body.mode-console[data-tone="light"] {
+  --mt-glass-panel-hi: rgb(239 250 255 / .80);
+  --mt-glass-panel-lo: rgb(218 238 247 / .88);
+  --mt-glass-chrome: rgb(229 241 251 / .83);
+  --mt-glass-edge: rgb(62 113 153 / .32);
+  --mt-glass-rule: rgb(62 113 153 / .20);
+  --mt-glass-plain: rgb(241 250 254 / .93);
+  --mt-glass-hover: rgb(219 240 249 / .95);
+  --mt-glass-pressed: rgb(189 226 241 / .97);
+  --mt-glass-selected: rgb(182 226 239 / .98);
+  --mt-glass-selected-edge: #43829d;
+  --mt-glass-disabled: rgb(223 234 241 / .94);
+  --mt-glass-ink: #162f47;
+  --mt-glass-muted: #35536d;
+  --mt-glass-disabled-ink: #4f6579;
+  --mt-glass-focus: #154f72;
+  --mt-glass-wall-alpha: .61;
+  --mt-glass-wall-wash: rgb(230 241 251 / .20);
+  --mt-glass-wall-floor: rgb(230 241 251 / .38);
+}
+/* The existing image stays in one spot; keep the original src, selection and storage untouched. */
+body.mode-console[data-theme] #ambientBackdrop .ambient-hero-img {
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+body.mode-console[data-theme].has-custom-wallpaper #ambientBackdrop .ambient-hero-img:not(.is-empty) {
+  opacity: var(--mt-glass-wall-alpha) !important;
+}
+body.mode-console #ambientBackdrop .ambient-hero-img.is-empty { visibility: hidden; }
+body.mode-console[data-theme].has-custom-wallpaper #ambientBackdrop .ambient-vignette {
+  background: linear-gradient(160deg, var(--mt-glass-wall-wash), var(--mt-glass-wall-floor)) !important;
+  filter: none !important;
+}
+body.mode-console #topBar,
+body.mode-console #mtSideRail,
+body.mode-console #gamepadLegend {
+  background: var(--mt-glass-chrome) !important;
+  border-color: var(--mt-glass-edge) !important;
+  box-shadow: none !important;
+}
+body.mode-console #mainView :is(.ac-home .ac-card, .hh-card, .bento-card, .opti-card,
+                               .cpu-card, .settings-pane-scroll .settings-pane, .egpu-card) {
+  --mt-text-primary: var(--mt-glass-ink);
+  --mt-text-strong: var(--mt-glass-ink);
+  --mt-text-secondary: var(--mt-glass-muted);
+  --mt-text-muted: var(--mt-glass-muted);
+  background: linear-gradient(155deg, var(--mt-glass-panel-hi), var(--mt-glass-panel-lo)) !important;
+  border-color: var(--mt-glass-edge) !important;
+  box-shadow: none !important;
+}
+body.mode-console #mainView .settings-disclosure-card {
+  background: linear-gradient(155deg, var(--mt-glass-panel-hi), var(--mt-glass-panel-lo)) !important;
+  border-color: var(--mt-glass-edge) !important;
+  box-shadow: none !important;
+}
+body.mode-console #mainView .ac-home :is(.ac-strip,.ac-monitor-bar,.monitor-strip),
+body.mode-console #mainView :is(.library-toolbar,.lib-list-row) {
+  background: var(--mt-glass-chrome) !important;
+  border-color: var(--mt-glass-rule) !important;
+  box-shadow: none !important;
+}
+body.mode-console #mainView .ac-home .ac-strip-cell {
+  background: transparent !important;
+  border-color: var(--mt-glass-rule) !important;
+  box-shadow: none !important;
+}
+body.mode-console #mainView .ac-home .ac-card-head {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 3px !important;
+  color: var(--mt-glass-ink) !important;
+}
+body.mode-console #mainView .ac-home :is(.ac-card-title,.ac-card-head > span:first-child) {
+  font-family: inherit !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  color: var(--mt-glass-ink) !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+/* Shared states. Keep semantic warning/danger and status controls styled by their own classes. */
+body.mode-console :is(#topBar,#mtSideRail,#mainView) :is(
+  .tab-btn, .top-pill-btn, .extreme-clean-btn, .extreme-clean-gear, .sys-top-chip, .mt-rail-tool,
+  .sub-tab-btn, .seg-btn, .ac-seg-btn, .ac-fan-mode, .ac-curve-btn, .fan-curve-trigger, .pill-btn,
+  .step-btn, .ac-freq-btn, .mt-lib-manage, .lib-list-row, .btn
+):not(.danger,.btn-danger,.is-danger,.warning,.warn,.error,.live,[aria-invalid="true"]) {
+  background: var(--mt-glass-plain) !important;
+  color: var(--mt-glass-ink) !important;
+  border-color: var(--mt-glass-edge) !important;
+  box-shadow: none !important;
+}
+body.mode-console :is(#topBar,#mtSideRail,#mainView) :is(
+  .tab-btn,.top-pill-btn,.extreme-clean-btn,.extreme-clean-gear,.sys-top-chip,.mt-rail-tool,
+  .sub-tab-btn,.seg-btn,.ac-seg-btn,.ac-fan-mode,.ac-curve-btn,.fan-curve-trigger,.pill-btn,
+  .step-btn,.ac-freq-btn,.mt-lib-manage,.lib-list-row,.btn
+):not(.danger,.btn-danger,.is-danger,.warning,.warn,.error,.live,[aria-invalid="true"],[data-egpu-connection]):is(.active,.is-selected,[aria-pressed="true"],[aria-current="page"],[aria-selected="true"]):not(:disabled,[aria-disabled="true"],.is-disabled,.is-soft-disabled) {
+  background: var(--mt-glass-selected) !important;
+  border-color: var(--mt-glass-focus) !important;
+  color: var(--mt-glass-ink) !important;
+}
+@media (hover: hover) {
+  body.mode-console :is(#topBar,#mtSideRail,#mainView) :is(
+    .tab-btn,.top-pill-btn,.extreme-clean-btn,.extreme-clean-gear,.sys-top-chip,.mt-rail-tool,
+    .sub-tab-btn,.seg-btn,.ac-seg-btn,.ac-fan-mode,.ac-curve-btn,.fan-curve-trigger,.pill-btn,
+    .step-btn,.ac-freq-btn,.mt-lib-manage,.lib-list-row,.btn
+  ):not(.danger,.btn-danger,.is-danger,.warning,.warn,.error,.live,[aria-invalid="true"]):not(:disabled,[aria-disabled="true"],.is-disabled,.is-soft-disabled):not(.active,.is-selected,[aria-current="page"],[aria-pressed="true"],[aria-selected="true"]):hover {
+    background: var(--mt-glass-hover) !important;
+    border-color: var(--mt-glass-selected-edge) !important;
+  }
+}
+body.mode-console :is(#topBar,#mtSideRail,#mainView) :is(
+  .tab-btn,.top-pill-btn,.extreme-clean-btn,.extreme-clean-gear,.sys-top-chip,.mt-rail-tool,
+  .sub-tab-btn,.seg-btn,.ac-seg-btn,.ac-fan-mode,.ac-curve-btn,.fan-curve-trigger,.pill-btn,
+  .step-btn,.ac-freq-btn,.mt-lib-manage,.lib-list-row,.btn
+):not(.danger,.btn-danger,.is-danger,.warning,.warn,.error,.live,[aria-invalid="true"]):not(:disabled,[aria-disabled="true"],.is-disabled,.is-soft-disabled):not(.active,.is-selected,[aria-current="page"],[aria-pressed="true"],[aria-selected="true"]):active {
+  background: var(--mt-glass-pressed) !important;
+  border-color: var(--mt-glass-selected-edge) !important;
+}
+body.mode-console :is(#topBar,#mtSideRail,#mainView) :is(
+  .tab-btn,.top-pill-btn,.extreme-clean-btn,.extreme-clean-gear,.sys-top-chip,.mt-rail-tool,
+  .sub-tab-btn,.seg-btn,.ac-seg-btn,.ac-fan-mode,.ac-curve-btn,.fan-curve-trigger,.pill-btn,
+  .step-btn,.ac-freq-btn,.mt-lib-manage,.lib-list-row,.btn
+):not(.danger,.btn-danger,.is-danger,.warning,.warn,.error,.live,[aria-invalid="true"]):is(:disabled,[aria-disabled="true"],.is-disabled,.is-soft-disabled) {
+  color: var(--mt-glass-disabled-ink) !important;
+  background: var(--mt-glass-disabled) !important;
+  border-color: var(--mt-glass-rule) !important;
+  opacity: 1 !important;
+}
+body.mode-console :is(#topBar,#mtSideRail,#mainView) :is(button,input,select,textarea,[tabindex]):focus-visible,
+body.mode-console :is(#topBar,#mtSideRail,#mainView) .gp-focused {
+  outline: 2px solid var(--mt-glass-focus) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+/* Readouts occupy their own wrap-safe track. Keep the one existing button; no duplicate native controls. */
+body.mode-console #appShell.mt-nav-top,
+body.mode-console #appShell:not(.mt-nav-top) {
+  grid-template-rows: auto minmax(0, 1fr) 28px !important;
+}
+body.mode-console #appShell.mt-nav-top #topBar {
+  grid-template-columns: max-content minmax(0, 1fr) max-content !important;
+  grid-template-rows: minmax(34px,auto) auto !important;
+  grid-template-areas: "leading tabs commands" "readouts readouts readouts" !important;
+  height: auto !important;
+  min-height: 42px !important;
+  overflow: visible !important;
+  padding: 2px 10px 4px !important;
+  gap: 1px 8px !important;
+}
+body.mode-console #appShell:not(.mt-nav-top) #topBar {
+  height: auto !important;
+  min-height: 42px !important;
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+  padding-block: 3px !important;
+}
+body.mode-console #appShell:not(.mt-nav-top) #topBar .mt-top-leading { display: none !important; }
+body.mode-console #appShell #topBar .mt-top-telemetry {
+  grid-area: readouts !important;
+  order: 1;
+  justify-self: end;
+  display: flex !important;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: visible !important;
+}
+body.mode-console #appShell #topBar .mt-top-telemetry :is(#topSysChip,#topApuChip) {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  min-inline-size: max-content;
+  max-inline-size: none !important;
+  overflow: visible !important;
+  padding: 4px 9px !important;
+}
+body.mode-console #appShell #topBar .mt-top-telemetry :is(#topSysLabel,#topApuLabel) {
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+body.mode-console #appShell.mt-nav-top #topBar .mt-rail-nav {
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+}
+body.mode-console #appShell.mt-nav-top #topBar .top-actions,
+body.mode-console #appShell:not(.mt-nav-top) #topBar .top-actions { flex-wrap: wrap !important; }
+@media (max-width: 1100px) {
+  body.mode-console:not([data-ui-fit="scaled"]) #appShell.mt-nav-top #topBar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(34px,auto) minmax(30px,auto) auto !important;
+    grid-template-areas: "leading commands" "tabs tabs" "readouts readouts" !important;
+  }
+}
+@media (max-width: 480px) {
+  body.mode-console #appShell.mt-nav-top #topBar .mt-top-leading,
+  body.mode-console #appShell.mt-nav-top #topBar .mt-rail-footer { flex-wrap: wrap; }
+  body.mode-console #appShell.mt-nav-top #topBar { padding-inline: 6px !important; }
+}
+/* Poster labels blend into the existing image. Keep foreground visible over bright covers. */
+body.mode-console #mainView .poster-card .poster-scrim {
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgb(7 13 25 / .30), transparent 22%, transparent 52%,
+    rgb(7 13 25 / .68) 70%, rgb(7 13 25 / .82) 84%, rgb(7 13 25 / .89) 100%) !important;
+}
+body.mode-console #mainView .poster-card .poster-bottom {
+  background: transparent !important;
+  box-shadow: none !important;
+  gap: 2px;
+}
+body.mode-console #mainView .poster-card .poster-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #f0f7ff !important;
+  text-shadow: 0 1px 1px rgb(0 0 0 / .72) !important;
+  font-weight: 600;
+  line-height: 1.24;
+}
+body.mode-console #mainView .poster-card .poster-sub {
+  color: #d3e1ef !important;
+  background: transparent !important;
+  text-shadow: 0 1px 1px rgb(0 0 0 / .72);
+  margin-block-start: 0;
+}
+@media (forced-colors: active) {
+  body.mode-console :is(#topBar,#mtSideRail,#mainView) :is(button,input,select,textarea,[tabindex]):focus-visible,
+  body.mode-console :is(#topBar,#mtSideRail,#mainView) .gp-focused { outline-color: Highlight !important; }
+  body.mode-console #mainView .poster-card :is(.poster-title,.poster-sub) {
+    color: CanvasText !important;
+    background: Canvas !important;
+    text-shadow: none !important;
+  }
+}
+
+/* Independent Appearance/Help keep the five primary navigation controls unchanged. */
+body.mode-console #topBar .mt-aux-top-btn svg { flex: 0 0 auto; }
+body.mode-console #topBar .mt-aux-top-btn { gap: 4px; }
+body.mode-console #mainView .mt-settings-single { display: flex !important; flex-direction: column; }
+body.mode-console #mainView :is(.mt-utility-head,.mt-inline-actions) { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+body.mode-console #mainView .mt-route-card { margin-block: 5px 9px; min-inline-size: 0; }
+body.mode-console #mainView .mt-quick-charge { margin-inline: 14px; }
+body.mode-console #mainView .ac-col-right > .mt-quick-charge {
+  margin: 0 !important; padding: 0 8px !important; flex: 0 0 auto; width: auto; gap: 0;
+}
+body.mode-console #mainView .ac-col-right > .mt-quick-charge > .hh-card-head { display:none; }
+body.mode-console #mainView .ac-col-right > .mt-quick-charge .cw-group { margin:0; }
+body.mode-console #mainView .ac-col-right > .mt-quick-charge .cw-charge-row { padding:4px 6px !important; }
+body.mode-console #mainView .ac-col-right > .mt-quick-charge .cw-row-sub { font-size:11px; line-height:1.2; }
+body.mode-console #mainView #mtWindowsPowerPane .oz-embed { display: block; }
+body.mode-console #mainView .mt-route-summary { cursor: pointer; padding: 6px; }
+body.mode-console #mainView .mt-game-primary { flex-wrap: wrap; }
+@media (max-width: 1160px) {
+  body.mode-console:not([data-ui-fit="scaled"]) #appShell.mt-nav-top #topBar {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+    grid-template-rows: minmax(34px,auto) minmax(30px,auto) auto !important;
+    grid-template-areas: "leading commands" "tabs tabs" "readouts readouts" !important;
+  }
+}
+@media (max-width: 720px) {
+  body.mode-console:not([data-ui-fit="scaled"]) #topBar .mt-aux-top-btn span { display: none; }
+  body.mode-console:not([data-ui-fit="scaled"]) #topBar .mt-aux-top-btn { min-width: 27px; min-height: 27px; }
+}
+@media (max-width: 480px) {
+  body.mode-console:not([data-ui-fit="scaled"]) #appShell.mt-nav-top #topBar {
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: repeat(4, minmax(25px,auto)) !important;
+    grid-template-areas: "leading" "commands" "tabs" "readouts" !important;
+  }
+}
+
+
+/* The console shell scales down its layout; keep header readouts and their focus targets readable
+   in viewport CSS pixels by compensating only that existing zoom, not by scaling the app again. */
+@media (max-width: 1050px), (max-height: 660px) {
+  body.mode-console[data-ui-fit="scaled"] #appShell #topBar .mt-top-telemetry {
+    gap: calc(4px / var(--max-ui-scale, 1));
+  }
+  body.mode-console[data-ui-fit="scaled"] #appShell #topBar .mt-top-telemetry :is(#topApuChip, #topSysChip) {
+    font-size: calc(12px / var(--max-ui-scale, 1)) !important;
+    line-height: 1.24 !important;
+    min-block-size: calc(27px / var(--max-ui-scale, 1));
+    padding: calc(4px / var(--max-ui-scale, 1)) calc(8px / var(--max-ui-scale, 1)) !important;
+  }
+}
+
+/* r32: opaque parameter rows on the upscaling page; muted text washed out over the wallpaper. */
+body.mode-console #mainView .tune-layout .cw-group {
+  background: linear-gradient(155deg, var(--mt-glass-panel-hi), var(--mt-glass-panel-lo)) !important;
+  border-color: var(--mt-glass-edge) !important;
+}
+body.mode-console #mainView .tune-layout .section-label { color: var(--mt-glass-muted) !important; font-size: 12.5px; }
+body.mode-console #mainView .tune-layout .cw-row-title { color: var(--mt-glass-ink) !important; font-size: 13px; }
+body.mode-console #mainView .tune-layout .cw-row-sub { color: var(--mt-glass-muted) !important; font-size: 12px; line-height: 1.35; }
+body.mode-console #mainView .tune-layout .opti-compat-note { color: var(--mt-glass-muted) !important; opacity: 1 !important; }

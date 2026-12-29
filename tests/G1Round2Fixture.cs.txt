@@ -1,0 +1,130 @@
+#nullable enable
+using System.Text.Json;
+using System.Diagnostics;
+
+internal static class G1Round2Proof
+{
+    static int passed;
+    public static void Check(string name,bool value)
+    { if(!value)throw new Exception("FAIL "+name);passed++;Console.WriteLine("PASS "+name); }
+    public static void Main(){Nvidia.Run();Rules.Run();Charge.Run();Power.Run();Admission.Run();Console.WriteLine("G1 APP PASS "+passed+"; native writes=0");}
+}
+internal class Nvidia
+{
+    // Production P0 observation and zero predicate; no device dependency.
+    @@p0@@
+    public static void Run(){
+        G1Round2Proof.Check("G01 no table refuses zero",!new P0OffsetObservation(false,0,0,0).ConfirmedStockOffsets);
+        G1Round2Proof.Check("G01 real nonzero voltage refuses zero",!new P0OffsetObservation(true,0,0,25000).ConfirmedStockOffsets);
+        G1Round2Proof.Check("G01 declared but absent data refuses",!new P0OffsetObservation(true,0,0,null,true).ConfirmedStockOffsets);
+        G1Round2Proof.Check("G01 explicit zero and legitimately undeclared",new P0OffsetObservation(true,0,0,0).ConfirmedStockOffsets && new P0OffsetObservation(true,0,0,null,false).ConfirmedStockOffsets);
+        G1Round2Proof.Check("G01 unknown graphic/memory never zero", !new P0OffsetObservation(true,null,0,null,false).ConfirmedStockOffsets && !new P0OffsetObservation(true,0,null,null,false).ConfirmedStockOffsets);
+    }
+}
+internal class Rules
+{
+    internal class ActionResultDto{public bool Ok;public int AffectedCount;public string Message="";}
+    internal class ProcessRuleEntry{public string ExeName="",Rule="";public bool EcoMode;}
+    internal record Cluster(ulong AffinityMask);
+    internal class Top{public int LogicalProcessors=8;public List<Cluster> Clusters=new(){new(15)};}
+    internal class HW{public Top Topology=new();}
+    readonly HW _hw=new();readonly object _lock=new();
+    readonly Dictionary<string,ProcessRuleEntry> _rules=new();
+    int saves;
+    static bool IsProtectedProcess(int p,string n)=>false;
+    (bool,string?) SaveRulesLocked(){saves++;return(true,null);}
+    class Bridge{public void OnRuleChanged(string n,string r,bool e){}}
+    Bridge? _bridge=null;
+    static class Win32Native{
+        public const uint HIGH_PRIORITY_CLASS=128, NORMAL_PRIORITY_CLASS=32, IDLE_PRIORITY_CLASS=64;
+        public static int writes;public static uint? lastPrio=99;public static ulong? lastMask;
+        public static (string Name,int Pid)[] processes=new[]{("fake.exe",12345)};
+        public static (string Name,int Pid)[] QueryAllProcesses()=>processes;
+        public static HashSet<int> denied=new();
+        public static (bool,string) SetAffinityAndPriority(int p,ulong? mask,uint? priority){
+            writes++;lastMask=mask;lastPrio=priority;
+            return denied.Contains(p)?(false,"无法打开进程句柄（错误码 5）"):(true,"");
+        }
+    }
+    @@rule@@
+    @@mask@@
+    public static void Run(){
+        var r=new Rules();
+        foreach(var bad in new[]{"优先 CCD1","优先小核限速","nonsense"})
+        {var result=r.ApplyRule("fake.exe",bad);
+         G1Round2Proof.Check("I04 no mask or unknown -> no save no priority write "+bad,!result.Ok && result.AffectedCount==0 && Win32Native.writes==0 && r.saves==0 && r._rules.Count==0);}
+        r._hw.Topology.Clusters.Add(new(0));G1Round2Proof.Check("I04 actual zero mask refuses",!r.ApplyRule("fake.exe","优先 CCD1").Ok);
+        r._hw.Topology.Clusters[1]=new(240);G1Round2Proof.Check("I04 valid CCD1 applies only affinity",r.ApplyRule("fake.exe","优先 CCD1").Ok && Win32Native.lastMask==240 && Win32Native.lastPrio==null && Win32Native.writes==1);
+        G1Round2Proof.Check("I04 high priority unchanged",r.ApplyRule("fake.exe","高优先级").Ok && Win32Native.lastPrio==128);
+        Win32Native.denied.Add(12345);
+        var denied=r.ApplyRule("fake.exe","优先 CCD1");
+        G1Round2Proof.Check("I04 permission denied: rule saved, zero instances confirmed, no priority write",
+            denied.Ok && denied.AffectedCount==0 && r._rules["fake.exe"].Rule=="优先 CCD1" &&
+            denied.Message.Contains("已保存") && denied.Message.Contains("已接受 0/1") &&
+            denied.Message.Contains("未确认生效") && denied.Message.Contains("错误码 5") && Win32Native.lastPrio==null);
+        Win32Native.processes=new[]{("fake.exe",12345),("fake.exe",12346)};
+        var partial=r.ApplyRule("fake.exe","优先 CCD1");
+        G1Round2Proof.Check("I04 partial permission denial counts only successful instances",
+            partial.Ok && partial.AffectedCount==1 && partial.Message.Contains("已接受 1/2") && partial.Message.Contains("另 1 个未确认生效"));
+        Win32Native.processes=Array.Empty<(string,int)>();int writesBefore=Win32Native.writes;
+        var absent=r.ApplyRule("fake.exe","优先 CCD1");
+        G1Round2Proof.Check("I04 no matching process preserves saved rule without claiming effect",
+            absent.Ok && absent.AffectedCount==0 && absent.Message.Contains("没有同名运行实例") && Win32Native.writes==writesBefore);
+    }
+}
+internal class Charge{
+    internal record BatteryChargeLimitStatus(bool Supported,string Backend,bool Enabled,int TargetPercent);
+    class Atk{public Queue<int?> reads=new();public int? ReadBatteryChargeLimit()=>reads.Dequeue();}
+    Atk? _asusControl=new();int writes;bool ack=true;
+    (bool Applied,int count) Apply(bool enabled,int n){writes++;return(ack,writes);}
+    @@charge@@
+    public static void Run(){
+        var s=new BatteryChargeLimitStatus(true,"asus_atkacpi",true,80);
+        var c=new Charge();
+        (bool,bool,bool) Confirm(int? initial,int? after){c._asusControl!.reads=new(new int?[]{initial,after});return c.RecoverOnWake(s,()=>true);}
+        G1Round2Proof.Check("H11 equal firmware value no write",Confirm(80,null)==(true,true,false) && c.writes==0);
+        G1Round2Proof.Check("H11 drift one reapply readback",Confirm(60,80)==(true,true,true) && c.writes==1);
+        G1Round2Proof.Check("H11 known mismatch is not successful recovery",Confirm(60,60)==(false,false,true) && c.writes==2);
+        G1Round2Proof.Check("H11 no firmware readback ack only",Confirm(null,null)==(true,false,true) && c.writes==3);
+        c.ack=false;G1Round2Proof.Check("H11 failed command",Confirm(60,80)==(false,false,true));
+        c._asusControl!.reads=new(new int?[]{60});int owner=0;
+        G1Round2Proof.Check("H11 generation changed before write",c.RecoverOnWake(s,()=>++owner==1)==(false,false,false) && c.writes==4);
+        G1Round2Proof.Check("H11 disabled stays no write",c.RecoverOnWake(s with{Enabled=false},()=>true)==(false,false,false) && c.writes==4);
+    }
+}
+internal class Power{
+    internal record AsusGpuApplyResult(bool Ok,bool Pending,string EffectiveMode,string? Next,string Message);
+    object _gate=new();bool _isAsusDevice=true,_atkAvailable=true,_supportsEco=true,_supportsUsbCDetect=true;
+    string _hardwareMode="standard",_pendingRebootMode="";const int DEVID_DGPU_DISABLE=1;
+    int observed;bool usb;int writes;
+    static string NormalizeGpuMode(string m)=>m;
+    bool ReadIsUsbCChargerLocked()=>usb;bool HasModeReadbackLocked(int id,int target)=>target==observed;
+    AsusGpuApplyResult ApplyGpuMode(string mode,bool ac,bool us){writes++;observed=mode=="eco"?1:0;return new(true,false,mode,null,"");}
+    @@power@@
+    public static void Run(){
+        var p=new Power();
+        G1Round2Proof.Check("ST01 equal AC duplicate no write",p.HandlePowerLineChanged(true,"optimized")?.Ok==true && p.writes==0);
+        G1Round2Proof.Check("ST01 repeated DC coalesces readback",p.HandlePowerLineChanged(false,"optimized")?.Ok==true && p.HandlePowerLineChanged(false,"optimized")?.Ok==true && p.writes==1);
+        int seq=0;G1Round2Proof.Check("ST01 stale callback before commit",p.HandlePowerLineChanged(true,"optimized",false,()=>++seq<3)==null && p.writes==1);
+        p.usb=true;G1Round2Proof.Check("ST01 USB-C keeps eco",p.HandlePowerLineChanged(true,"optimized",true)?.EffectiveMode=="eco" && p.writes==1);
+        p.usb=false;G1Round2Proof.Check("ST01 USB-C transition same AC updates once",p.HandlePowerLineChanged(true,"optimized",true)?.EffectiveMode=="standard" && p.writes==2);
+        p._pendingRebootMode="ultimate";G1Round2Proof.Check("ST01 pending manual MUX not overridden",p.HandlePowerLineChanged(false,"optimized")==null && p.writes==2);
+    }
+}
+internal class Admission{
+    object _pipeMutationGate=new(),_pipeStatusGate=new(),_hwLock=new();int dispatches;
+    object HandlePipeCommand(string l,bool p){dispatches++;return new{ok=true};}
+    @@dispatch@@
+    static bool Ok(object obj)=>JsonSerializer.SerializeToElement(obj).GetProperty("ok").GetBoolean();
+    static string Ticket(string op,long end)=>JsonSerializer.Serialize(new{op,requestDeadlineTick=end});
+    public static void Run(){
+        var a=new Admission();long fresh=Environment.TickCount64+60000;
+        G1Round2Proof.Check("ST08 expired transport never enters operation",!Ok(a.DispatchAdmitted(Ticket("set_fan",1),true,CancellationToken.None)) && a.dispatches==0);
+        G1Round2Proof.Check("ST08 cancelled transport never enters operation",!Ok(a.DispatchAdmitted(Ticket("set_fan",fresh),true,new CancellationToken(true))) && a.dispatches==0);
+        foreach(var item in new[]{(a._hwLock,"set_fan"),(a._pipeMutationGate,"set_fan"),(a._pipeStatusGate,"status")})
+        {using var acquired=new ManualResetEventSlim();using var release=new ManualResetEventSlim();var t=new Thread(()=>{lock(item.Item1){acquired.Set();release.Wait(5000);}});t.Start();
+         if(!acquired.Wait(2000))throw new Exception("fixture admission lock unavailable");
+         try{G1Round2Proof.Check("ST08 busy returns without dispatch",!Ok(a.DispatchAdmitted(Ticket(item.Item2,fresh),true,CancellationToken.None)) && a.dispatches==0);}finally{release.Set();t.Join();}}
+        G1Round2Proof.Check("ST08 healthy request executes once",Ok(a.DispatchAdmitted(Ticket("set_fan",fresh),true,CancellationToken.None)) && a.dispatches==1);
+    }
+}

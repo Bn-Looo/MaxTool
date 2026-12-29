@@ -1,0 +1,87 @@
+/* State color belongs to physical readiness: unplugged=gray, plugged+ready=green, plugged+issue=yellow. */
+body {
+  --mt-egpu-connected: #42dd9e;
+  --mt-egpu-disconnected: #8b9bb0;
+  --mt-egpu-pending: #ffcf73;
+  --mt-egpu-error: #ffcf73;
+}
+body[data-tone="light"] {
+  --mt-egpu-connected: #0a7352;
+  --mt-egpu-disconnected: #64748b;
+  --mt-egpu-pending: #b45309;
+  --mt-egpu-error: #b45309;
+}
+[data-egpu-connection] { --mt-egpu-dot: var(--mt-egpu-disconnected); }
+[data-egpu-connection="connected"] { --mt-egpu-dot: var(--mt-egpu-connected); }
+:is([data-egpu-connection="pending"],[data-egpu-connection="error"]) { --mt-egpu-dot: var(--mt-egpu-pending); }
+:is([data-egpu-connection="disconnected"],[data-egpu-connection="unknown"],[data-egpu-connection="probing"]) { --mt-egpu-dot: var(--mt-egpu-disconnected); }
+
+body #egpuBtn[data-egpu-connection="disconnected"],
+body #egpuBtn[data-egpu-connection="unknown"],
+body #egpuBtn[data-egpu-connection="probing"] {
+  color: var(--mt-text-muted) !important;
+  border-color: rgba(140, 165, 192, 0.24) !important;
+  background: rgba(16, 26, 40, 0.52) !important;
+}
+body[data-tone="light"] #egpuBtn[data-egpu-connection="disconnected"],
+body[data-tone="light"] #egpuBtn[data-egpu-connection="unknown"],
+body[data-tone="light"] #egpuBtn[data-egpu-connection="probing"] {
+  color: #5b6b7f !important;
+  border-color: rgba(100, 116, 139, 0.28) !important;
+  background: rgba(241, 245, 249, 0.85) !important;
+}
+body #egpuBtn[data-egpu-connection="connected"] {
+  color: #d9fff0 !important;
+  border-color: rgba(66, 221, 158, 0.48) !important;
+  background: rgba(18, 82, 60, 0.36) !important;
+}
+body[data-tone="light"] #egpuBtn[data-egpu-connection="connected"] {
+  color: #065f46 !important;
+  border-color: rgba(10, 115, 82, 0.42) !important;
+  background: rgba(209, 250, 229, 0.88) !important;
+}
+body #egpuBtn[data-egpu-connection="pending"],
+body #egpuBtn[data-egpu-connection="error"] {
+  color: #fff3d1 !important;
+  border-color: rgba(255, 207, 115, 0.52) !important;
+  background: rgba(92, 64, 14, 0.38) !important;
+}
+body[data-tone="light"] #egpuBtn[data-egpu-connection="pending"],
+body[data-tone="light"] #egpuBtn[data-egpu-connection="error"] {
+  color: #92400e !important;
+  border-color: rgba(180, 83, 9, 0.42) !important;
+  background: rgba(254, 243, 199, 0.9) !important;
+}
+
+body #egpuBtn[data-egpu-connection]::before,
+.mt-egpu-status[data-egpu-connection]::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--mt-egpu-dot) !important;
+  box-shadow: none !important;
+}
+:is(.mt-egpu-status, #egpuHeadState, #egpuCardBadge) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.3;
+  white-space: normal;
+  color: var(--mt-text-primary);
+}
+.mt-egpu-status[data-egpu-connection] { overflow-wrap: anywhere; }
+.qam-section-title .mt-egpu-status { font-size: 11px; font-weight: 600; }
+body .egpu-kv-row b[data-egpu-tone] { font-variant-numeric: tabular-nums; margin-inline-start:auto; text-align:right; }
+body .egpu-kv-row b[data-egpu-tone="connected"] { color:var(--mt-egpu-connected) !important; }
+body .egpu-kv-row b[data-egpu-tone="pending"] { color:var(--mt-egpu-pending) !important; }
+body .egpu-kv-row b[data-egpu-tone="error"] { color:var(--mt-egpu-error) !important; }
+body .egpu-kv-row b[data-egpu-tone="disconnected"] { color:var(--mt-egpu-disconnected) !important; }
+.egpu-kv-row b { max-inline-size: 69%; text-align: end; overflow-wrap: anywhere; }
+.egpu-title-row { flex-wrap: wrap; }
+@media (forced-colors: active) {
+  body #egpuBtn[data-egpu-connection]::before,
+  .mt-egpu-status[data-egpu-connection]::before { outline: 1px solid ButtonText; }
+}

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>MaxTool.Core</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>MaxTool.Core</RootNamespace>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Version>0.7.2</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="0.50.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="8.0.0" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- 安装器清单为固定版本摘要唯一来源；独立源码副本缺清单时仍可用官方可信摘要，否则拒绝自动安装。 -->
+  <ItemGroup Condition="Exists('..\..\..\打包\installer-manifest.json')">
+    <EmbeddedResource Include="..\..\..\打包\installer-manifest.json" LogicalName="MaxTool.ComponentPins" />
+  </ItemGroup>
+
+</Project>

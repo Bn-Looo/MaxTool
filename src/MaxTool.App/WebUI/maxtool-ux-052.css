@@ -1,0 +1,303 @@
+/* The same five controls move between two positions, without duplicate actions or a separate QAM layout. */
+body.mode-console #appShell.mt-nav-top {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: 42px minmax(0, 1fr) 28px !important;
+  grid-template-areas: "top" "main" "foot" !important;
+}
+body.mode-console #appShell.mt-nav-top > #mtSideRail { display: none !important; }
+body.mode-console #topBar .mt-top-leading {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+body.mode-console #appShell.mt-nav-top #topBar {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr) !important;
+  grid-template-areas: "leading tabs commands" !important;
+  gap: 8px !important;
+}
+body.mode-console #appShell.mt-nav-top .mt-top-leading { grid-area: leading !important; }
+body.mode-console #appShell.mt-nav-top #topBar .mt-rail-brand {
+  flex-direction: row;
+  gap: 5px;
+  border: 0;
+  width: auto;
+  padding: 0 !important;
+  -webkit-app-region: no-drag;
+}
+body.mode-console #appShell.mt-nav-top #topBar .brand-mark { width: 28px !important; height: 28px !important; border-radius: 7px !important; }
+body.mode-console #appShell.mt-nav-top #topBar .mt-rail-brand .brand-copy { align-items: flex-start; white-space: nowrap; }
+body.mode-console #appShell.mt-nav-top #topBar .mt-rail-footer {
+  flex-direction: row;
+  align-items: center;
+  width: auto;
+  padding: 0;
+  border: 0;
+  -webkit-app-region: no-drag;
+}
+body.mode-console #appShell.mt-nav-top .mt-rail-tool { padding: 4px 7px !important; }
+body.mode-console #appShell.mt-nav-top .mt-top-telemetry { overflow: hidden; }
+body.mode-console #appShell.mt-nav-top #controllerChip { display: none !important; }
+body.mode-console #appShell.mt-nav-top #topBar .mt-rail-nav {
+  grid-area: tabs !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(3px, 0.45vw, 8px) !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  -webkit-app-region: no-drag;
+}
+body.mode-console #appShell.mt-nav-top #topBar .mt-rail-nav .tab-btn {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 5px !important;
+  min-height: 30px;
+  padding: 4px 8px !important;
+  border-radius: 7px !important;
+  font-size: 11px !important;
+}
+body.mode-console #appShell.mt-nav-top #topBar .mt-rail-nav .tab-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+}
+body.mode-console #appShell.mt-nav-top #topBar .top-actions {
+  grid-area: commands !important;
+  justify-self: end !important;
+  flex-wrap: nowrap !important;
+}
+body.mode-console #topBar .mt-rail-nav .tab-btn[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+@media (max-width: 1460px) {
+  body.mode-console #appShell.mt-nav-top .mt-top-telemetry #topSysChip { display: none !important; }
+}
+@media (max-width: 1020px) {
+  body.mode-console #appShell.mt-nav-top .mt-top-telemetry #topApuChip { display: none !important; }
+}
+@media (max-width: 750px) {
+  body.mode-console #appShell.mt-nav-top {
+    grid-template-rows: 71px minmax(0, 1fr) 28px !important;
+  }
+  body.mode-console #appShell.mt-nav-top #topBar {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: 34px 34px !important;
+    grid-template-areas: "leading commands" "tabs tabs" !important;
+    height: 71px !important;
+    min-height: 71px !important;
+    padding: 0 6px !important;
+    gap: 0 5px !important;
+  }
+}
+@media (max-width: 479px) {
+  body.mode-console #appShell.mt-nav-top #topBar .brand-copy,
+  body.mode-console #appShell.mt-nav-top #topBar .mt-rail-bumper,
+  body.mode-console #appShell.mt-nav-top #topBar .mt-rail-nav .tab-btn svg { display: none !important; }
+  body.mode-console #appShell.mt-nav-top #topBar .mt-rail-nav .tab-btn { padding: 4px 5px !important; }
+  body.mode-console #appShell.mt-nav-top #topBar .top-actions { gap: 2px !important; }
+  body.mode-console #appShell.mt-nav-top #topBar .top-actions button { padding-inline: 4px !important; }
+  body.mode-console #appShell.mt-nav-top #topBar .top-actions :is(.theme-pill-btn, #btnOpenQam) span:not(.theme-dot) { display: none !important; }
+}
+body .ks-studio .ks-sides button[data-ks-side] {
+  background: var(--mt-bg-elevated) !important;
+  color: var(--mt-text-primary) !important;
+  border-color: var(--mt-border-strong) !important;
+}
+body .ks-studio .ks-sides button[data-ks-side][aria-pressed="true"] {
+  color: var(--mt-text-strong) !important;
+  background: var(--mt-accent-soft) !important;
+  border-color: var(--mt-accent) !important;
+  box-shadow: inset 0 -2px currentColor !important;
+  font-weight: 800;
+}
+body .ks-studio .ks-sides button[data-ks-side][aria-pressed="true"]::before { content: "✓"; margin-inline-end: 3px; }
+body[data-tone] :is(.poster-card,.opti-poster,.poster-tile) :is(.poster-title,.poster-name,.poster-card-title) {
+  color: #fff !important;
+  background: #122436 !important;
+  text-shadow: none !important;
+}
+body[data-tone] :is(.ac-fan-mode,.ac-curve-btn,.fan-curve-trigger,.ac-fan-card button:not(.active)) {
+  color: var(--mt-text-strong) !important;
+}
+body[data-input-modality="keyboard"] :focus-visible {
+  outline: 2px solid var(--mt-accent, #1e71a8) !important;
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  body.mode-console #topBar .mt-rail-nav .tab-btn[aria-current="page"],
+  body .ks-studio .ks-sides button[data-ks-side][aria-pressed="true"] { outline: 2px solid Highlight !important; }
+}
+
+body .mt-ux-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 10px 2px;
+}
+body .mt-ux-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 9px;
+  background: var(--mt-bg-elevated);
+  border: 1px solid var(--mt-border);
+  border-radius: 8px;
+  color: var(--mt-text-strong);
+}
+body .mt-library-hidden, body .mt-opt-change-list {
+  max-height: min(38vh, 380px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--mt-text-strong);
+}
+body .mt-opt-change-list li + li { margin-block-start: 4px; }
+body .mt-opt-change-list li strong, body .mt-opt-change-list li span {
+  display: inline-block;
+  margin-inline-start: 5px;
+  font-size: 0.94em;
+}
+body .mt-lib-list-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 6px;
+  align-items: center;
+}
+body .mt-lib-list-entry > .lib-list-row { min-width: 0; }
+body .mt-lib-manage-poster {
+  position: absolute;
+  z-index: 3;
+  inset-inline-end: 8px;
+  inset-block-start: 36px;
+  max-inline-size: calc(100% - 16px);
+  white-space: nowrap;
+  color: #f4f8ff !important;
+  background: #122436 !important;
+  padding: 3px 6px !important;
+}
+body .poster-card .poster-title {
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+body .poster-card .poster-sub { margin-block-start: 5px; }
+body [data-fan-mode]:not(.active):not(.is-soft-disabled) {
+  color: var(--mt-text-strong) !important;
+  background: var(--mt-bg-elevated) !important;
+}
+body[data-tone="light"] [data-fan-mode].active {
+  background: #234c6a !important;
+  color: #fff !important;
+}
+body[data-tone="dark"] [data-fan-mode].active {
+  background: #9eddf5 !important;
+  color: #0c2636 !important;
+}
+
+body .mt-rail-brand {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+body .mt-rail-brand:focus-visible { outline: 2px solid var(--mt-accent); outline-offset: -2px; }
+
+/* Diagnostics: browser dialog keeps keyboard focus inside the local-only preview. */
+.mt-diag-export-dialog { width: min(530px, calc(100vw - 24px)); max-height: calc(100vh - 28px); box-sizing: border-box;
+  color: CanvasText; background: Canvas; border: 1px solid GrayText; border-radius: 12px; padding: 20px; }
+.mt-diag-export-dialog::backdrop { background: rgba(0,0,0,.55); }
+.mt-diag-export-dialog h2 { font-size: 1.2rem; margin: 0 0 .65rem; }
+.mt-diag-export-dialog .mt-diag-choice { display: block; margin: .55rem 0; }
+
+/* CPU Scheduling owns its membership action, never the game's files or library entry. */
+body.mode-console #mainView .cpu-game-actions {
+  display:flex;
+  flex-wrap:wrap;
+  margin-top:auto;
+  border-top:1px solid var(--mt-glass-rule);
+}
+body.mode-console #mainView .cpu-game-actions .cpu-game-tune {
+  flex:1 1 6.5em;
+  min-width:0;
+  min-height:34px;
+  margin:0;
+  border:0;
+  color:var(--mt-glass-ink);
+}
+body.mode-console #mainView .cpu-game-remove {
+  flex:0 1 auto;
+  min-height:34px;
+  padding:5px 9px;
+  border:0;
+  border-inline-start:1px solid var(--mt-glass-rule);
+  background:var(--mt-glass-plain);
+  color:var(--mt-glass-ink);
+  font:inherit;
+  font-size:.91em;
+  cursor:pointer;
+}
+body.mode-console #mainView .cpu-game-remove:enabled:hover {background:var(--mt-glass-hover);}
+body.mode-console #mainView .cpu-game-remove:disabled {color:var(--mt-glass-muted);cursor:default;}
+body.mode-console #mainView .cpu-game-actions :is(.cpu-game-tune,.cpu-game-remove):is(:focus-visible,.gp-focused) {outline-offset:-3px;}
+body.mode-console #mainView .cpu-membership-history {margin-block:12px 8px;}
+body.mode-console #mainView .cpu-membership-history ul {
+  list-style:none;
+  padding:0;
+  margin-block:5px 0;
+  display:grid;
+  gap:5px;
+}
+body.mode-console #mainView .cpu-membership-history ul[hidden] {display:none;}
+body.mode-console #mainView .cpu-membership-history li {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 12px;
+  border:1px solid var(--mt-glass-edge);
+  background:var(--mt-glass-chrome);
+  color:var(--mt-glass-ink);
+  padding:7px 9px;
+  border-radius:6px;
+}
+body.mode-console #mainView .cpu-membership-history small {display:block;color:var(--mt-glass-muted);overflow-wrap:anywhere;}
+body.mode-console #mainView .cpu-membership-dialog {width:min(460px,94vw);}
+body.mode-console #mainView .cpu-membership-dialog h2 {margin:0;font:inherit;font-weight:600;}
+body.mode-console #mainView :is(.cpu-membership-copy,.cpu-membership-feedback) {padding:0 14px;overflow-wrap:anywhere;}
+body.mode-console #mainView .cpu-membership-copy strong {display:block;margin-top:8px;}
+body.mode-console #mainView .cpu-membership-identity {display:block;color:var(--mt-glass-muted);}
+body.mode-console #mainView .cpu-membership-dialog-actions {
+  display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:7px 14px 12px;
+}
+body.mode-console #mainView .cpu-membership-dialog-actions .is-danger {
+  border-color:var(--mt-glass-focus);
+  color:var(--mt-glass-ink);
+}
+body.mode-console #mainView .cpu-membership-dialog-actions .is-danger:disabled {opacity:.66;}
+
+/* r32: one window-size menu, hover/focus info tooltip, and public library selection mode. */
+.legend-zoom-select {height:22px;padding-block:0;padding-inline:10px 6px;cursor:pointer;}
+.ac-info-tip {position:relative;display:inline-grid;place-items:center;width:17px;height:17px;flex:0 0 auto;margin-inline-start:2px;border:1px solid var(--mt-border-strong);border-radius:50%;color:var(--mt-text-secondary);font-size:10px;font-weight:700;line-height:1;cursor:help;user-select:none;}
+.ac-info-tip-bubble {position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%) translateY(-2px);z-index:80;width:max-content;max-width:250px;padding:6px 8px;border-radius:6px;background:#fff;color:#111820;font-size:11px;font-weight:500;line-height:1.35;text-align:left;box-shadow:0 4px 14px rgb(0 0 0 / .28);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease,transform .12s ease;}
+.ac-info-tip:hover .ac-info-tip-bubble,.ac-info-tip:focus-visible .ac-info-tip-bubble,.ac-info-tip:focus .ac-info-tip-bubble {opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+body .poster-grid.is-selecting .poster-top {visibility:hidden;}
+body .poster-grid.is-selecting .poster-card {outline:1px dashed rgb(255 255 255 / .32);outline-offset:2px;}
+body .mt-lib-manage-poster {inset-inline-start:8px;inset-inline-end:auto;inset-block-start:8px;width:27px;height:27px;max-inline-size:none;padding:0 !important;border-radius:50% !important;display:inline-grid;place-items:center;font-size:15px;line-height:1;background:#8c2335 !important;border-color:rgb(255 180 190 / .55) !important;color:#fff !important;}

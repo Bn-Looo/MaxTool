@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+  <meta charset='UTF-8'>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'>
+  <title>MaxTool · 掌机全能控制中心</title>
+<style>@layer mtFinal, mtPalette;</style>
+<link href='styles.css?v=20261229v072c' rel='stylesheet'>
+<link href='fluent-redesign.css?v=20261229v072c' rel='stylesheet'>
+  <link href='maxtool-cockpit.css?v=20261229v072c' rel='stylesheet'>
+  <link href='maxtool-depth.css?v=20261229v072c' rel='stylesheet'>
+<link href='keymap-studio.css?v=20261229v072c' rel='stylesheet'>
+<link href='max-ui-fit-audit.css?v=20261229v072c' rel='stylesheet'>
+<link href='max-trainer-fit.css?v=20261229v072c' rel='stylesheet'>
+<link href='max-readable.css?v=20261229v072c' rel='stylesheet'>
+<link href='maxtool-ux-052.css?v=20261229v072c' rel='stylesheet'>
+<link href='maxtool-glass-052.css?v=20261229v072c' rel='stylesheet'>
+  <link href='appearance-studio-052.css?v=20261229v072c' rel='stylesheet'>
+  <link href='lossless-scaling-ui-052.css?v=20261229v072c' rel='stylesheet'>
+  <link href='egpu-readiness-052.css?v=20261229v072c' rel='stylesheet'>
+  <link href='u53-console-layout.css?v=20261229v072c' rel='stylesheet'>
+  <link href='safe-tools-r53.css?v=20261229v072c' rel='stylesheet'>
+  <link href='maxtool-player.css?v=20261229v072c' rel='stylesheet'>
+  <link href='app-store.css?v=20261229v072c' rel='stylesheet'>
+  <link href='theme-system-060g.css?v=20261229v072c' rel='stylesheet'>
+  <link href='maxtool-unified-v066.css?v=20261229v072c' rel='stylesheet'>
+</head>
+<body data-layout='bento' data-theme='aurora' class='mode-console'>
+  <!-- Dynamic Game Hero Blurred Backdrop -->
+  <div aria-hidden='true' class='ambient-backdrop' id='ambientBackdrop'>
+    <img alt='' class='ambient-hero-img is-empty' id='ambientHeroImg'>
+    <div class='ambient-vignette'></div>
+  </div>
+
+  <div class='app-shell mt-layout-rail mt-nav-top' id='appShell'>
+    <!-- Optional left position for the single set of main navigation controls -->
+    <aside aria-label='MaxTool 左侧工具栏' class='mt-side-rail' id='mtSideRail'>
+    </aside>
+
+    <!-- Compact Top Telemetry & Command Bar (hidden in QAM mode) -->
+    <header class='top-bar mt-top-bar' id='topBar'>
+      <div class='mt-top-leading'>
+      <button aria-label='返回快捷总控' data-focusable='true' class='mt-rail-brand' type='button'>
+        <span aria-hidden='true' class='brand-mark'>
+          <img alt='MaxTool' src='assets/maxtool-logo.png?v=20261229v072c'>
+        </span>
+        <span class='brand-copy'>
+          <span class='brand-title'>MaxTool</span>
+          <span class='brand-sub' id='brandVerSub'>v0.72</span>
+        </span>
+      </button>
+
+      <div class='mt-rail-footer'>
+        <button title='检测当前机器的适配情况' data-focusable='true' class='env-adapt-btn mt-rail-tool' id='envAdaptBtn'>环境适配</button>
+        <button aria-label='独显：状态未确认' title='独显：状态未确认' data-egpu-connection='unknown' data-focusable='true' class='env-adapt-btn egpu-adapt-btn mt-rail-tool' id='egpuBtn'>独显</button>
+        <button aria-label='发现新版本' title='发现新版本，点击查看并直接下载' data-focusable='true' class='env-adapt-btn mt-rail-tool mt-update-pill hidden' id='btnTopAppUpdate' type='button'>有新版</button>
+      </div>
+
+
+      </div>
+
+      <nav aria-label='主功能导航' class='top-nav mt-rail-nav'>
+        <span aria-hidden='true' title='LB 向左切换' class='bumper-cap mt-rail-bumper'>LB</span>
+        <button data-focusable='true' aria-current='page' data-nav='handheld' class='tab-btn active'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.9' stroke='currentColor' fill='none' height='17' width='17' viewBox='0 0 24 24'><rect rx='2' height='7.5' width='7.5' y='3' x='3'></rect><rect rx='2' height='7.5' width='7.5' y='3' x='13.5'></rect><rect rx='2' height='7.5' width='7.5' y='13.5' x='3'></rect><rect rx='2' height='7.5' width='7.5' y='13.5' x='13.5'></rect></svg>
+          <span>快捷总控</span>
+        </button>
+        <button data-focusable='true' data-nav='keymap' class='tab-btn'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.9' stroke='currentColor' fill='none' height='17' width='17' viewBox='0 0 24 24'><rect rx='4.5' height='12' width='19' y='6' x='2.5'></rect><path d='M7 12h4M9 10v4'></path><circle fill='currentColor' r='0.9' cy='11' cx='15.5'></circle><circle fill='currentColor' r='0.9' cy='13' cx='17.5'></circle></svg>
+          <span data-i18n-en='Keys and controllers'>按键与手柄</span>
+        </button>
+        <button data-focusable='true' data-nav='opti' class='tab-btn'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.9' stroke='currentColor' fill='none' height='17' width='17' viewBox='0 0 24 24'><polygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'></polygon></svg>
+          <span data-i18n-en='Game center'>游戏中心</span>
+        </button>
+        <button data-focusable='true' data-nav='cpu' class='tab-btn'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.9' stroke='currentColor' fill='none' height='17' width='17' viewBox='0 0 24 24'><rect rx='2.5' height='14' width='14' y='5' x='5'></rect><rect rx='1' height='6' width='6' y='9' x='9'></rect><path d='M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3'></path></svg>
+          <span>CPU 调度</span>
+        </button>
+        <button data-focusable='true' data-nav='controls' class='tab-btn'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.9' stroke='currentColor' fill='none' height='17' width='17' viewBox='0 0 24 24'><circle r='3' cy='12' cx='12'></circle><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'></path></svg>
+          <span>系统设置</span>
+        </button>
+        <span aria-hidden='true' title='RB 向右切换' class='bumper-cap mt-rail-bumper'>RB</span>
+      </nav>
+
+      <div class='top-actions'>
+        <div class='extreme-clean-split'>
+          <button title='清理内存；实际结束后冷却 30 秒' data-focusable='true' class='extreme-clean-btn' id='btnExtremeClean'><span class='extreme-clean-txt'>内存清理</span></button>
+          <button aria-pressed='false' title='开机自动清理（每次开机一次）' data-focusable='true' class='extreme-clean-gear' id='btnCleanSettings' type='button'>
+            <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='2' stroke='currentColor' fill='none' height='13' width='13' viewBox='0 0 24 24'>
+              <circle r='7.6' cy='12' cx='12'></circle>
+              <path d='M12 7.9V12l2.9 1.9'></path>
+            </svg>
+          </button>
+        </div>
+
+        <button aria-label='外观' data-focusable='true' type='button' class='top-pill-btn mt-aux-top-btn' id='btnConsoleAppearance'>
+          <svg aria-hidden='true' stroke-width='1.5' stroke='currentColor' fill='none' height='15' width='15' viewBox='0 0 20 20'><circle r='4' cy='10' cx='10' /><path d='M10 1v3m0 12v3M1 10h3m12 0h3M3.6 3.6l2 2m8.8 8.8 2 2m0-12.8-2 2m-8.8 8.8-2 2' /></svg>
+          <span data-i18n-en='Appearance'>外观</span>
+        </button>
+
+        <button title='打开右侧掌机快捷侧栏' data-focusable='true' class='top-pill-btn' id='btnOpenQam'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.8' stroke='currentColor' fill='none' height='14' width='14' viewBox='0 0 24 24'>
+            <rect rx='2' height='16' width='18' y='4' x='3'></rect>
+            <line y2='20' x2='15' y1='4' x1='15'></line>
+          </svg>
+          <span>快捷侧栏</span>
+        </button>
+
+        <div class='win-controls'>
+          <button aria-label='最小化' title='最小化到任务栏' class='win-btn' id='btnMinimize'>
+            <svg stroke-width='1.6' stroke='currentColor' fill='none' height='13' width='13' viewBox='0 0 16 16'><line y2='11' x2='13' y1='11' x1='3'></line></svg>
+          </button>
+          <button aria-label='全屏' title='切换全屏掌机模式' class='win-btn' id='btnFullscreen'>
+            <svg stroke-width='1.6' stroke='currentColor' fill='none' height='13' width='13' viewBox='0 0 16 16'><rect rx='1.2' height='10' width='10' y='3' x='3'></rect></svg>
+          </button>
+          <button aria-label='关闭' title='隐藏到系统托盘' class='win-btn win-btn-close' id='btnCloseApp'>
+            <svg stroke-width='1.6' stroke='currentColor' fill='none' height='13' width='13' viewBox='0 0 16 16'><line y2='12' x2='12' y1='4' x1='4'></line><line y2='12' x2='4' y1='4' x1='12'></line></svg>
+          </button>
+        </div>
+      </div>
+      <div class='mt-top-telemetry'>
+        <div title='控制器连接状态' class='gp-status-chip' id='controllerChip'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.8' stroke='currentColor' fill='none' height='14' width='14' viewBox='0 0 24 24'>
+            <rect rx='5' height='12' width='20' y='6' x='2'></rect>
+            <path d='M7 12h4M9 10v4'></path>
+            <circle fill='currentColor' r='0.8' cy='11' cx='15.5'></circle>
+            <circle fill='currentColor' r='0.8' cy='13' cx='17.5'></circle>
+          </svg>
+          <span id='controllerLabel'>键鼠 / 触摸</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Content Region (dynamically rendered for Console OR QAM mode) -->
+    <main class='main-view' id='mainView'></main>
+
+    <!-- Right Vertical Icon Rail (visible only in QAM mode, Page 1 = Quick Master Control + 5 Rich Pages) -->
+    <aside aria-label='侧栏页面切换' class='qam-rail hidden' id='qamRail'>
+      <span class='qam-bumper'>LB</span>
+      <div class='qam-rail-items'>
+        <button title='快捷总控（常用一屏全包）' data-qam-tab='handheld' class='qam-rail-btn active'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.85' stroke='currentColor' fill='none' height='16' width='16' viewBox='0 0 24 24'>
+            <rect rx='2' height='7.5' width='7.5' y='3' x='3'></rect>
+            <rect rx='2' height='7.5' width='7.5' y='3' x='13.5'></rect>
+            <rect rx='2' height='7.5' width='7.5' y='13.5' x='3'></rect>
+            <rect rx='2' height='7.5' width='7.5' y='13.5' x='13.5'></rect>
+          </svg>
+          <span class='qam-rail-lbl'>总控</span>
+        </button>
+        <button title='本局游戏与超分插帧' data-qam-tab='opti' class='qam-rail-btn'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.85' stroke='currentColor' fill='none' height='16' width='16' viewBox='0 0 24 24'>
+            <rect rx='3' height='16' width='18' y='4' x='3'></rect>
+            <polygon points='10 9 16 12 10 15 10 9'></polygon>
+          </svg>
+          <span class='qam-rail-lbl'>游戏</span>
+        </button>
+        <button title='CPU调度、供电与充电上限' data-qam-tab='tools' class='qam-rail-btn'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.85' stroke='currentColor' fill='none' height='16' width='16' viewBox='0 0 24 24'>
+            <rect rx='2.5' height='14' width='14' y='5' x='5'></rect>
+            <rect rx='1' height='6' width='6' y='9' x='9'></rect>
+            <path d='M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3'></path>
+          </svg>
+          <span class='qam-rail-lbl'>硬件</span>
+        </button>
+        <button title='实时监控图表与悬浮窗排版' data-qam-tab='osd' class='qam-rail-btn'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.85' stroke='currentColor' fill='none' height='16' width='16' viewBox='0 0 24 24'>
+            <polyline points='22 12 18 12 15 20 9 4 6 12 2 12'></polyline>
+          </svg>
+          <span class='qam-rail-lbl'>监控</span>
+        </button>
+        <button title='屏幕显示增强与分应用混音' data-qam-tab='mixer' class='qam-rail-btn'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.85' stroke='currentColor' fill='none' height='16' width='16' viewBox='0 0 24 24'>
+            <path d='M4 4v6M4 14v6M12 4v10M12 18v2M20 4v2M20 10v10'></path>
+            <circle r='1.8' cy='12' cx='4'></circle>
+            <circle r='1.8' cy='16' cx='12'></circle>
+            <circle r='1.8' cy='8' cx='20'></circle>
+          </svg>
+          <span class='qam-rail-lbl'>影音</span>
+        </button>
+        <button title='虚拟手柄、全局轮盘与体感背键' data-qam-tab='controls' class='qam-rail-btn'>
+          <svg stroke-linejoin='round' stroke-linecap='round' stroke-width='1.85' stroke='currentColor' fill='none' height='16' width='16' viewBox='0 0 24 24'>
+            <rect rx='4' height='12' width='20' y='6' x='2'></rect>
+            <path d='M6 12h4M8 10v4'></path>
+            <circle r='1' cy='11' cx='15.5'></circle>
+            <circle r='1' cy='13' cx='17.5'></circle>
+          </svg>
+          <span class='qam-rail-lbl'>手柄</span>
+        </button>
+      </div>
+      <span class='qam-bumper'>RB</span>
+    </aside>
+
+    <!-- Handheld Bottom Action Prompt Strip -->
+    <footer class='bottom-legend' id='gamepadLegend'></footer>
+  </div>
+
+  <!-- eGPU / 显卡坞：连接与调优读回独立呈现 -->
+  <div aria-hidden='true' class='egpu-sheet hidden' id='egpuSheet'>
+    <div aria-labelledby='egpuTitle' aria-modal='true' role='dialog' class='egpu-panel'>
+      <header class='egpu-head'>
+        <div class='egpu-head-main'>
+          <div class='egpu-title-row'>
+            <span class='egpu-title' id='egpuTitle'>独显</span>
+            <span role='status' data-egpu-connection='unknown' class='egpu-state-pill mt-egpu-status' id='egpuHeadState'>状态未确认</span>
+          </div>
+          <p class='egpu-sub'>自动寻优：逐电压点搜索稳定频率 · 不写入 BIOS</p>
+        </div>
+        <div class='egpu-head-actions'>
+          <button title='所有频率与电压偏移清零，回到出厂曲线' data-focusable='true' class='btn btn-sm egpu-reset-btn' id='egpuRestoreBtn'>恢复原厂</button>
+          <button data-focusable='true' class='btn btn-sm' id='egpuClose'>关闭<span class='mt-gp-hint'> [B]</span></button>
+        </div>
+      </header>
+
+      <div class='egpu-body'>
+        <section class='egpu-card' id='egpuEvidence' aria-label='独显连接和性能记录'>
+          <details id='egpuTimelineDetails'><summary>连接记录 · 电脑启动／唤醒</summary>
+            <p>Windows 识别显示路径不代表电视已经亮屏。这里不切换输出、不重启驱动。</p>
+            <p id='egpuTimelineStatus' role='status'>暂未读取</p>
+            <ol id='egpuTimelineRows'></ol>
+          </details>
+          <details id='egpuCompareDetails'><summary>历史对比 · 同场景采样</summary>
+            <p>同显卡、驱动、游戏、输出和供电，且填同一画质与场景，才比较差值。电压仅为曲线估算。</p>
+            <label>画质（含锁帧、插帧） <input id='dockQuality' type='text' maxlength='80' data-focusable='true' placeholder='如：1080p 高，锁60，插帧关'></label>
+            <label>游戏场景 <input id='dockScene' type='text' maxlength='80' data-focusable='true' placeholder='如：训练场固定机位'></label>
+            <button id='captureDockPerformance' type='button' class='btn btn-sm' data-focusable='true'>3 秒后记录</button>
+            <p id='egpuCaptureStatus' role='status'></p>
+            <label>之前 <select id='dockCompareBefore' data-focusable='true' aria-label='之前的采样'></select></label>
+            <label>现在 <select id='dockCompareAfter' data-focusable='true' aria-label='现在的采样'></select></label>
+            <div id='dockCompareResult' role='status'>还没有两条可比较数据。</div>
+          </details>
+        </section>
+
+        <section class='egpu-card mt-egpu-connection-card' aria-labelledby='mtEgpuConnectionTitle'>
+          <div class='egpu-card-head'>
+            <span id='mtEgpuConnectionTitle' data-i18n-en='Device and connection'>设备与连接</span>
+            <span data-egpu-connection='unknown' class='egpu-badge mt-egpu-status' id='egpuCardBadge'>状态未确认</span>
+          </div>
+          <div class='egpu-kv'>
+            <div class='egpu-kv-row'><span>设备</span><b id='egpuDeviceName'>—</b></div>
+            <div class='egpu-kv-row'><span>连接</span><b id='egpuLink'>—</b></div>
+            <div class='egpu-kv-row'><span>驱动</span><b id='egpuDriver'>—</b></div>
+
+
+          </div>
+          <div class='egpu-sensors'>
+            <div class='egpu-sensor'><span>温度</span><b id='egpuSensTemp'>—</b></div>
+            <div class='egpu-sensor'><span>占用</span><b id='egpuSensUsage'>—</b></div>
+            <div class='egpu-sensor'><span>核心</span><b id='egpuSensCore'>—</b></div>
+            <div class='egpu-sensor'><span>显存</span><b id='egpuSensMem'>—</b></div>
+            <div class='egpu-sensor'><span>功耗</span><b id='egpuSensPower'>—</b></div>
+          </div>
+          <div class='egpu-switch-row'>
+            <div class='egpu-switch-copy'>
+              <div class='egpu-switch-title' id='egpuSuspendName'>没接坞时暂停 NVIDIA 后台</div>
+              <div class='egpu-switch-sub' id='egpuSuspendHelp'>不禁用设备，接回后恢复由 MaxTool 暂停的服务</div>
+            </div>
+            <button data-focusable='true' aria-pressed='false' class='egpu-toggle' id='egpuAutoDriverToggle' disabled aria-busy='false' aria-labelledby='egpuSuspendName' aria-describedby='egpuSuspendHelp'><span></span></button>
+          </div>
+          <div class='egpu-switch-row'>
+            <div class='egpu-switch-copy'>
+              <div class='egpu-switch-title'>同一张卡重连后自动恢复</div>
+              <div id='egpuAutoRestoreStatus' class='egpu-switch-sub'>自动恢复状态未确认</div>
+            </div>
+            <button disabled data-focusable='true' aria-pressed='false' aria-label='同卡重连自动恢复' class='egpu-toggle' id='egpuAutoReapplyToggle'><span></span></button>
+          </div>
+          <div id='egpuDriverState' class='egpu-driver-state'>状态读取中…</div>
+        </section>
+
+        <section class='egpu-card mt-egpu-tuning-card' aria-labelledby='mtEgpuTuningTitle'>
+          <div class='egpu-card-head'>
+            <span id='mtEgpuTuningTitle' data-i18n-en='Tuning and readback'>调优与读回</span>
+            <span class='egpu-badge' id='egpuTuneBadge'>未写入</span>
+          </div>
+          <div class='egpu-kv mt-egpu-readback'>
+            <div class='egpu-kv-row'><span>控制目标</span><b id='egpuTargetStatus'>未确认</b></div>
+            <div class='egpu-kv-row'><span>调优方案</span><b id='egpuProfileStatus'>未确认</b></div>
+            <div class='egpu-kv-row'><span>电压上限</span><b id='egpuVoltageReadback'>—</b></div>
+            <div class='egpu-kv-row'><span>核心偏移</span><b id='egpuCoreReadback'>—</b></div>
+            <div class='egpu-kv-row'><span>显存偏移</span><b id='egpuMemoryReadback'>—</b></div>
+          </div>
+          <p class='egpu-note' data-i18n-en='Connected means a device is present. A voltage curve estimate is not real-time voltage.'>已连接只代表设备在场。曲线估算的电压不是瞬时电压。</p>
+          <div class='egpu-ctrl'>
+            <div class='egpu-ctrl-row'>
+              <span class='egpu-ctrl-k'>电压上限<small>cap 电压</small></span>
+              <input data-focusable='true' value='1250' step='5' max='1250' min='700' type='range' class='egpu-range' id='egpuVoltRange'>
+              <strong class='egpu-ctrl-val' id='egpuVoltVal'>1250 mV</strong>
+            </div>
+            <div class='egpu-ctrl-row'>
+              <span class='egpu-ctrl-k'>核心偏移<small>全曲线</small></span>
+              <input data-focusable='true' value='0' step='5' max='1500' min='-400' type='range' class='egpu-range' id='egpuCoreRange'>
+              <strong class='egpu-ctrl-val' id='egpuCoreVal'>+0 MHz</strong>
+            </div>
+            <div class='egpu-ctrl-row'>
+              <span class='egpu-ctrl-k'>显存偏移<small>不参与搜索</small></span>
+              <input data-focusable='true' value='0' step='50' max='3000' min='-1000' type='range' class='egpu-range' id='egpuMemRange'>
+              <strong class='egpu-ctrl-val' id='egpuMemVal'>+0 MHz</strong>
+            </div>
+          </div>
+          <div id='egpuApplyHint' class='egpu-note'>设好电压上限、偏移或手拉曲线后点一次「应用到显卡」，后续开机或重连同款卡将自动全套恢复生效。</div>
+          <div class='egpu-apply-row'>
+            <button data-focusable='true' type='button' class='egpu-btn primary' id='egpuApplyBtn'>应用到显卡</button>
+            <button data-focusable='true' type='button' class='egpu-btn' id='egpuRevertBtn'>还原</button>
+          </div>
+        </section>
+
+        <section class='egpu-card'>
+          <div class='egpu-card-head'>
+            <span>电压-频率曲线</span>
+            <span class='egpu-badge' id='egpuCurveHint'>拖动曲线点预览，应用后生效</span>
+          </div>
+          <div class='egpu-curve-wrap'>
+            <svg aria-label='电压频率曲线' preserveAspectRatio='none' viewBox='0 0 680 300' class='egpu-curve' id='egpuCurve'></svg>
+          </div>
+          <div class='egpu-curve-foot'>
+            <span id='egpuLegendStock' class='egpu-legend'><i class='stock'></i>原厂</span>
+            <span id='egpuLegendTuned' class='egpu-legend'><i class='tuned'></i>当前</span>
+            <span id='egpuCurveReadout'>—</span>
+          </div>
+        </section>
+
+        <section class='egpu-card'>
+          <div class='egpu-card-head'>
+            <span>智能搜索</span>
+            <span class='egpu-badge' id='egpuSearchBadge'>未开始</span>
+          </div>
+          <div class='egpu-presets'>
+            <button data-focusable='true' data-egpu-preset='quick' class='egpu-preset active'><b>快速</b><span>4 个锚点 · 约 12 分钟</span><em>850 · 900 · 950 · 1000 mV</em></button>
+            <button data-focusable='true' data-egpu-preset='standard' class='egpu-preset'><b>标准</b><span>7 个锚点 · 约 28 分钟</span><em>850 · 875 · 900 · 925 · 950 · 1000 · 1050 mV</em></button>
+            <button data-focusable='true' data-egpu-preset='thorough' class='egpu-preset'><b>彻底</b><span>11 个锚点 · 约 80 分钟</span><em>850 至 1100 mV，每 25 mV 一个点</em></button>
+          </div>
+          <div class='egpu-margin'>
+            <label id='egpuMarginLabel' for='egpuMarginInput'>安全裕量</label>
+            <input data-focusable='true' inputmode='numeric' value='30' step='5' max='200' min='0' type='number' id='egpuMarginInput' aria-labelledby='egpuMarginLabel egpuMarginUnits' aria-describedby='egpuMarginHelp'>
+            <span id='egpuMarginUnits'>MHz</span>
+            <em id='egpuMarginHelp'>测出的最高频率再往下留一点，游戏里不容易崩</em>
+          </div>
+          <div class='egpu-anchors'>
+            <div class='egpu-anchor-head'>
+              <span>锚点电压</span>
+              <em id='egpuEtaHint'></em>
+              <button data-focusable='true' type='button' class='egpu-chip-btn' id='egpuAnchorResetBtn'>按预设重置</button>
+            </div>
+            <div class='egpu-anchor-list' id='egpuAnchorList'></div>
+            <div class='egpu-anchor-add'>
+              <input data-focusable='true' inputmode='numeric' placeholder='600–1250' step='5' max='1250' min='600' type='number' id='egpuAnchorNew'>
+              <span>mV</span>
+              <button data-focusable='true' type='button' class='egpu-chip-btn' id='egpuAnchorAddBtn'>添加</button>
+            </div>
+            <div class='egpu-anchor-tip'>逐个电压点去找该点能稳住的最高频率。点越密结果越细，耗时也越长。</div>
+          </div>
+          <div class='egpu-run-row'>
+            <button data-focusable='true' class='egpu-run-btn' id='egpuSearchBtn'>开始搜索</button>
+            <div class='egpu-progress'><div style='width:0%' class='egpu-progress-bar' id='egpuProgressBar'></div></div>
+          </div>
+          <div class='egpu-live-row'>
+            <div class='egpu-live'><span>当前锚点</span><b id='egpuLiveAnchor'>—</b></div>
+            <div class='egpu-live'><span>实测频率</span><b id='egpuLiveFreq'>—</b></div>
+            <div class='egpu-live'><span>功耗</span><b id='egpuLivePower'>—</b></div>
+            <div class='egpu-live'><span>温度</span><b id='egpuLiveTemp'>—</b></div>
+          </div>
+          <div id='egpuSearchNote' class='egpu-note'>搜索期间机器满载运行，不能打游戏。必须你手动开始，可随时停止。</div>
+        </section>
+
+        <section hidden class='egpu-card' id='egpuResultCard'>
+          <div class='egpu-card-head'>
+            <span>搜索结果</span>
+            <span class='egpu-badge' id='egpuPlanCount'>0 个方案</span>
+          </div>
+          <div class='egpu-plans' id='egpuPlans'></div>
+          <div class='egpu-apply-row'>
+            <button data-focusable='true' type='button' class='egpu-btn primary' id='egpuPlanApply'>应用选中方案</button>
+            <button data-focusable='true' type='button' class='egpu-btn' id='egpuPlanSave'>存入方案库</button>
+          </div>
+        </section>
+
+        <section class='egpu-card'>
+          <div class='egpu-card-head'>
+            <span>方案库</span>
+            <span class='egpu-badge' id='egpuLibraryCount'>0 个</span>
+          </div>
+          <div class='egpu-library' id='egpuPlanLibrary'></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frosted Diagnostics / INI Viewer / Back-Key Picker Modal -->
+  <div class='modal-backdrop hidden' id='modalBackdrop'>
+    <div aria-labelledby='modalTitle' aria-modal='true' role='dialog' class='modal-panel'>
+      <div class='modal-head'>
+        <div>
+          <h3 class='modal-title' id='modalTitle'>诊断详情</h3>
+          <p class='modal-sub' id='modalSubtitle'></p>
+        </div>
+        <button data-focusable='true' class='btn btn-sm' id='btnCloseModal'>关闭<span class='mt-gp-hint'> [B]</span></button>
+      </div>
+      <div class='modal-body' id='modalBody'></div>
+    </div>
+  </div>
+
+  <!-- 提示统一由宿主 NoticeWindow 在屏幕底部显示，页内不再保留 toast 容器 -->
+
+<script src='i18n/en-US.js?v=20261229v072c'></script>
+  <script src='i18n/i18n.js?v=20261229v072c'></script>
+ <script src='optimize-page.js?v=20261229v072c'></script>
+  <script src='trainer-page.js?v=20261229v072c'></script>
+  <script src='save-page.js?v=20261229v072c'></script>
+<script src='keymap-studio.js?v=20261229v072c'></script>
+<script src='appearance-studio-052.js?v=20261229v072c'></script>
+  <script src='lossless-scaling-ui-052.js?v=20261229v072c'></script>
+  <script src='egpu-readiness-052.js?v=20261229v072c'></script>
+<script src='egpu-ui-contract-065.js?v=20261229v072c'></script>
+  <script src='u53-home-layout.js?v=20261229v072c'></script>
+  <script src='onboarding-wizard.js?v=20261229v072c'></script>
+  <script src='free-layout-editor.js?v=20261229v072c'></script>
+<script src='wake-device-panel.js?v=20261229v072c'></script>
+<script src='power-details.js?v=20261229v072c'></script>
+  <script src='safe-tools-r53.js?v=20261229v072c'></script>
+  <script src='joycon-merge-page.js?v=20261229v072c'></script>
+  <script src='cpu-power-tune-page.js?v=20261229v072c'></script>
+  <script src='global-input-pages.js?v=20261229v072c'></script>
+  <script src='app-store.js?v=20261229v072c'></script>
+<script src='app.js?v=20261229v072c'></script>
+</body>
+</html>

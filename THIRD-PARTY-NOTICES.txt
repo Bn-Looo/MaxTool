@@ -1,0 +1,189 @@
+MaxTool Third-Party Notices
+================================================================================
+
+MaxTool incorporates or interacts with the following third-party open-source
+software. All required copyright notices and license texts are preserved below
+and distributed alongside the application in the installation directory.
+
+--------------------------------------------------------------------------------
+1. HaloDeck (MIT License — Upstream Base Prior to v0.7.2)
+--------------------------------------------------------------------------------
+Copyright (c) 2026 HaloDeck Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Note: MaxTool itself is licensed under the PolyForm Shield License 1.0.0 (see `LICENSE`); the MIT notice above is preserved for upstream HaloDeck-derived portions.
+
+--------------------------------------------------------------------------------
+2. PawnIO (GNU Lesser General Public License v2.1)
+--------------------------------------------------------------------------------
+Used as a separate kernel driver and dynamically loaded library (`PawnIOLib.dll`)
+for hardware telemetry and SMU/EC access. Users are free to replace `PawnIOLib.dll`
+with a compatible version.
+Full license text is provided in the accompanying `COPYING` file.
+Website: https://pawnio.eu/
+
+--------------------------------------------------------------------------------
+3. Afterglow (MIT License)
+--------------------------------------------------------------------------------
+Copyright (c) 2026 Afterglow contributors (MIT License)
+
+MIT License
+
+Copyright (c) 2026 Afterglow contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+4. simple-nvidia-undervolt (MIT License)
+--------------------------------------------------------------------------------
+Copyright (c) 2026 vuplea (MIT License)
+
+MIT License
+
+Copyright (c) 2026 vuplea
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+5. NuGet Runtime Packages
+--------------------------------------------------------------------------------
+- SharpCompress (MIT License)
+- Microsoft.Web.WebView2 (Microsoft Software License Terms)
+- .NET 8 Runtime / System.* Packages (MIT License)
+
+--------------------------------------------------------------------------------
+6. Historical 0.52 Winhance optimization catalog data (PolyForm Shield License 1.0.0)
+--------------------------------------------------------------------------------
+0.52 used a derived WebUI/optimize-catalog.json (generated 2026-12-08) and a preset referencing that catalog.
+Upstream: https://github.com/memstechtips/Winhance
+License terms: https://polyformproject.org/licenses/shield/1.0.0/
+Required Notice: Copyright (c) 2025 Marco du Plessis (https://github.com/Jeyloh/Winhance)
+Upstream terms: https://github.com/memstechtips/Winhance/blob/main/LICENSE.txt
+The historical catalog is not licensed as MIT or as part of MaxTool's original code.
+
+In the 0.53 source tree, WebUI/optimize-catalog.json (display metadata and IDs)
+and WebUI/recommended-preset.json (five motion preferences) are new MaxTool
+files at the same paths. Neither the old rule catalog nor its preset is included
+in these replacement files. Legacy user files are not input to the native setter.
+The new settings implementation uses public system API contracts, not an
+upstream configuration dataset. The 0.53 follow-on adds separately consented
+Windows preferences, including scoped Shell display and two-slot power plan
+settings, and local Settings/Control Panel destinations. The first-party
+compatibility subset represents only the listed, individually verified legacy
+assignments; it is not the legacy preset. It uses compiled MaxTool preference
+IDs and Windows value semantics, not the older preset file or its indexes.
+Old IDs in the delivery comparison are references for migration review only,
+not runtime rule definitions. No upstream code, catalog descriptions, scripts,
+binaries or complete rule tables are included by this replacement. This note
+does not assess other MaxTool components.
+
+Microsoft Windows API references (no SDK sample code or text bundled):
+https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-systemparametersinfow
+https://learn.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-animationinfo
+https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setthreaddpiawarenesscontext
+https://learn.microsoft.com/en-us/windows/win32/api/powrprof/nf-powrprof-powerenumerate
+https://learn.microsoft.com/en-us/windows/win32/api/powrprof/nf-powrprof-powerreadfriendlyname
+https://learn.microsoft.com/en-us/windows/win32/api/powersetting/nf-powersetting-powergetactivescheme
+https://learn.microsoft.com/en-us/windows/win32/api/powersetting/nf-powersetting-powersetactivescheme
+https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings
+https://learn.microsoft.com/en-us/windows/win32/shell/controlpanel-canonical-names
+https://learn.microsoft.com/en-us/windows/win32/api/powrprof/nf-powrprof-powersettingaccesscheck
+https://learn.microsoft.com/en-us/windows/win32/power/power-management-functions
+https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/battery-settings-low-battery-warning
+https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getsystempowerstatus
+https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-system_power_status
+https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/managing-battery-life-and-power-consumption-overview-technicalreference
+https://learn.microsoft.com/en-us/windows/win32/api/wlanapi/ne-wlanapi-wlan_power_setting-r1
+https://learn.microsoft.com/en-us/dotnet/api/system.net.networkinformation.networkinterface.getallnetworkinterfaces
+https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/battery-saver
+https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/energy-saver
+https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/display-settings
+https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/disk-settings-disk-idle-timeout
+https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/sleep-settings
+https://learn.microsoft.com/en-us/windows/win32/intl/locale-information-constants
+https://learn.microsoft.com/en-us/windows/win32/api/winnls/nf-winnls-setlocaleinfow
+https://learn.microsoft.com/en-us/windows/win32/shell/abm-setstate
+https://learn.microsoft.com/en-us/windows/win32/shell/abm-getstate
+https://learn.microsoft.com/en-us/windows/win32/winauto/accessibility-structures
+https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nn-shobjidl_core-idesktopwallpaper
+https://learn.microsoft.com/en-us/windows/win32/api/powersetting/nf-powersetting-powerwriteacvalueindex
+https://learn.microsoft.com/en-us/windows/win32/api/powersetting/nf-powersetting-powerwritedcvalueindex
+https://learn.microsoft.com/en-us/windows/win32/api/powrprof/nf-powrprof-powerreadpossiblevalue
+https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetsetsettings
+https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/ns-shlobj_core-shellstatea
+https://learn.microsoft.com/en-us/windows/win32/shell/ssf-constants
+https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gppref/a6ca3a17-1971-4b22-bf3b-e1a5d5c50fca
+https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remote-desktop-services-vdi-optimize-configuration
+https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regloadappkeyw (private test only)
+
+--------------------------------------------------------------------------------
+7. Frayxel (MIT License)
+--------------------------------------------------------------------------------
+Copyright (c) 2026 shiquc
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

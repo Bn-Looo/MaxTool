@@ -1,0 +1,186 @@
+/* MaxTool Depth / static profiles, no live blur or animation. */
+body {
+ --depth-base: color-mix(in srgb,var(--mt-bg-base,#111827) 92%,#080e1c);
+ --depth-deck: color-mix(in srgb,var(--mt-bg-card-solid,#1b283a) 90%,var(--depth-base));
+ --depth-face: color-mix(in srgb,var(--depth-deck) 87%,var(--mt-accent));
+ --depth-edge: color-mix(in srgb,var(--mt-accent) 27%,var(--mt-border-strong,#5a6980));
+ --depth-ledge: #020611a0;
+ --depth-light: #ffffff25;
+ --depth-shadow: #0000004b;
+ --depth-ring: color-mix(in srgb,var(--mt-accent) 68%,white);
+ --depth-well: color-mix(in srgb,var(--depth-deck) 67%,var(--depth-base));
+}
+body[data-tone="light"] {
+ --depth-base: color-mix(in srgb,var(--mt-bg-base,#edf2f8) 88%,#cad7e8);
+ --depth-deck: color-mix(in srgb,var(--mt-bg-card-solid,#fff) 95%,#f3f9ff);
+ --depth-face: color-mix(in srgb,var(--depth-deck) 92%,var(--mt-accent));
+ --depth-edge: color-mix(in srgb,var(--mt-accent) 26%,#a6b5c7);
+ --depth-ledge: #243c584c;
+ --depth-light: #ffffffed;
+ --depth-shadow: #183d6624;
+ --depth-ring: color-mix(in srgb,var(--mt-accent) 70%,#15253a);
+}
+body.mode-console,body.mode-qam {
+ background:linear-gradient(145deg,color-mix(in srgb,var(--depth-base) 85%,var(--mt-accent)),var(--depth-base) 57%);
+}
+body .ambient-hero-img { filter:none!important;opacity:.13; }
+body[data-tone="light"] .ambient-hero-img { opacity:.16; }
+body .ambient-vignette { background:linear-gradient(110deg,var(--depth-base),transparent 90%);filter:none; }
+body.mode-console .mt-side-rail,body.mode-console .top-bar.mt-top-bar,body.mode-qam .qam-rail {
+ background:linear-gradient(155deg,var(--depth-face),var(--depth-deck) 65%);
+ border-color:var(--depth-edge);box-shadow:inset 0 1px var(--depth-light),inset 0 -2px var(--depth-ledge),0 5px 12px var(--depth-shadow);backdrop-filter:none;
+}
+body.mode-console .top-nav.mt-rail-nav .tab-btn,body.mode-qam .qam-rail-btn { border-radius:8px; }
+body.mode-console .top-nav.mt-rail-nav .tab-btn.active,body.mode-qam .qam-rail-btn.active {
+ background:linear-gradient(120deg,color-mix(in srgb,var(--depth-deck) 72%,var(--mt-accent)),var(--depth-face));
+ border-color:var(--depth-edge);box-shadow:inset 3px 0 var(--mt-accent),inset 0 1px var(--depth-light),inset 0 -2px var(--depth-ledge);
+}
+body.mode-console .mt-rail-brand .brand-mark {
+ background:linear-gradient(140deg,var(--depth-face),var(--depth-well));
+ box-shadow:inset 0 1px var(--depth-light),0 2px 0 var(--depth-ledge);
+}
+body.mode-console .ac-home .ac-card,
+body.mode-console[data-layout="cockpit"] .ac-home .ac-card,
+body.mode-console[data-layout="cockpit"][data-tone="light"] .ac-home .ac-card,
+body .hh-card,body .bento-card,body .opti-card,body .cpu-card,body .egpu-card,
+body .settings-pane-scroll .settings-pane,body.mode-qam .qam-card,body.mode-qam .qam-mixer-row,body .egpu-panel,body .modal-panel {
+ background:linear-gradient(156deg,var(--depth-face),var(--depth-deck) 51%);
+ border-color:var(--depth-edge);border-radius:12px;
+ box-shadow:inset 0 1px var(--depth-light),inset 0 -2px var(--depth-ledge),0 4px 9px var(--depth-shadow);backdrop-filter:none;
+}
+body.mode-console .ac-home .ac-card:hover,body .hh-card:hover {
+ border-color:var(--depth-edge);box-shadow:inset 0 1px var(--depth-light),inset 0 -2px var(--depth-ledge),0 4px 9px var(--depth-shadow);
+}
+body.mode-console .ac-home .ac-card-head,body .hh-card-head { padding-bottom:3px;border-bottom:1px solid var(--depth-edge); }
+body .ac-card-title,body .hh-card-title { letter-spacing:.015em; }
+body .ac-card-title::before,body .hh-card-title::before { background:var(--mt-accent);box-shadow:none; }
+body .ac-home .ac-strip-cell,body .ac-monitor-bar,body .monitor-strip {
+ background-color:var(--depth-well);border-color:var(--depth-edge);
+ box-shadow:inset 0 1px 2px var(--depth-ledge),inset 0 -1px var(--depth-light);
+}
+body .ac-metric-val,body .monitor-val,body .ac-hero-val,body .qam-stat-value {
+ font-variant-numeric:tabular-nums;text-shadow:0 1px 1px var(--depth-shadow);
+}
+body .pill-btn,body .seg-btn,body .sub-tab-btn,body .top-pill-btn,body .extreme-clean-btn,
+body .extreme-clean-gear,body .toolbox-tile {
+ background:linear-gradient(177deg,var(--depth-face),var(--depth-well));border-color:var(--depth-edge);
+ box-shadow:inset 0 1px var(--depth-light),inset 0 -2px var(--depth-ledge);
+}
+body .pill-btn.active,body .seg-btn.active,body .sub-tab-btn.active,body .toolbox-tile.active {
+ background:linear-gradient(160deg,color-mix(in srgb,var(--depth-deck) 68%,var(--mt-accent)),var(--depth-face));
+ border-color:var(--depth-edge);box-shadow:inset 0 1px var(--depth-light),inset 0 -2px var(--mt-accent);
+}
+body :is(button,input,select,textarea,[role="button"]):focus-visible,body .gp-focused {
+ outline:2px solid var(--depth-ring)!important;outline-offset:-2px;
+}
+/* One visual control group; two independent native buttons and focus targets. */
+@layer maxtool-depth-budget {
+ body.mode-console .extreme-clean-split {
+  display:inline-grid!important;
+  grid-template-columns:minmax(0,auto) max-content;
+  align-items:stretch!important;
+  flex:none;
+  box-sizing:border-box;
+  height:28px;
+  gap:0!important;
+  border:1px solid var(--mt-border)!important;
+  border-radius:8px!important;
+  background:var(--mt-bg-elevated)!important;
+  overflow:hidden;
+  white-space:nowrap;
+ }
+ body.mode-console .extreme-clean-split > #btnExtremeClean,
+ body.mode-console .extreme-clean-split > #btnCleanSettings {
+  display:flex!important;
+  justify-content:center;
+  align-items:center!important;
+  align-self:stretch;
+  box-sizing:border-box;
+  margin:0!important;
+  height:auto!important;
+  min-height:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:var(--mt-text-primary)!important;
+  background:transparent!important;
+  line-height:1;
+ }
+ body.mode-console .extreme-clean-split > #btnExtremeClean { min-width:0; padding:0 9px!important; }
+ body.mode-console .extreme-clean-split > #btnExtremeClean .extreme-clean-txt { padding:0; }
+ body.mode-console .extreme-clean-split > #btnCleanSettings {
+  min-width:27px;
+  padding:0 6px!important;
+  border-inline-start:1px solid var(--mt-border)!important;
+  color:var(--mt-text-secondary)!important;
+  background:color-mix(in srgb,var(--mt-bg-elevated),var(--mt-accent) 10%)!important;
+ }
+ body.mode-console .extreme-clean-split > #btnExtremeClean:hover { background:var(--surface-hover)!important; }
+ body.mode-console .extreme-clean-split > #btnCleanSettings:hover,
+ body.mode-console .extreme-clean-split > #btnCleanSettings.is-on {
+  color:var(--mt-accent)!important;
+  background:color-mix(in srgb,var(--mt-bg-elevated),var(--mt-accent) 17%)!important;
+ }
+ @media (max-width:960px),(max-height:540px) {
+  body.mode-console .extreme-clean-split > #btnCleanSettings { min-width:23px; padding-inline:4px!important; }
+  body.mode-console .extreme-clean-split > #btnExtremeClean { padding-inline:6px!important; }
+ }
+}
+@media (max-width:960px),(max-height:540px) {
+ body.mode-console .ac-home .ac-card-head,body .hh-card-head { padding-bottom:1px; }
+}
+@media (max-width:480px) {
+ body.mode-qam .qam-card,body.mode-qam .qam-mixer-row { border-radius:8px; }
+}
+@media (forced-colors:active) {
+ body :is(button,input,select,textarea,[role="button"]):focus-visible,body .gp-focused { outline-color:Highlight!important; }
+}
+
+/* Use solid surfaces in older glass-themed gates as well. Windows' optional
+   native window material is independent of the WebView effects below. */
+body[data-glass="true"].mode-qam .qam-rail,
+body[data-glass="true"] .modal-panel,
+body.mode-console[data-layout="cockpit"] .ac-home .ac-card,
+body :is(.hero-card,.pill-badge,.action-dock,.cw-group,.modal-backdrop,.settings-nav,.sys-top-chip,
+         .theme-choice-card,.skin-swatch-btn,.plugin-frame-bar,.ac-modal-backdrop,.egpu-sheet,.egpu-panel,.toast,.save-scan-mask),
+body.mode-qam .qam-section {
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+body.mode-qam .qam-section {
+ background:linear-gradient(154deg,var(--depth-face),var(--depth-deck) 60%);
+ border-color:var(--depth-edge);
+ box-shadow:inset 0 1px var(--depth-light),inset 0 -2px var(--depth-ledge),0 3px 8px var(--depth-shadow);
+}
+body .settings-nav,body .cw-group,body .action-dock {
+ background-color:var(--depth-deck);border-color:var(--depth-edge);
+ box-shadow:inset 0 1px var(--depth-light),inset 0 -2px var(--depth-ledge);
+}
+
+/* Keep the viewport's render budget predictable, also on transparent theme presets.
+   CSS-important declarations in this named layer beat older unlayered blur rules. */
+@layer maxtool-depth-budget {
+  :is(body.mode-console, body.mode-qam) *,
+  :is(body.mode-console, body.mode-qam) *::before,
+  :is(body.mode-console, body.mode-qam) *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .max-startup-status[hidden], .max-startup-status [hidden] { display: none !important; }
+}
+/* Raised panel tops and dark lower ledges give depth without moving layers. */
+body.mode-console .ac-home .ac-card,
+body.mode-console[data-layout="cockpit"] .ac-home .ac-card,
+body.mode-qam .qam-section {
+  background: linear-gradient(163deg, var(--depth-face) 0, var(--depth-deck) 40%, var(--depth-base) 100%) !important;
+  border-color: var(--depth-edge) !important;
+  box-shadow: inset 0 1px var(--depth-light), inset 0 -2px var(--depth-ledge),
+              0 2px 0 var(--depth-ledge), 0 6px 10px var(--depth-shadow) !important;
+}
+body.mode-console .ac-home .ac-card-head {
+  background: linear-gradient(96deg, color-mix(in srgb, var(--depth-face) 70%, var(--mt-accent)), transparent 88%);
+  border-radius: 6px 6px 2px 2px;
+}
+@media (forced-colors: active) {
+  body.mode-console .ac-home .ac-card, body.mode-qam .qam-section { border-color: CanvasText !important; }
+}

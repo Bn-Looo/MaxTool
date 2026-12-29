@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MaxTool.Core\MaxTool.Core.csproj" />
+    <Compile Include="..\..\src\MaxTool.App\MaxTool.App.Native\OptiCompatCatalog.cs" Link="OptiCompatCatalog.cs" />
+    <Compile Include="..\..\src\MaxTool.App\MaxTool.App.Native\EtwPresentFpsTracker.cs" Link="EtwPresentFpsTracker.cs" />
+    <Compile Include="..\..\src\MaxTool.App\MaxTool.App.Native\XInputInterop.cs" Link="XInputInterop.cs" />
+    <Compile Include="..\..\src\MaxTool.App\MaxTool.App.Native\RtssSharedMemoryClient.cs" Link="RtssSharedMemoryClient.cs" />
+    <Compile Include="..\..\src\MaxTool.App\MaxTool.App.Native\ViGEmVirtualGamepad.cs" Link="ViGEmVirtualGamepad.cs" />
+    <Compile Include="..\..\src\MaxTool.App\MaxTool.App.Native\Win32Interop.cs" Link="Win32Interop.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/XInputButtons.cs" Link="XInputButtons.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/XInputGamepad.cs" Link="XInputGamepad.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/XInputState.cs" Link="XInputState.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/XInputVibration.cs" Link="XInputVibration.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/ViGEmDs4ReportEx.cs" Link="ViGEmDs4ReportEx.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/Ds4TouchState.cs" Link="Ds4TouchState.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/ViGEmXusbReport.cs" Link="ViGEmXusbReport.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/DisplayFlipBook.cs" Link="DisplayFlipBook.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/OptiCompatAdvice.cs" Link="OptiCompatAdvice.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/RtssEnsureResult.cs" Link="RtssEnsureResult.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/ExclusiveState.cs" Link="ExclusiveState.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/DisplayFlipMonitorStatus.cs" Link="DisplayFlipMonitorStatus.cs" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/RtssWindowHider.cs;../../src/MaxTool.App/MaxTool.App.Native/PresentSamples.cs;../../src/MaxTool.App/MaxTool.App.Native/OptiEvidenceItem.cs" LinkBase="Native" />
+  </ItemGroup>
+</Project>

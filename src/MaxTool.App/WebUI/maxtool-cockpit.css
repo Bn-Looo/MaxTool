@@ -1,0 +1,866 @@
+/* ==========================================================================
+   MaxTool Original Design System — "Dual-Axis Cockpit + 9 Curated Themes"
+   - Independent Left Vertical Navigation Rail + Compact Top Telemetry Header
+   - 9 distinct themes (4 translucent base + 5 custom signature palettes)
+   - Zero-scroll adaptive grid aligned to 1360x760 baseline
+   ========================================================================== */
+
+/* ---------- 1. Base & 5 Custom Signature Themes ---------- */
+
+/* 1) aurora — 星舰电蓝 (Default Signature Translucent Electric Blue) */
+:root,
+body,
+body[data-theme="aurora"] {
+  --mt-bg-base: transparent;
+  --backdrop-wash: rgba(8, 15, 29, 0.62);
+  --backdrop-fallback: radial-gradient(circle at 12% 0%, #112446 0%, #091224 54%, #050a14 100%);
+  --chrome-veil: rgba(9, 17, 32, 0.68);
+  --bg-shell: rgba(9, 17, 32, 0.50);
+  --mt-bg-elevated: rgba(15, 28, 52, 0.72);
+  --mt-bg-card: rgba(14, 25, 46, 0.58);
+  --mt-bg-card-solid: rgba(12, 22, 40, 0.94);
+  --bg-card-hover: rgba(22, 40, 72, 0.72);
+  --mt-bg-row: rgba(148, 197, 255, 0.055);
+  --mt-bg-subtile: rgba(148, 197, 255, 0.045);
+  --mt-bg-well: rgba(4, 10, 22, 0.46);
+  --mt-surface-subtle: rgba(148, 197, 255, 0.075);
+  --surface-hover: rgba(148, 197, 255, 0.13);
+  --surface-active: rgba(56, 189, 248, 0.24);
+
+  --mt-accent: #38bdf8;
+  --accent-solid: #0ea5e9;
+  --mt-accent-grad: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+  --mt-accent-hover: #60cfff;
+  --mt-accent-soft: rgba(56, 189, 248, 0.20);
+  --mt-accent-glow: 0 2px 16px rgba(37, 99, 235, 0.40);
+  --mt-accent-secondary: #22d3ee;
+
+  --mt-success: #34d399;
+  --mt-success-soft: rgba(52, 211, 153, 0.16);
+  --mt-warning: #fbbf24;
+  --mt-warning-soft: rgba(251, 191, 36, 0.16);
+  --mt-danger: #f87171;
+  --mt-danger-soft: rgba(248, 113, 113, 0.16);
+
+  --divider: rgba(186, 222, 255, 0.11);
+  --divider-soft: rgba(186, 222, 255, 0.07);
+  --mt-border: rgba(186, 222, 255, 0.14);
+  --mt-border-subtle: rgba(186, 222, 255, 0.085);
+  --mt-border-strong: rgba(56, 189, 248, 0.52);
+
+  --mt-text-primary: #f1f6ff;
+  --mt-text-strong: #ffffff;
+  --mt-text-secondary: #b6cbe4;
+  --mt-text-muted: #7f9ec0;
+  --mt-text-tertiary: #7f9ec0;
+
+  --mt-radius-sm: 7px;
+  --mt-radius-md: 10px;
+  --mt-radius-lg: 12px;
+  --mt-radius-card: 12px;
+  --mt-radius-inner: 9px;
+  --mt-radius-pill: 999px;
+  --mt-card-shadow: 0 6px 20px rgba(0, 6, 18, 0.28), inset 0 1px 0 rgba(186, 222, 255, 0.09);
+  --modal-surface: rgba(11, 20, 38, 0.94);
+  --mt-toast-bg: rgba(11, 20, 38, 0.94);
+  --mt-dot-color: #38bdf8;
+}
+
+/* 2) cyber-cyan — 赛博霓青 (Custom #1) */
+body[data-theme="cyber-cyan"] {
+  --backdrop-wash: rgba(7, 14, 24, 0.80);
+  --backdrop-fallback: radial-gradient(circle at 12% 0%, #10253b 0%, #08101c 56%, #050a12 100%);
+  --chrome-veil: rgba(9, 18, 30, 0.86);
+  --bg-shell: rgba(9, 17, 28, 0.74);
+  --mt-bg-elevated: rgba(14, 28, 44, 0.86);
+  --mt-bg-card: rgba(13, 24, 38, 0.76);
+  --mt-bg-card-solid: rgba(12, 22, 36, 0.95);
+  --bg-card-hover: rgba(20, 38, 58, 0.88);
+  --surface-active: rgba(6, 182, 212, 0.22);
+
+  --mt-accent: #22d3ee;
+  --accent-solid: #06b6d4;
+  --mt-accent-grad: linear-gradient(135deg, #22d3ee 0%, #0284c7 100%);
+  --mt-accent-hover: #38e0f7;
+  --mt-accent-soft: rgba(6, 182, 212, 0.18);
+  --mt-accent-glow: 0 2px 14px rgba(6, 182, 212, 0.34);
+  --mt-accent-secondary: #34d399;
+  --mt-border-strong: rgba(34, 211, 238, 0.48);
+  --mt-dot-color: #22d3ee;
+}
+
+/* 3) crimson-forge — 暗夜绯红 (Custom #2) */
+body[data-theme="crimson-forge"] {
+  --backdrop-wash: rgba(18, 10, 13, 0.82);
+  --backdrop-fallback: radial-gradient(circle at 12% 0%, #2d141a 0%, #140b0e 55%, #0c0709 100%);
+  --chrome-veil: rgba(22, 12, 15, 0.86);
+  --bg-shell: rgba(19, 11, 14, 0.75);
+  --mt-bg-elevated: rgba(32, 18, 22, 0.86);
+  --mt-bg-card: rgba(28, 16, 20, 0.78);
+  --mt-bg-card-solid: rgba(25, 14, 18, 0.95);
+  --bg-card-hover: rgba(42, 23, 29, 0.88);
+  --surface-active: rgba(239, 68, 68, 0.22);
+
+  --mt-accent: #f87171;
+  --accent-solid: #ef4444;
+  --mt-accent-grad: linear-gradient(135deg, #fb7185 0%, #dc2626 100%);
+  --mt-accent-hover: #fca5a5;
+  --mt-accent-soft: rgba(239, 68, 68, 0.18);
+  --mt-accent-glow: 0 2px 14px rgba(239, 68, 68, 0.35);
+  --mt-accent-secondary: #f59e0b;
+  --mt-border-strong: rgba(248, 113, 113, 0.48);
+  --mt-dot-color: #ef4444;
+}
+
+/* 4) nebula-violet — 星云紫金 (Custom #3) */
+body[data-theme="nebula-violet"] {
+  --backdrop-wash: rgba(14, 11, 24, 0.82);
+  --backdrop-fallback: radial-gradient(circle at 12% 0%, #251942 0%, #110d1e 55%, #090711 100%);
+  --chrome-veil: rgba(18, 14, 30, 0.86);
+  --bg-shell: rgba(16, 12, 26, 0.75);
+  --mt-bg-elevated: rgba(27, 21, 44, 0.86);
+  --mt-bg-card: rgba(24, 18, 39, 0.78);
+  --mt-bg-card-solid: rgba(22, 17, 36, 0.95);
+  --bg-card-hover: rgba(36, 27, 58, 0.88);
+  --surface-active: rgba(168, 85, 247, 0.22);
+
+  --mt-accent: #c084fc;
+  --accent-solid: #a855f7;
+  --mt-accent-grad: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%);
+  --mt-accent-hover: #d8b4fe;
+  --mt-accent-soft: rgba(168, 85, 247, 0.18);
+  --mt-accent-glow: 0 2px 14px rgba(168, 85, 247, 0.36);
+  --mt-accent-secondary: #38bdf8;
+  --mt-border-strong: rgba(192, 132, 252, 0.48);
+  --mt-dot-color: #a855f7;
+}
+
+/* 5) emerald-tactical — 森境翠绿 (Custom #4) */
+body[data-theme="emerald-tactical"] {
+  --backdrop-wash: rgba(9, 17, 15, 0.82);
+  --backdrop-fallback: radial-gradient(circle at 12% 0%, #142b24 0%, #0b1613 55%, #070e0c 100%);
+  --chrome-veil: rgba(11, 21, 18, 0.86);
+  --bg-shell: rgba(10, 19, 16, 0.75);
+  --mt-bg-elevated: rgba(17, 32, 27, 0.86);
+  --mt-bg-card: rgba(15, 28, 24, 0.78);
+  --mt-bg-card-solid: rgba(14, 26, 22, 0.95);
+  --bg-card-hover: rgba(23, 43, 36, 0.88);
+  --surface-active: rgba(16, 185, 129, 0.22);
+
+  --mt-accent: #34d399;
+  --accent-solid: #10b981;
+  --mt-accent-grad: linear-gradient(135deg, #34d399 0%, #059669 100%);
+  --mt-accent-hover: #6ee7b7;
+  --mt-accent-soft: rgba(16, 185, 129, 0.18);
+  --mt-accent-glow: 0 2px 14px rgba(16, 185, 129, 0.34);
+  --mt-accent-secondary: #fbbf24;
+  --mt-border-strong: rgba(52, 211, 153, 0.48);
+  --mt-dot-color: #10b981;
+}
+
+/* 6) sakura-gold — 樱粉暖金 (Custom #5 Light) */
+body[data-theme="sakura-gold"] {
+  --mt-bg-base: transparent;
+  --backdrop-wash: rgba(252, 244, 248, 0.86);
+  --backdrop-fallback: linear-gradient(155deg, #fff5f9 0%, #fae8f0 56%, #fef2f6 100%);
+  --chrome-veil: rgba(255, 249, 252, 0.88);
+  --bg-shell: rgba(252, 245, 249, 0.80);
+  --mt-bg-elevated: rgba(255, 255, 255, 0.92);
+  --mt-bg-card: rgba(255, 255, 255, 0.84);
+  --mt-bg-card-solid: rgba(255, 255, 255, 0.97);
+  --bg-card-hover: rgba(255, 255, 255, 0.96);
+  --mt-bg-row: rgba(219, 39, 119, 0.04);
+  --mt-bg-subtile: rgba(219, 39, 119, 0.03);
+  --mt-bg-well: rgba(219, 39, 119, 0.065);
+  --mt-surface-subtle: rgba(15, 23, 42, 0.04);
+  --surface-hover: rgba(236, 72, 153, 0.09);
+  --surface-active: rgba(236, 72, 153, 0.16);
+
+  --mt-accent: #db2777;
+  --accent-solid: #ec4899;
+  --mt-accent-grad: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+  --mt-accent-hover: #be185d;
+  --mt-accent-soft: rgba(236, 72, 153, 0.14);
+  --mt-accent-glow: 0 2px 12px rgba(236, 72, 153, 0.25);
+  --mt-accent-secondary: #d97706;
+
+  --divider: rgba(131, 24, 67, 0.09);
+  --divider-soft: rgba(131, 24, 67, 0.06);
+  --mt-border: rgba(131, 24, 67, 0.12);
+  --mt-border-subtle: rgba(131, 24, 67, 0.08);
+  --mt-border-strong: rgba(219, 39, 119, 0.42);
+
+  --mt-text-primary: #1f1621;
+  --mt-text-strong: #110b13;
+  --mt-text-secondary: #5c4658;
+  --mt-text-muted: #7d6678;
+  --mt-text-tertiary: #7d6678;
+  --mt-card-shadow: 0 4px 16px rgba(131, 24, 67, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --modal-surface: rgba(255, 252, 254, 0.97);
+  --mt-toast-bg: rgba(255, 252, 254, 0.97);
+  --mt-dot-color: #ec4899;
+}
+
+/* 7) frost — 冰川瓷白 (Light Electric Blue) */
+body[data-theme="frost"] {
+  --mt-bg-base: transparent;
+  --backdrop-wash: rgba(238, 245, 253, 0.72);
+  --backdrop-fallback: linear-gradient(155deg, #f2f7fe 0%, #e4eefb 55%, #edf4fd 100%);
+  --chrome-veil: rgba(244, 249, 255, 0.78);
+  --bg-shell: rgba(240, 247, 254, 0.64);
+  --mt-bg-elevated: rgba(255, 255, 255, 0.82);
+  --mt-bg-card: rgba(255, 255, 255, 0.72);
+  --mt-bg-card-solid: rgba(255, 255, 255, 0.96);
+  --bg-card-hover: rgba(255, 255, 255, 0.90);
+  --mt-bg-row: rgba(37, 99, 235, 0.04);
+  --mt-bg-subtile: rgba(37, 99, 235, 0.032);
+  --mt-bg-well: rgba(15, 23, 42, 0.06);
+  --mt-surface-subtle: rgba(15, 23, 42, 0.045);
+  --surface-hover: rgba(37, 99, 235, 0.09);
+  --surface-active: rgba(37, 99, 235, 0.16);
+
+  --mt-accent: #2563eb;
+  --accent-solid: #2563eb;
+  --mt-accent-grad: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  --mt-accent-hover: #1d4ed8;
+  --mt-accent-soft: rgba(37, 99, 235, 0.14);
+  --mt-accent-glow: 0 2px 12px rgba(37, 99, 235, 0.26);
+  --mt-accent-secondary: #0891b2;
+
+  --divider: rgba(15, 23, 42, 0.09);
+  --divider-soft: rgba(15, 23, 42, 0.06);
+  --mt-border: rgba(30, 64, 175, 0.13);
+  --mt-border-subtle: rgba(30, 64, 175, 0.08);
+  --mt-border-strong: rgba(37, 99, 235, 0.42);
+
+  --mt-text-primary: #0f172a;
+  --mt-text-strong: #020617;
+  --mt-text-secondary: #475569;
+  --mt-text-muted: #64748b;
+  --mt-text-tertiary: #64748b;
+  --mt-card-shadow: 0 4px 16px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --modal-surface: rgba(255, 255, 255, 0.97);
+  --mt-toast-bg: rgba(255, 255, 255, 0.97);
+  --mt-dot-color: #2563eb;
+}
+
+/* 8) liquid-dark — 澄澈深雾 (Translucent Dark) */
+body[data-theme="liquid-dark"] {
+  --backdrop-wash: rgba(16, 26, 32, 0.56);
+  --backdrop-fallback: linear-gradient(150deg, #1b2d36 0%, #132128 55%, #0e191f 100%);
+  --chrome-veil: rgba(15, 25, 31, 0.62);
+  --bg-shell: rgba(15, 25, 31, 0.44);
+  --mt-bg-elevated: rgba(22, 36, 44, 0.64);
+  --mt-bg-card: rgba(20, 33, 40, 0.54);
+  --mt-bg-card-solid: rgba(19, 31, 38, 0.92);
+  --surface-active: rgba(86, 182, 194, 0.22);
+
+  --mt-accent: #68bccb;
+  --accent-solid: #378191;
+  --mt-accent-grad: linear-gradient(135deg, #68bccb 0%, #2d7a8a 100%);
+  --mt-accent-soft: rgba(104, 188, 203, 0.18);
+  --mt-accent-glow: 0 2px 12px rgba(104, 188, 203, 0.26);
+  --mt-accent-secondary: #5ac494;
+  --mt-border-strong: rgba(104, 188, 203, 0.44);
+  --mt-dot-color: #68bccb;
+}
+
+/* 9) liquid-light — 澄澈浅雾 (Translucent Light) */
+body[data-theme="liquid-light"] {
+  --mt-bg-base: transparent;
+  --backdrop-wash: rgba(232, 242, 247, 0.66);
+  --backdrop-fallback: linear-gradient(155deg, #e7f2f7 0%, #dceaf0 56%, #e5f0f5 100%);
+  --chrome-veil: rgba(238, 246, 250, 0.72);
+  --bg-shell: rgba(236, 245, 249, 0.54);
+  --mt-bg-elevated: rgba(255, 255, 255, 0.74);
+  --mt-bg-card: rgba(255, 255, 255, 0.66);
+  --mt-bg-card-solid: rgba(250, 253, 255, 0.94);
+  --mt-bg-row: rgba(15, 38, 48, 0.04);
+  --mt-bg-well: rgba(15, 38, 48, 0.065);
+  --mt-surface-subtle: rgba(255, 255, 255, 0.45);
+  --surface-hover: rgba(255, 255, 255, 0.72);
+  --surface-active: rgba(14, 116, 144, 0.15);
+
+  --mt-accent: #0e7490;
+  --accent-solid: #0e7490;
+  --mt-accent-grad: linear-gradient(135deg, #06b6d4 0%, #0e7490 100%);
+  --mt-accent-hover: #155e75;
+  --mt-accent-soft: rgba(14, 116, 144, 0.14);
+  --mt-accent-glow: 0 2px 10px rgba(14, 116, 144, 0.22);
+  --mt-accent-secondary: #0284c7;
+
+  --divider: rgba(15, 38, 48, 0.10);
+  --divider-soft: rgba(15, 38, 48, 0.06);
+  --mt-border: rgba(15, 38, 48, 0.12);
+  --mt-border-subtle: rgba(15, 38, 48, 0.08);
+  --mt-border-strong: rgba(14, 116, 144, 0.38);
+
+  --mt-text-primary: #0f252e;
+  --mt-text-strong: #061318;
+  --mt-text-secondary: #395560;
+  --mt-text-muted: #587480;
+  --mt-text-tertiary: #587480;
+  --mt-card-shadow: 0 4px 14px rgba(15, 38, 48, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --modal-surface: rgba(248, 252, 254, 0.96);
+  --mt-toast-bg: rgba(248, 252, 254, 0.96);
+  --mt-dot-color: #0e7490;
+}
+
+/* ---------- 2. Dual-Axis Shell: Left Vertical Rail + Top Telemetry Header ---------- */
+
+body.mode-console .app-shell.mt-layout-rail {
+  display: grid !important;
+  grid-template-columns: 82px minmax(0, 1fr) !important;
+  grid-template-rows: 42px minmax(0, 1fr) 28px !important;
+  grid-template-areas:
+    "rail top"
+    "rail main"
+    "rail foot" !important;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body.mode-qam .mt-side-rail {
+  display: none !important;
+}
+
+body.mode-console .mt-side-rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px 8px 6px;
+  background: var(--chrome-veil);
+  border-right: 1px solid var(--mt-border);
+  box-shadow: 1px 0 0 rgba(0, 0, 0, 0.15);
+  z-index: 20;
+  gap: 6px;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  -webkit-app-region: drag;
+}
+
+body.mode-console .mt-side-rail button,
+body.mode-console .mt-side-rail nav {
+  -webkit-app-region: no-drag;
+}
+
+body.mode-console .mt-rail-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 8px;
+  width: 100%;
+  border-bottom: 1px solid var(--divider-soft);
+}
+
+body .brand-mark {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+}
+
+body .brand-mark img,
+body .brand-mark svg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+body.mode-console .mt-rail-brand .brand-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+}
+
+body .brand-title {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.3px !important;
+  color: var(--mt-text-strong) !important;
+}
+
+body .brand-sub {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: var(--mt-accent-secondary) !important;
+}
+
+/* Vertical Navigation Dock */
+body.mode-console .top-nav.mt-rail-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 2px 0 !important;
+  gap: 5px !important;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+body.mode-console .mt-rail-bumper {
+  align-self: center;
+  font-size: 9.5px !important;
+  padding: 1px 7px !important;
+  opacity: 0.72;
+}
+
+body.mode-console .top-nav.mt-rail-nav .tab-btn {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 9px 4px !important;
+  border-radius: 10px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--mt-text-secondary) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  transition: all 0.16s ease !important;
+}
+
+body.mode-console .top-nav.mt-rail-nav .tab-btn:hover {
+  color: var(--mt-text-strong) !important;
+  background: var(--mt-surface-subtle) !important;
+}
+
+body.mode-console .top-nav.mt-rail-nav .tab-btn.active {
+  color: #ffffff !important;
+  background: var(--mt-accent-grad) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  box-shadow: var(--mt-accent-glow) !important;
+}
+
+body.mode-console .mt-rail-footer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px solid var(--divider-soft);
+  flex-shrink: 0;
+}
+
+body.mode-console .mt-rail-brand {
+  flex-shrink: 0;
+}
+
+body.mode-console .settings-pane-scroll {
+  padding-bottom: 24px !important;
+}
+
+@media (max-height: 820px) {
+  body.mode-console .mt-side-rail {
+    padding: 6px 6px !important;
+    gap: 4px !important;
+  }
+  body.mode-console .mt-rail-brand {
+    padding-bottom: 5px !important;
+  }
+  body.mode-console .top-nav.mt-rail-nav {
+    gap: 3px !important;
+  }
+  body.mode-console .top-nav.mt-rail-nav .tab-btn {
+    padding: 6px 4px !important;
+    gap: 2px !important;
+  }
+}
+
+body.mode-console .mt-rail-tool {
+  width: 100% !important;
+  justify-content: center !important;
+  padding: 5px 4px !important;
+  font-size: 10.5px !important;
+  border-radius: 8px !important;
+  white-space: nowrap !important;
+}
+
+/* Compact Top Command Bar */
+body.mode-console .top-bar.mt-top-bar {
+  grid-area: top;
+  height: 42px !important;
+  min-height: 42px !important;
+  background: var(--chrome-veil) !important;
+  border-bottom: 1px solid var(--mt-border) !important;
+  padding: 0 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+body.mode-console .mt-top-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  -webkit-app-region: no-drag;
+}
+
+/* Re-enable compact APU & System telemetry chips in spacious left-rail top bar */
+body.mode-console .mt-top-telemetry #topApuChip,
+body.mode-console .mt-top-telemetry #topSysChip {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--mt-text-primary) !important;
+  padding: 4px 10px !important;
+}
+
+body.mode-console[data-ui-fit="scaled"] .mt-top-telemetry #topSysChip {
+  display: none !important;
+}
+
+/* ---------- 3B. Dual Original Home Layout Modes (bento = 双擎分屏舱 / cockpit = 全景指挥台) ---------- */
+
+body.mode-console[data-layout="cockpit"] .ac-home {
+  gap: 10px !important;
+}
+
+/* 全景指挥台：顶部 11 格独立半透明遥测胶囊仪表带 */
+body.mode-console[data-layout="cockpit"] .ac-home .ac-strip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 6px !important;
+}
+
+body.mode-console[data-layout="cockpit"] .ac-home .ac-strip-cell {
+  background: var(--mt-bg-card) !important;
+  border: 1px solid var(--mt-border) !important;
+  border-top: 2px solid var(--accent-solid) !important;
+  border-radius: 9px !important;
+  padding: 5px 8px !important;
+  box-shadow: var(--mt-card-shadow) !important;
+}
+
+/* 全景指挥台：左右主次互换（左 46% 悬浮窗与显示 / 右 54% 宽幅功耗与大温控曲线）+ 更通透玻璃底 */
+body.mode-console[data-layout="cockpit"] .ac-home .ac-cols {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr) !important;
+  direction: rtl;
+}
+
+body.mode-console[data-layout="cockpit"] .ac-home .ac-cols > * {
+  direction: ltr;
+}
+
+body.mode-console[data-layout="cockpit"] .ac-home .ac-card {
+  background: rgba(14, 22, 38, 0.42) !important;
+  backdrop-filter: blur(10px) !important;
+  border-color: var(--mt-border) !important;
+}
+
+body.mode-console[data-layout="cockpit"][data-tone="light"] .ac-home .ac-card {
+  background: rgba(255, 255, 255, 0.56) !important;
+}
+
+body.mode-console .main-view {
+  grid-area: main;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+body.mode-console .bottom-legend,
+body.mode-console .bottom-bar {
+  grid-area: foot;
+  height: 28px !important;
+  min-height: 28px !important;
+  background: var(--chrome-veil) !important;
+  border-top: 1px solid var(--mt-border) !important;
+}
+
+body .env-adapt-btn,
+body .top-pill-btn,
+body .gp-status-chip,
+body .extreme-clean-btn {
+  border-radius: 8px !important;
+  border: 1px solid var(--mt-border) !important;
+  background: var(--mt-bg-elevated) !important;
+}
+
+body .env-adapt-btn:hover,
+body .top-pill-btn:hover,
+body .gp-status-chip:hover,
+body .extreme-clean-btn:hover {
+  border-color: var(--mt-border-strong) !important;
+  background: var(--bg-card-hover) !important;
+}
+
+body .egpu-adapt-btn.is-active,
+body .egpu-adapt-btn.active {
+  border-color: var(--mt-accent-secondary) !important;
+  color: var(--mt-accent-secondary) !important;
+}
+
+/* ---------- 3. Precision Cards & Controls ---------- */
+
+body .ac-home {
+  gap: 10px !important;
+}
+
+body .ac-home .ac-card,
+body .hh-card,
+body .bento-card,
+body .opti-card,
+body .cpu-card,
+body .egpu-card {
+  background: var(--mt-bg-card) !important;
+  border: 1px solid var(--mt-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--mt-card-shadow) !important;
+  transition: border-color 0.18s ease !important;
+}
+
+body .ac-home .ac-card:hover,
+body .hh-card:hover {
+  border-color: var(--mt-border-strong) !important;
+}
+
+body .ac-card-head,
+body .hh-card-head {
+  border-bottom: 1px solid var(--divider-soft) !important;
+  padding-bottom: 7px !important;
+  margin-bottom: 8px !important;
+}
+
+body .ac-card-title,
+body .hh-card-title {
+  font-weight: 700 !important;
+  letter-spacing: 0.2px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+body .ac-card-title::before,
+body .hh-card-title::before {
+  content: "";
+  width: 3px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--mt-accent-grad);
+  flex-shrink: 0;
+}
+
+body .ac-monitor-bar,
+body .monitor-strip {
+  background: var(--mt-bg-card) !important;
+  border: 1px solid var(--mt-border) !important;
+  border-left: 3px solid var(--accent-solid) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--mt-card-shadow) !important;
+}
+
+body .ac-metric-val,
+body .monitor-val {
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 700 !important;
+  color: var(--mt-text-strong) !important;
+}
+
+body .pill-btn,
+body .seg-btn,
+body .btn,
+body .sub-tab-btn,
+body .toolbox-tile {
+  border-radius: 8px !important;
+  border: 1px solid var(--mt-border) !important;
+  transition: all 0.15s ease !important;
+}
+
+body .pill-btn.active,
+body .seg-btn.active,
+body .btn-primary,
+body .sub-tab-btn.active {
+  background: var(--mt-accent-grad) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  box-shadow: var(--mt-accent-glow) !important;
+  font-weight: 600 !important;
+}
+
+body .pill-btn:hover:not(.active),
+body .seg-btn:hover:not(.active),
+body .toolbox-tile:hover:not(.active) {
+  border-color: var(--mt-border-strong) !important;
+  background: var(--surface-hover) !important;
+}
+
+body .toolbox-tile.active {
+  background: var(--mt-accent-soft) !important;
+  border-color: var(--mt-border-strong) !important;
+  color: var(--mt-accent) !important;
+}
+
+body .switch.on {
+  background: var(--mt-accent-grad) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: var(--mt-accent-glow) !important;
+}
+
+body input[type="range"] {
+  accent-color: var(--accent-solid) !important;
+}
+
+body input[type="range"]::-webkit-slider-thumb {
+  background: var(--accent-solid) !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: var(--mt-accent-glow) !important;
+}
+
+body input[type="range"].gp-focused {
+  outline: 2px solid var(--mt-accent) !important;
+  outline-offset: 3px !important;
+  border-radius: 6px !important;
+  box-shadow: 0 0 0 4px var(--mt-accent-soft) !important;
+}
+
+body.mode-console[data-ui-fit="scaled"] .app-shell.mt-layout-rail {
+  grid-template-columns: 74px minmax(0, 1fr) !important;
+}
+
+body .hh-card-badge {
+  background: var(--mt-accent-soft) !important;
+  color: var(--mt-accent) !important;
+  border: 1px solid var(--mt-border-strong) !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- 4. 3x3 Theme Swatch Grid & Custom Swatch Dots ---------- */
+
+body .theme-choice-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+body .theme-choice-card {
+  padding: 9px 11px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--mt-border) !important;
+  background: var(--mt-bg-row) !important;
+}
+
+body .theme-choice-card.active {
+  border-color: var(--accent-solid) !important;
+  background: var(--mt-accent-soft) !important;
+  box-shadow: var(--mt-accent-glow) !important;
+}
+
+.skin-dot.aurora { background: linear-gradient(135deg, #0b162c 48%, #2563eb 52%) !important; }
+.skin-dot.cyber-cyan { background: linear-gradient(135deg, #091322 48%, #06b6d4 52%) !important; }
+.skin-dot.crimson-forge { background: linear-gradient(135deg, #190d11 48%, #ef4444 52%) !important; }
+.skin-dot.nebula-violet { background: linear-gradient(135deg, #140f24 48%, #a855f7 52%) !important; }
+.skin-dot.emerald-tactical { background: linear-gradient(135deg, #0b1714 48%, #10b981 52%) !important; }
+.skin-dot.sakura-gold { background: linear-gradient(135deg, #fff1f7 48%, #ec4899 52%) !important; }
+.skin-dot.frost { background: linear-gradient(135deg, #eff6ff 48%, #2563eb 52%) !important; }
+.skin-dot.liquid-dark { background: linear-gradient(135deg, #16252c 48%, #56b6c2 52%) !important; }
+.skin-dot.liquid-light { background: linear-gradient(135deg, #e4f0f5 48%, #0e7490 52%) !important; }
+
+/* ---------- 5. QAM Side Panel Cockpit Styling ---------- */
+
+body.mode-qam .qam-rail {
+  background: var(--chrome-veil) !important;
+  border-left: 1px solid var(--mt-border) !important;
+}
+
+body.mode-qam .qam-rail-btn.active {
+  background: var(--mt-accent-grad) !important;
+  color: #ffffff !important;
+  box-shadow: var(--mt-accent-glow) !important;
+}
+
+/* ---------- 6. About Page Brand & Open-Source License Section ---------- */
+
+body .about-brand-icon {
+  width: 54px !important;
+  height: 54px !important;
+  padding: 0 !important;
+  border-radius: 13px !important;
+  background: transparent !important;
+  border: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.30) !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+}
+
+body .about-brand-icon img,
+body .about-brand-icon svg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+.license-notice-card {
+  margin-top: 12px;
+  padding: 14px 16px !important;
+}
+
+.license-notice-meta {
+  font-size: 12px;
+  color: var(--mt-text-secondary);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+
+.license-notice-meta strong {
+  color: var(--mt-text-strong);
+}
+
+.license-details {
+  border: 1px solid var(--mt-border-subtle);
+  border-radius: 8px;
+  background: var(--mt-bg-well);
+  padding: 8px 12px;
+}
+
+.license-details summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mt-accent);
+  user-select: none;
+  outline: none;
+}
+
+.license-pre {
+  margin: 10px 0 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--divider-soft);
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--mt-text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}

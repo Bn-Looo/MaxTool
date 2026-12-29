@@ -1,0 +1,554 @@
+/* Layout-only layer for MaxTool's own console. Never target the side panel. */
+body.mode-console #mainView :is([data-home-card], [data-home-layout] > section, #mtOsdStylePane)[hidden] {
+  display: none !important;
+}
+body.mode-console #mainView .mt-home-controls-header,
+body.mode-console #mainView .mt-home-layout-entry {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-inline-size: 0;
+}
+body.mode-console #mainView .mt-home-layout-entry { justify-content: flex-start; }
+body.mode-console #mainView .ac-home .ac-cols[data-home-layout] {
+  display: grid !important;
+  direction: ltr;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) !important;
+  /* Old media queries carried a second, empty grid row into zoomed windows. */
+  grid-template-rows: auto !important;
+  align-content: stretch !important;
+  align-items: stretch !important;
+  flex: 1 0 auto !important;
+  max-height: none !important;
+  gap: var(--home-gap) !important;
+}
+body.mode-console #mainView .ac-home .ac-cols[data-home-layout]::before { content: none !important; }
+body.mode-console #mainView .ac-home .ac-cols[data-home-layout="compact"],
+body.mode-console #mainView .ac-home .ac-cols[data-home-layout]:has(> :is(.mt-home-performance, .mt-home-readouts)[hidden]) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+/* The responsive grid owns these wrappers; legacy first-section width/float rules target the old cards. */
+body.mode-console #mainView .ac-home .ac-cols[data-home-layout] > :is(.mt-home-performance, .mt-home-readouts) {
+  grid-area: auto !important;
+  align-self: stretch !important;
+  min-inline-size: 0;
+  min-block-size: min-content !important;
+  gap: var(--home-gap) !important;
+  width: auto !important;
+  margin: 0 !important;
+  justify-self: stretch !important;
+  float: none !important;
+  clear: none !important;
+}
+/* Size against the unzoomed shell. Details expand into the one existing page scroller. */
+body.mode-console #mainView .ac-home[data-home-layout] {
+  --home-height: calc(100vh / var(--max-ui-scale, 1));
+  --home-gap: clamp(7px, calc(var(--home-height) * .012 - 2px), 14px);
+  --home-control: clamp(28px, calc(var(--home-height) * .05 - 10px), 44px);
+  --home-pad: clamp(7px, calc(var(--home-height) * .025 - 12px), 16px);
+  --home-split: minmax(0, 1.55fr) minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--home-gap) !important;
+  padding: 5px 12px 9px !important;
+  overflow: auto !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] > :is(.mt-home-controls-header,.bento-svc-strip) {
+  flex: 0 0 auto;
+}
+body.mode-console #mainView .mt-home-controls-header > strong {
+  color: var(--mt-glass-ink); font-size: 15px;
+}
+/* Keep text readable on any user wallpaper without tinting the uncovered image. */
+body.mode-console.has-custom-wallpaper #mainView .ac-home[data-home-layout] :is(.mt-home-controls-header > strong, .bento-svc-strip > span) {
+  --home-label-backdrop: rgb(var(--mt-look-btn, 11 29 47));
+  background-color: var(--home-label-backdrop);
+  box-shadow: 0 0 0 3px var(--home-label-backdrop);
+  border-radius: 4px;
+  color: var(--mt-glass-ink);
+}
+
+body.mode-console #mainView .ac-home[data-home-layout] .ac-col > [data-home-card] {
+  box-sizing: border-box;
+  min-height: min-content !important;
+  height: auto !important;
+  padding: var(--home-pad) 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--mt-glass-rule) !important;
+  overflow: visible !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-col > .ac-card {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-between !important;
+  gap: clamp(4px, calc(var(--home-height) * .022 - 13px), 11px) !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-col > .ac-card > * {
+  flex-shrink: 0;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-card-head {
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-card-head > span:first-child {
+  font-size: 14px; white-space: nowrap !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] :is(.ac-card-head,.ac-row,.ac-stage-left,.ac-chips,.ac-osd-level-row,.seg-group) {
+  flex-wrap: wrap !important;
+  min-width: 0;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .mt-home-performance > [data-home-card="power"] {
+  flex: .28 0 auto !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .mt-home-performance > [data-home-card="power"] > .ac-chips {
+  display: flex; gap: 5px;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-chips > .tdp-chip-btn {
+  flex: 1 0 54px; min-height: var(--home-control); padding: 3px 5px !important;
+  font-size: 12px !important; white-space: nowrap;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .mt-home-performance > .ac-fan-card {
+  flex: 1 0 auto !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-fan-card > .ac-fan-preview {
+  position: relative !important;
+  flex: 1 0 92px !important;
+  min-height: 92px !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-fan-preview > .fan-curve-svg {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important; max-height: none !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-fan-presets-row {
+  flex: 1 1 auto; max-width: 100%; gap: 5px;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-fan-presets-row button {
+  max-width: 100%; overflow-wrap: anywhere; white-space: normal;
+}
+body.mode-console #mainView .ac-home .mt-home-readouts .ac-strip {
+  display: grid;
+  grid-auto-flow: row !important;
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  grid-auto-columns: initial !important;
+  grid-auto-rows: minmax(min-content,1fr);
+  gap: 5px !important;
+  min-inline-size: 0;
+  flex: 1.2 0 auto;
+}
+body.mode-console #mainView .ac-home .mt-home-readouts .ac-strip-cell {
+  display: grid; min-inline-size: 0;
+  align-content: center; justify-items: end;
+  text-align: end; padding: 2px 8px !important;
+  border: none !important; border-inline-start: 1px solid var(--mt-glass-rule) !important;
+}
+body.mode-console #mainView .ac-home .mt-home-readouts .ac-strip-cell:nth-child(4n+1) {
+  border-inline-start: none !important;
+}
+body.mode-console #mainView .ac-home .mt-home-readouts .ac-strip-k {
+  color: var(--mt-glass-muted); font-size: 12px; overflow: visible; white-space: normal;
+}
+body.mode-console #mainView .ac-home .mt-home-readouts .ac-strip-v {
+  white-space: nowrap; overflow: visible;
+  color: var(--mt-glass-ink); font-variant-numeric: tabular-nums;
+  font-size: clamp(13px, calc(var(--home-height) * .016), 18px);
+}
+body.mode-console #mainView .ac-home[data-home-layout="deep"] .mt-home-readouts .ac-strip-cell {
+  border-radius: 7px;
+  border: 1px solid var(--mt-glass-edge) !important;
+  background: var(--mt-glass-plain) !important;
+  padding-block: 5px !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-col > .ac-osd-card {
+  flex: 1 0 auto !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-col > .ac-card-slim {
+  flex: .35 0 auto !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-col > .ac-card-slim .seg-group {
+  max-width: 100%;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-osd-level-rows { gap: var(--home-gap); }
+body.mode-console #mainView .ac-home[data-home-layout] .ac-osd-level-row > [data-osd-style-editor] {
+  flex: 0 0 auto;
+}
+body.mode-console #mainView .ac-home[data-home-layout] :is(.ac-seg-btn, .ac-chip, .pill-btn, .step-btn) {
+  min-height: var(--home-control);
+}
+body.mode-console #mainView .ac-home[data-home-layout] .mt-quick-charge .cw-charge-row {
+  min-height: 41px !important; padding: 0 !important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .mt-quick-charge .cw-row-copy { flex-basis: 200px; }
+body.mode-console #mainView .ac-home[data-home-layout] .mt-quick-charge .cw-row-sub {
+  font-size: 12px; line-height: 1.35; color: var(--mt-glass-muted); overflow-wrap: anywhere;
+}
+body.mode-console #mainView .mt-quick-charge .hh-card-head { display: flex !important; align-items: center; justify-content: space-between; }
+body.mode-console #mainView .mt-quick-charge .mt-charge-heading {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+body.mode-console #mainView .mt-quick-charge .ac-charge-box { height: auto; }
+body.mode-console #mainView .mt-quick-charge .ac-charge-step { width: 30px; height: 30px; }
+body.mode-console #mainView .mt-quick-charge .ac-charge-num { min-width: 3ch; }
+body.mode-console #mainView .mt-quick-charge .cw-charge-control:has(:disabled[role="switch"]) {
+  color: var(--mt-glass-muted);
+}
+body.mode-console #mainView .ac-home[data-home-layout] #acFanLive {
+  color: var(--mt-glass-ink) !important;
+  background: var(--mt-glass-plain) !important;
+  border-color: var(--mt-glass-rule) !important;
+}
+body.mode-console #mainView .ac-home #mtOsdStylePane { display: grid; gap: 6px; min-inline-size: 0; }
+body.mode-console #mainView .ac-home #mtOsdStylePane > .ac-row { min-inline-size: 0; flex-wrap: wrap; }
+body.mode-console #mainView .ac-home #mtOsdStylePane .ac-osd-sep-font-row:has(.ac-k-inline) { display: flex; }
+body.mode-console #mainView .mt-home-editor .mt-home-editor-panel {
+  display: flex; flex-direction: column;
+  width: min(680px,100%); max-height: 100%; overflow: visible;
+}
+body.mode-console #mainView .mt-home-editor :is(.ac-modal-head,.ac-modal-foot) {
+  flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+body.mode-console #mainView .mt-home-editor .ac-modal-foot { justify-content: end; padding-top: 10px; }
+body.mode-console #mainView .mt-home-editor [data-home-layout-restore] { margin-inline-end: auto; }
+body.mode-console #mainView .mt-home-editor-body { min-height: 0; padding: 6px 8px; overflow: auto; }
+body.mode-console #mainView .mt-home-editor-body p { margin: 7px 0; }
+body.mode-console #mainView .mt-home-editor-body h3 { margin: 10px 0 6px; font-size: 1rem; }
+body.mode-console #mainView .mt-home-layout-options {
+  display: grid; gap: 8px; grid-template-columns: repeat(auto-fit,minmax(min(100%,155px),1fr));
+}
+body.mode-console #mainView .mt-home-editor-panel button:not(.ac-modal-x) {
+  min-height: 38px; height: auto; padding: 6px 10px; white-space: normal;
+}
+body.mode-console #mainView .mt-home-layout-preview {
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 6px;
+  border: 1px solid var(--mt-glass-rule); border-radius: 10px; padding: 8px; margin-block: 8px;
+}
+body.mode-console #mainView .mt-home-layout-preview[data-preview-layout="compact"],
+body.mode-console #mainView .mt-home-layout-preview:has(> .mt-home-preview-column[hidden]) {
+  grid-template-columns: minmax(0,1fr);
+}
+body.mode-console #mainView .mt-home-preview-column:not([hidden]) {
+  display: flex; flex-direction: column; gap: 4px;
+}
+body.mode-console #mainView .mt-home-preview-column > span:not([hidden]) {
+  display: grid; align-items: center;
+  min-height: 26px; flex: 1 0 auto; border: 1px solid var(--mt-glass-rule); border-radius: 5px;
+  background: var(--mt-glass-plain); color: var(--mt-glass-ink); padding: 3px 8px;
+}
+body.mode-console #mainView .mt-home-preview-column > span[data-preview-card="power"] { flex-grow: 1.4; }
+body.mode-console #mainView .mt-home-preview-column > span[data-preview-card="telemetry"] { min-height: 40px; }
+body.mode-console #mainView .mt-home-preview-column > span[data-preview-card="osd"] { min-height: 52px; }
+body.mode-console #mainView .mt-home-layout-preview[data-preview-layout="deep"] span[data-preview-card="telemetry"] {
+  min-height: 54px; border-color: var(--mt-glass-focus);
+}
+body.mode-console #mainView .mt-home-layout-cards [aria-checked=true]::before { content: "✓"; margin-right: 6px; }
+@media (max-height: 520px) and (min-width: 480px) {
+  /* The shell already normalizes the viewport zoom. Reclaim padding, not text or controls. */
+  body.mode-console #mainView .ac-home[data-home-layout] { --home-gap: 5px; --home-pad: 4px; padding-block: 3px !important; }
+  body.mode-console #mainView .ac-home[data-home-layout] > .bento-svc-strip.is-info { padding-block: 2px; }
+}
+
+@media (max-height: 560px) and (min-width: 480px) {
+  body.mode-console #mainView .ac-home[data-home-layout]:has(> .bento-svc-strip.is-info) { --home-gap: 5px; --home-pad: 4px; padding-block: 3px !important; }
+  body.mode-console #mainView .ac-home[data-home-layout] > .bento-svc-strip.is-info { padding-block: 2px; }
+}
+
+@media (max-height: 450px) and (min-width: 480px) {
+  body.mode-console #mainView .ac-home[data-home-layout]:has(> .bento-svc-strip.is-info) { --home-gap: 3px; }
+}
+
+body.mode-console #mainView .mt-home-editor-error { color: var(--mt-danger, #bb2929); }
+body.mode-console #mainView .ac-home[data-home-layout="compact"] .ac-cols,
+body.mode-console #mainView .ac-home[data-home-layout] .ac-cols:has(> .ac-col[hidden]) {
+  flex: 0 0 auto !important;
+}
+@media (max-width: 479px) {
+  body.mode-console #mainView .ac-home .ac-cols[data-home-layout] {
+    grid-template-columns: minmax(0, 1fr) !important; flex: 0 0 auto !important;
+  }
+  body.mode-console #mainView .ac-home .mt-home-readouts .ac-strip {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+  body.mode-console #mainView .mt-home-layout-preview { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Cross-route presentation, retaining each route's own controls and scroll state. */
+body.mode-console #mainView .ks-route { container: ks-route / inline-size; min-inline-size: 0; }
+body.mode-console #mainView .mt-input-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 2.9fr) minmax(264px, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "wheel wheel" "editor feedback";
+  gap: 10px;
+}
+body.mode-console #mainView .mt-input-gamepad {
+  grid-template-areas: "editor feedback";
+  grid-template-rows: minmax(0, 1fr);
+}
+body.mode-console #mainView .mt-input-wheel {
+  grid-area: wheel;
+  align-self: start;
+  margin: 0;
+  padding: 4px 12px !important;
+}
+body.mode-console #mainView .mt-input-wheel .hh-card-head {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+body.mode-console #mainView .mt-input-editor {
+  grid-area: editor;
+  container: ks-editor / inline-size;
+  min-width: 0; min-height: 0; overflow: auto;
+}
+body.mode-console #mainView .mt-input-feedback {
+  grid-area: feedback;
+  display: grid; align-content: start; gap: 10px;
+  min-width: 0; min-height: 0; overflow: auto;
+  overflow-wrap: anywhere;
+}
+body.mode-console #mainView .mt-input-feedback > .mt-route-card {
+  margin: 0;
+  padding: 12px !important;
+  border: 1px solid var(--mt-border) !important;
+  border-radius: 12px !important;
+}
+body.mode-console #mainView .mt-input-feedback > .btn { justify-self: start; }
+body.mode-console #mainView .mt-input-feedback p { margin: 5px 0; line-height: 1.55; }
+body.mode-console #mainView .mt-input-feedback :is(.hh-card-head,.comp-actions,.cw-row,.diag-capture-head,.diag-capture-head > div,.diag-log-row) {
+  flex-wrap: wrap; min-width: 0; max-width: 100%;
+}
+body.mode-console #mainView .mt-input-feedback :is(.diag-chip,.diag-log-row > span,.cw-row-sub,.cw-row-title) {
+  white-space: normal; overflow-wrap: anywhere; min-width: 0;
+}
+body.mode-console #mainView .mt-input-feedback .diag-capture-log { max-height: none; overflow: visible; }
+body.mode-console #mainView .mt-input-feedback .diag-capture-panel { margin-inline: 0 !important; }
+body.mode-console #mainView .mt-input-feedback .hh-card .hh-card { padding: 4px !important; }
+body.mode-console #mainView .mt-input-editor > .page-scroll { gap: 10px; min-width: 0; }
+body.mode-console #mainView .mt-input-editor :is(.hh-card-head,.cw-row,.hh-card-head > div,.comp-actions,.backkey-slot-row) {
+  min-width: 0; flex-wrap: wrap; max-width: 100%;
+}
+body.mode-console #mainView .mt-input-editor .cw-row-copy { flex: 1 1 15em; min-width: 0; }
+body.mode-console #mainView .mt-input-editor :is(.cw-row-sub,.cw-row-title,.hh-card-badge) {
+  white-space: normal; overflow-wrap: anywhere;
+}
+body.mode-console #mainView .ks-route :is(.btn,.ks-row,.ks-tab,.sub-tab-btn) {
+  min-height: 44px !important; max-width: 100%; white-space: normal;
+}
+body.mode-console #mainView .mt-game-workspace,
+body.mode-console #mainView .mt-game-route { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+body.mode-console #mainView .mt-game-workspace { height: 100%; }
+body.mode-console #mainView .mt-game-route { flex: 1; }
+body.mode-console #mainView .mt-game-context-bar,
+body.mode-console #mainView .mt-game-target,
+body.mode-console #mainView .mt-game-save-target {
+  display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap;
+}
+body.mode-console #mainView .mt-game-context-bar { justify-content: space-between; padding-block: 2px 5px; }
+body.mode-console #mainView .mt-game-target select { min-width: 0; max-width: min(235px,100%); }
+body.mode-console #mainView .mt-game-save-target { padding: 5px 8px; }
+body.mode-console #mainView .mt-game-report { padding: 9px; overflow: auto; }
+body.mode-console #mainView .mt-game-report table { border-collapse: collapse; inline-size: 100%; text-align: start; }
+body.mode-console #mainView .mt-game-report :is(th,td) { text-align: start; padding: 5px 6px; border-bottom: 1px solid var(--mt-border); }
+body.mode-console #mainView .mt-game-report-table { overflow: auto; }
+body.mode-console #mainView .mt-cpu-advanced {
+  margin-block-start: 7px; padding: 5px; border: 1px solid var(--mt-border); border-radius: 7px;
+}
+body.mode-console #mainView .mt-cpu-advanced > summary { padding: 4px; cursor: pointer; }
+body.mode-console #mainView .mt-cpu-scope { margin: 3px 0 7px; }
+body.mode-console #mainView .mt-settings-scene-grid {
+  padding: 8px; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,205px),1fr)); gap: 8px;
+}
+body.mode-console #mainView .mt-settings-scene-grid > section {
+  border: 1px solid var(--mt-border); padding: 8px; border-radius: 8px; min-inline-size: 0;
+}
+body.mode-console #mainView .mt-settings-scene-grid p { margin: 4px 0 7px; }
+body.mode-console #egpuSheet .egpu-kv-row {
+  display: grid; grid-template-columns: minmax(69px, .75fr) minmax(0, 1.75fr); gap: 8px; align-items: baseline;
+}
+body.mode-console #egpuSheet .egpu-kv-row > b {
+  min-width: 0; max-inline-size: 100%; justify-self: end; overflow-wrap: anywhere;
+  text-align: end; font-variant-numeric: tabular-nums;
+}
+body.mode-console #egpuSheet .mt-egpu-tuning-card .egpu-ctrl-row {
+  display: grid; grid-template-columns: 96px minmax(0,1fr) 108px;
+}
+body.mode-console #egpuSheet .egpu-ctrl-val {
+  text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+body.mode-console #egpuSheet .egpu-ctrl-k small { display: block; }
+body.mode-console #egpuSheet .egpu-range { min-width: 0; width: 100%; }
+body.mode-console #egpuSheet .egpu-body { gap: 10px; padding: 12px 14px; }
+body.mode-console #egpuSheet .egpu-head { flex: 0 0 auto; flex-wrap: wrap; }
+body.mode-console #egpuSheet .egpu-card { padding: 12px !important; }
+body.mode-console #egpuSheet .egpu-card-head { flex-wrap: wrap; }
+body.mode-console #egpuSheet .egpu-sensors {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(104px, 1fr)); gap: 8px;
+}
+body.mode-console #egpuSheet .egpu-sensor {
+  display: grid; justify-items: end; gap: 4px; padding: 6px 10px;
+}
+body.mode-console #egpuSheet .egpu-sensor b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.mode-console #egpuSheet #egpuEvidence summary { padding: 8px 4px; cursor: pointer; }
+body.mode-console #egpuSheet #egpuEvidence :is(select,input) { max-width: 100%; }
+body.mode-console #egpuSheet #egpuEvidence label { display: block; margin: 8px 0; }
+body.mode-console #egpuSheet #egpuTuneBadge { white-space: normal; }
+@media (max-width: 479px) {
+  body.mode-console #egpuSheet .mt-egpu-tuning-card .egpu-ctrl-row { grid-template-columns: minmax(0,1fr) auto; }
+  body.mode-console #egpuSheet .egpu-range { grid-row: 2; grid-column: 1/-1; }
+}
+/* Use the actual route width, including when the side navigation occupies space. */
+@container ks-route (max-width: 950px) {
+  body.mode-console #mainView .mt-input-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas: "wheel" "editor" "feedback";
+    align-content: start;
+    overflow: auto;
+  }
+  body.mode-console #mainView .mt-input-gamepad {
+    grid-template-areas: "editor" "feedback";
+    grid-template-rows: auto auto;
+  }
+  body.mode-console #mainView :is(.mt-input-editor,.mt-input-feedback) { overflow: visible; }
+}
+/* Library actions belong to the game card, not overlays on top of each other. */
+body .mt-poster-actions {display:flex;gap:4px;flex-wrap:wrap;align-items:center;}
+body .mt-poster-actions > button {position:static;opacity:1;transform:none;visibility:visible;min-width:0;}
+body .mt-preferences .settings-pane-scroll {scroll-padding-block:48px 12px;}
+body .mt-preferences .settings-pane-scroll > .hh-card > .hh-card-head {position:sticky;top:0;z-index:2;background:rgb(var(--mt-look-btn,16 34 53));color:var(--mt-look-ink,#eaf4ff);}
+body .mt-preferences .settings-pane-scroll > .hh-card > .hh-card-head > :is(.hh-card-title,strong) {color:inherit;}
+body .mt-preferences .settings-pane-scroll > .hh-card > .cw-group {max-inline-size:75ch;}
+body .library-shell .lib-list-grid {min-height:0;overflow:auto;}
+
+/* The curve takes the remaining height, not the Save and Cancel row. */
+body .ac-modal-mask > .mt-fan-editor {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--mt-len-10); overflow: hidden;
+}
+body .mt-fan-editor > .ac-modal-head { margin-bottom: 0; }
+body .mt-fan-editor > .mt-fan-editor-body {
+  min-inline-size: 0; min-block-size: 0; overflow: auto;
+  overscroll-behavior: contain; scrollbar-gutter: stable;
+}
+body .mt-fan-editor .ac-curve-pts { max-height: none; overflow: visible; }
+body .mt-fan-editor > .mt-fan-editor-footer {
+  justify-content: flex-end; border-top: 1px solid var(--mt-glass-rule);
+  padding-block-start: var(--mt-len-8);
+}
+
+/* r7: use existing theme tokens, scale and controller focus layers */
+body:is(.mode-console,.mode-qam) {
+ --r7-rule:var(--mt-glass-rule,var(--mt-border));
+ --r7-accent:var(--mt-accent,#49c8ed);
+ --r7-wash:color-mix(in srgb,var(--r7-accent) 10%,transparent);
+}
+body.mode-console #topBar .top-nav .tab-btn[data-nav]:not(:hover):not(:focus-visible):not(.focused){
+ border-color:transparent!important;box-shadow:none!important;background:transparent!important;
+}
+body.mode-console #topBar .top-nav .tab-btn[data-nav][aria-current=page]{
+ background:var(--r7-wash)!important;color:var(--mt-glass-ink)!important;
+ box-shadow:inset 0 -2px var(--r7-accent)!important;
+}
+body.mode-console #mainView :is(.hh-card,.tune-summary-card,.cpu-game-card,.mt-game-context-bar,.cw-row,.poster-card,.ac-card,.mt-quick-charge,.ac-strip),
+body.mode-qam #mainView :is(.qam-section,.qam-target-card,.qam-kpi-card){
+ border-radius:12px!important;border-color:var(--r7-rule)!important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-cols[data-home-layout]{
+ column-gap:clamp(10px,1vw,18px)!important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-col > [data-home-card],
+body.mode-console #mainView :is(.hh-card,.cpu-game-card,.tune-summary-card,.mt-game-context-bar){
+ background:linear-gradient(118deg,var(--mt-glass-panel-hi),var(--mt-glass-panel-lo)),color-mix(in srgb,var(--mt-glass-plain) 52%,transparent)!important;
+ border-color:var(--r7-rule)!important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-col > .ac-osd-card{
+ flex:.26 0 auto!important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-col > .ac-card-slim{flex:.17 0 auto!important}
+body.mode-console #mainView .ac-home[data-home-layout] .mt-home-readouts .ac-strip {
+ flex:1.75 0 auto;gap:4px!important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .mt-home-readouts .ac-strip .ac-strip-cell {
+ justify-items:start!important;text-align:start!important;
+ border:0!important;border-radius:7px!important;padding-inline:clamp(5px,.65vw,12px)!important;
+ background:color-mix(in srgb,var(--mt-glass-ink) 4%,transparent)!important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .mt-home-readouts .ac-strip .ac-strip-cell:nth-child(-n+4){background:var(--r7-wash)!important}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-strip .ac-strip-v{font-weight:700!important; font-variant-numeric:tabular-nums;}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-card-head>span:first-child,
+body.mode-console #mainView .hh-card-head .hh-card-title,
+body.mode-qam #mainView .qam-section-title>span:first-child{
+ border-inline-start:3px solid var(--r7-accent);padding-inline-start:8px;line-height:1.25;font-weight:700;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-row-freq{
+ box-shadow:0 -1px var(--r7-rule);padding-block-start:clamp(2px,calc(var(--home-height)*.04 - 29px),10px);
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-osd-card>details.qam-section{
+ border-radius:6px!important;background:transparent!important;border:0!important;
+ border-top:1px solid var(--r7-rule)!important;padding:5px 0 0!important;margin:0!important;color:var(--mt-glass-muted);
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-row:is(.ac-row-freq,.ac-row-epp)>.ac-k{min-width:7em}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-osd-level-row>.ac-k{min-width:3.5em}
+body.mode-console #mainView :is(.hh-card-head,.mt-game-context-bar,.ac-modal-head),
+body.mode-qam #mainView .qam-section-title{
+ border-bottom-color:var(--r7-rule)!important;align-items:center;
+}
+body.mode-console #mainView :is(.hh-card,.ac-card,.mt-game-context-bar,.mt-input-editor,.cpu-game-card) button:not(:hover):not(:focus-visible):not(.active):not([aria-pressed=true]):not([aria-checked=true]):not(.focused):not(.on):not(.is-on):not(.selected):not(.switch){
+ border-color:var(--r7-rule)!important;
+}
+body.mode-console #mainView :is(.seg-group,.ac-seg) button,body.mode-qam #mainView .seg-group button{font-variant-numeric:tabular-nums;border-radius:6px!important}
+body.mode-qam #mainView .qam-section{margin-block-end:8px; padding-inline:12px;}
+body.mode-qam #mainView .qam-section-title{font-weight:700;gap:8px;}
+body.mode-console .ac-modal-panel,body.mode-console .modal-panel{border-radius:16px!important;border-color:var(--mt-glass-edge)!important}
+
+body.mode-console #mainView .hh-card-head .hh-card-title{border-inline-start:0;padding-inline-start:0}
+body.mode-console #mainView .ac-home .mt-home-controls-header{padding-inline:4px}
+body.mode-console #mainView .ac-home .mt-home-controls-header strong{
+ display:flex;align-items:center;gap:10px;background:none!important;padding:0!important
+}
+body.mode-console #mainView .ac-home .mt-home-controls-header strong:after{
+ content:"";height:1px;width:50px;background:linear-gradient(90deg,var(--r7-accent),transparent)
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-cols[data-home-layout]>.ac-col:not([hidden]){
+ padding:0!important;border:0!important;justify-content:flex-start!important;
+}
+body.mode-console #mainView .ac-home .ac-cols>.ac-col::before,body.mode-console #mainView .ac-home .ac-cols>.ac-col::after{content:none!important}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-col>.ac-strip[data-home-card=telemetry]{
+ flex:1 0 auto!important;align-content:stretch!important;
+}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-col>.ac-osd-card{flex:.45 0 auto!important}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-card-slim .ac-row{align-items:center}
+body.mode-console #mainView .ac-home[data-home-layout] .ac-card-head>span:first-child{font-weight:750!important}
+body.mode-console #mainView .ac-home .ac-tdp-hero strong{font-variant-numeric:tabular-nums}
+body.mode-console #mainView .mt-game-context-bar{
+ gap:10px;justify-content:flex-start;padding:8px 10px;margin-bottom:8px;border:1px solid var(--r7-rule);
+}
+body.mode-console #mainView .mt-game-context-bar .mt-game-primary{margin:0!important;flex:0 1 auto}
+body.mode-console #mainView .mt-game-context-bar>.mt-game-target{margin-inline-end:auto}
+body.mode-console #mainView :is(.sub-nav-bar,.mt-game-context-bar) .sub-tab-btn:not(.active):not(:focus-visible):not(:hover){background:transparent!important;border-color:transparent!important}
+body.mode-console #mainView .cpu-toolbar{
+ display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--mt-glass-plain);padding:10px 12px;border-radius:10px;
+}
+body.mode-console #mainView .cpu-empty{min-height:clamp(100px,22vh,200px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+body.mode-console #mainView .cpu-grid{gap:12px}
+body.mode-console #mainView .mt-settings-scene-grid>section{background:var(--r7-wash);border-radius:10px;padding:12px}
+body.mode-console #mainView .hh-card>.cw-group:has(#startupPresentationMode){
+ max-width:none!important;width:100%!important;display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:8px;
+}
+body.mode-console #mainView .cw-group:has(#startupPresentationMode)>.cw-row{
+ width:100%!important;max-width:none!important;min-width:0;box-sizing:border-box;gap:10px;flex-wrap:wrap;
+ background:color-mix(in srgb,var(--mt-glass-ink) 4%,transparent);border-radius:8px;padding:10px 12px!important;
+}
+body.mode-console #mainView .cw-group:has(#startupPresentationMode)>.cw-row>.cw-row-copy{min-width:0;flex:1 1 215px}
+body.mode-console #mainView .cw-group:has(#startupPresentationMode)>:not(.cw-row){grid-column:1/-1}
+body.mode-console #mainView .mt-input-feedback{border-inline-start:1px solid var(--r7-rule);padding-inline-start:8px}
+body.mode-console #mainView .mt-input-feedback>.btn{justify-self:stretch}
+body.mode-console #mainView .mt-input-wheel .hh-card-head{margin:0!important;align-items:center}
+body.mode-console #mainView .mt-input-workspace .mt-input-editor{min-width:0}
+body.mode-console #mainView :is(.page-scroll,.mt-input-editor,.mt-input-feedback,.ac-home),body.mode-qam #mainView{scrollbar-width:thin;scrollbar-color:var(--mt-glass-selected-edge,#467393) transparent}
+@media(min-width:1150px){
+ body.mode-console #mainView .mt-look-grid:not(.mt-look-compact *){grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+}
+body.mode-qam #mainView .qam-section{margin-block-end:0;border:1px solid var(--r7-rule);padding-inline:10px!important}
+body.mode-qam #mainView .qam-section-title{padding-bottom:4px}
+body.mode-console #topBar .top-nav .tab-btn[data-nav].active:not(:hover):not(:focus-visible):not(.focused){background:var(--r7-wash)!important;box-shadow:inset 0 -2px var(--r7-accent)!important}
+body.mode-console #topBar .top-nav .tab-btn[data-nav].active::after{display:none!important}

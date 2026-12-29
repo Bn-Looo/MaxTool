@@ -1,0 +1,35 @@
+
+/* Keep save-page controls accessible when translated captions or long paths need more space. */
+.save-shell .save-settings{flex-wrap:wrap;overflow:visible}
+.save-shell .save-settings .save-hint{white-space:normal;flex:1 1 180px;overflow-wrap:anywhere}
+.save-shell .save-toolbar-actions{min-width:0;flex-wrap:wrap}
+.save-shell .save-limit-item{max-width:100%;min-width:0}
+.save-shell .save-limit-item input[type=number]{max-width:100%;min-width:0}
+.save-shell .save-vsep{flex:0 0 1px}
+body[data-tone="light"] .save-shell :is(.save-settings,.save-limits,.save-card,.save-row){background:var(--mt-bg-card-solid,var(--mt-bg-elevated));color:var(--mt-text-primary);border-color:var(--mt-border)}
+body[data-tone="light"] .save-shell :is(.save-title,.save-card-title,.save-cloud-row-title){color:var(--mt-text-primary)}
+body[data-tone="light"] .save-shell :is(.save-hint,.save-sub){color:var(--mt-text-secondary)}
+
+/* CPU text must stay readable over the light Frost surfaces, including scan rows and whitelist. */
+body[data-tone="light"] :is(.cpu-page,.cpu-modal-box){
+  --cpu-ink:#172b42;--cpu-secondary:#3f5269;--cpu-muted:#4f6073;--cpu-surface:#edf4fb;
+  --cpu-edge:#a9b9ca;--cpu-accent-ink:#10507f;--cpu-good-ink:#185038;
+}
+body[data-tone="light"] :is(.cpu-page,.cpu-modal-box) :is(.cpu-row,.cpu-core-left,.cpu-core-right,.cpu-core-pair,.cpu-affinity-mode,.cpu-affinity-desc,.cpu-game-card,.cpu-core-summary,.cpu-aff-avoid,.cpu-cpu-banner,.cpu-affinity-note,.cpu-empty){
+  color:var(--cpu-ink);background:var(--cpu-surface);border-color:var(--cpu-edge)
+}
+body[data-tone="light"] :is(.cpu-page,.cpu-modal-box) :is(.cpu-row-label,.cpu-game-title,.cpu-modal-title,.cpu-aff-plan-title){color:var(--cpu-ink)}
+body[data-tone="light"] :is(.cpu-page,.cpu-modal-box) :is(.cpu-row-hint,.cpu-skeleton-note,.cpu-count,.cpu-col-sub,.cpu-foot-note,.cpu-note,.cpu-ccd-sub,.cpu-core-tag,.cpu-core-smt em,.cpu-aff-avoid-ic,.cpu-aff-avoid-desc,.cpu-col-title){color:var(--cpu-secondary)}
+body[data-tone="light"] :is(.cpu-page,.cpu-modal-box) :is(.cpu-select,.cpu-adjust,.cpu-quick-btn,.cpu-seg-btn,.cpu-core,.cpu-row-ctl .pill-btn,.cpu-foot-btns .pill-btn,.cpu-game-tune){
+  color:var(--cpu-ink);background:#f8fbff;border-color:#8195ab
+}
+body[data-tone="light"] :is(.cpu-page,.cpu-modal-box) :is(.cpu-seg-btn.active,.cpu-page .seg-btn.active,.cpu-aff-game-chip){
+  color:var(--cpu-accent-ink);background:#d9edfc;border-color:#6b9ec0
+}
+body[data-tone="light"] :is(.cpu-page,.cpu-modal-box) .ac-badge{color:#374a60;background:#e3edf6;border-color:#a2b7c9}
+body[data-tone="light"] :is(.cpu-page,.cpu-modal-box) :is(.ac-badge.live,.cpu-core.on,.cpu-game-tune:hover){
+  color:var(--cpu-good-ink);background:#d8f3e5;border-color:#7baa92
+}
+body[data-tone="light"] :is(.cpu-page,.cpu-modal-box) :is(.cpu-ccd-name,.cpu-aff-mode-ic,.cpu-aff-grid-ic){color:var(--cpu-good-ink)}
+body[data-tone="light"] :is(.cpu-page,.cpu-modal-box) .cpu-warn{color:#6b4705}
+body[data-tone="light"] :is(.cpu-page,.cpu-modal-box) :is(button,input,select):disabled{color:var(--cpu-muted);opacity:1;background:#e2eaf2}

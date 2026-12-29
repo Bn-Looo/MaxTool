@@ -1,0 +1,25 @@
+{
+  "schema": "MaxTool.WindowsPreferences/1",
+  "items": [
+    {
+      "id": "native.ui.menu-animation",
+      "value": "0"
+    },
+    {
+      "id": "menu.selection-fade",
+      "value": "0"
+    },
+    {
+      "id": "window.combo-animation",
+      "value": "0"
+    },
+    {
+      "id": "window.tooltip-animation",
+      "value": "0"
+    },
+    {
+      "id": "window.transition-min-restore",
+      "value": "0"
+    }
+  ]
+}

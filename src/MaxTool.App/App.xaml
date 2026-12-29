@@ -1,0 +1,8 @@
+<Application
+    ui:Class="MaxTool.App.App"
+    ShutdownMode="OnExplicitShutdown"
+    xmlns:ui="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <!-- Root shell only: window resources stay local; explicit shutdown keeps the tray host alive. -->
+    <Application.Resources></Application.Resources>
+</Application>

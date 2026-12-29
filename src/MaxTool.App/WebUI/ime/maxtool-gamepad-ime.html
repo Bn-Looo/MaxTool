@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaxTool 手柄输入法 v5（九宫格 · 快捷中心 · 星空26键）</title>
+<script>if (location.search.indexOf('host=maxtool') !== -1) document.documentElement.classList.add('maxtool-host');</script>
+<style>
+  /* 皮肤 1：星夜无框（默认，与触屏版 100% 同步） */
+  :root, body[data-skin="starry"] {
+    --accent: #4aa8ff;
+    --accent-soft: rgba(74, 168, 255, 0.22);
+    --amber: #f5b942;
+    --amber-soft: rgba(245, 185, 66, 0.18);
+    --bubble-bg: #2a7cc7;
+    --bg-stage: #070b14;
+    --stage-card: rgba(14, 20, 36, 0.92);
+    --stage-line: rgba(160, 195, 255, 0.14);
+    --stage-ink: #eef4ff;
+    --stage-muted: #8ea0be;
+
+    --pad-bg:
+      radial-gradient(1.5px 1.5px at 14% 22%, rgba(255,255,255,0.92), transparent 60%),
+      radial-gradient(1.2px 1.2px at 28% 68%, rgba(215,232,255,0.78), transparent 60%),
+      radial-gradient(1.6px 1.6px at 44% 16%, rgba(255,255,255,0.82), transparent 60%),
+      radial-gradient(1.1px 1.1px at 62% 38%, rgba(205,228,255,0.75), transparent 60%),
+      radial-gradient(1.8px 1.8px at 78% 18%, rgba(255,255,255,0.92), transparent 60%),
+      radial-gradient(1.2px 1.2px at 86% 62%, rgba(210,230,255,0.80), transparent 60%),
+      radial-gradient(1.0px 1.0px at 36% 84%, rgba(255,255,255,0.70), transparent 60%),
+      radial-gradient(1.3px 1.3px at 70% 82%, rgba(220,236,255,0.75), transparent 60%),
+      radial-gradient(1.0px 1.0px at 9% 76%, rgba(255,255,255,0.68), transparent 60%),
+      radial-gradient(1.4px 1.4px at 54% 58%, rgba(255,255,255,0.76), transparent 60%),
+      radial-gradient(1.0px 1.0px at 92% 30%, rgba(235,244,255,0.82), transparent 60%),
+      radial-gradient(1.1px 1.1px at 22% 44%, rgba(255,255,255,0.66), transparent 60%),
+      radial-gradient(1.3px 1.3px at 66% 10%, rgba(255,255,255,0.80), transparent 60%),
+      radial-gradient(ellipse 68% 85% at 24% 86%, rgba(120, 148, 224, 0.28), transparent 68%),
+      radial-gradient(ellipse 58% 72% at 54% 34%, rgba(152, 118, 214, 0.18), transparent 68%),
+      radial-gradient(ellipse 46% 52% at 88% 24%, rgba(92, 182, 255, 0.24), transparent 62%),
+      linear-gradient(155deg, #090e1f 0%, #141c38 48%, #0b1328 100%);
+    --pad-border: rgba(185, 212, 255, 0.16);
+    --key-bg: rgba(255, 255, 255, 0.065);
+    --key-line: rgba(190, 218, 255, 0.12);
+    --key-ink: #f7faff;
+    --key-sub: rgba(230, 240, 255, 0.62);
+    --q26-bg: transparent;
+    --q26-line: transparent;
+    --key-focus-bg: linear-gradient(180deg, #1a64b3 0%, #0e4682 100%);
+    --key-focus-line: #8cc8ff;
+    --sep: rgba(255, 255, 255, 0.11);
+    --cand-active-ink: #fff;
+    --cand-active-bg: rgba(74, 168, 255, 0.18);
+    --cand-active-shadow: 0 0 12px rgba(130, 200, 255, 0.55);
+    --font: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  }
+
+  /* 皮肤 2：深海通透 */
+  body[data-skin="ocean"] {
+    --accent: #4aa8ff;
+    --accent-soft: rgba(74, 168, 255, 0.20);
+    --amber: #f5b942;
+    --amber-soft: rgba(245, 185, 66, 0.18);
+    --bubble-bg: #1e6fb8;
+    --bg-stage: #060f1b;
+    --stage-card: rgba(12, 24, 42, 0.92);
+    --stage-line: rgba(130, 185, 245, 0.16);
+    --stage-ink: #edf6ff;
+    --stage-muted: #88a6c4;
+
+    --pad-bg:
+      radial-gradient(ellipse 70% 80% at 18% 90%, rgba(56, 152, 235, 0.24), transparent 68%),
+      radial-gradient(ellipse 52% 62% at 86% 18%, rgba(74, 192, 248, 0.18), transparent 64%),
+      linear-gradient(160deg, #0b182b 0%, #10243d 55%, #091526 100%);
+    --pad-border: rgba(130, 185, 245, 0.20);
+    --key-bg: rgba(130, 185, 245, 0.09);
+    --key-line: rgba(155, 202, 248, 0.14);
+    --key-ink: #f0f7ff;
+    --key-sub: rgba(196, 222, 250, 0.62);
+    --q26-bg: transparent;
+    --q26-line: transparent;
+    --key-focus-bg: linear-gradient(180deg, #1a64b3 0%, #0e4682 100%);
+    --key-focus-line: #8cc8ff;
+    --sep: rgba(160, 205, 250, 0.12);
+    --cand-active-ink: #fff;
+    --cand-active-bg: rgba(74, 168, 255, 0.18);
+    --cand-active-shadow: 0 0 12px rgba(130, 200, 255, 0.50);
+  }
+
+  /* 皮肤 3：暗夜键帽 */
+  body[data-skin="dark"] {
+    --accent: #3b9eff;
+    --accent-soft: rgba(59, 158, 255, 0.18);
+    --amber: #f5b942;
+    --amber-soft: rgba(245, 185, 66, 0.18);
+    --bubble-bg: #2a7cc7;
+    --bg-stage: #0a0e14;
+    --stage-card: #131820;
+    --stage-line: rgba(255, 255, 255, 0.08);
+    --stage-ink: #eef3fa;
+    --stage-muted: #8492a6;
+
+    --pad-bg: #171a21;
+    --pad-border: rgba(255, 255, 255, 0.08);
+    --key-bg: #2a2f3a;
+    --key-line: rgba(255, 255, 255, 0.06);
+    --key-ink: #f4f7fb;
+    --key-sub: #8f98a8;
+    --q26-bg: #2a2f3a;
+    --q26-line: rgba(255, 255, 255, 0.06);
+    --key-focus-bg: linear-gradient(180deg, #1a64b3 0%, #0e4682 100%);
+    --key-focus-line: #8cc8ff;
+    --sep: rgba(255, 255, 255, 0.08);
+    --cand-active-ink: #fff;
+    --cand-active-bg: rgba(59, 158, 255, 0.18);
+    --cand-active-shadow: 0 0 12px rgba(130, 200, 255, 0.45);
+  }
+
+  /* 皮肤 4：浅白键帽 */
+  body[data-skin="light"] {
+    --accent: #0b75e0;
+    --accent-soft: rgba(11, 117, 224, 0.13);
+    --amber: #b45309;
+    --amber-soft: rgba(217, 119, 6, 0.14);
+    --bubble-bg: #0b75e0;
+    --bg-stage: #e8ecf2;
+    --stage-card: #ffffff;
+    --stage-line: rgba(0, 0, 0, 0.08);
+    --stage-ink: #131922;
+    --stage-muted: #606d7f;
+
+    --pad-bg: #d3d8e1;
+    --pad-border: rgba(0, 0, 0, 0.10);
+    --key-bg: #ffffff;
+    --key-line: rgba(0, 0, 0, 0.08);
+    --key-ink: #11161d;
+    --key-sub: #5d6673;
+    --q26-bg: #ffffff;
+    --q26-line: rgba(0, 0, 0, 0.08);
+    --key-focus-bg: linear-gradient(180deg, #257be0 0%, #155db8 100%);
+    --key-focus-line: #93c5fd;
+    --sep: rgba(0, 0, 0, 0.09);
+    --cand-active-ink: #0b75e0;
+    --cand-active-bg: rgba(11, 117, 224, 0.12);
+    --cand-active-shadow: none;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  button, input, textarea { font-family: var(--font); -webkit-font-smoothing: antialiased; }
+
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    background: radial-gradient(ellipse 100% 60% at 50% 0%, #13233b 0%, var(--bg-stage) 58%);
+    color: var(--stage-ink);
+    font-family: var(--font);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  body[data-skin="light"] { background: var(--bg-stage); }
+
+  .stage {
+    min-height: 100vh;
+    padding: 18px 16px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .sim-card {
+    width: min(820px, 100%);
+    background: var(--stage-card);
+    border: 1px solid var(--stage-line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    backdrop-filter: blur(12px);
+  }
+  .sim-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .pad-pill {
+    display: inline-flex; align-items: center; height: 21px; padding: 0 8px;
+    border-radius: 999px; font-size: 11px; font-weight: 400; line-height: 1;
+    background: rgba(251, 191, 36, 0.14); color: #f5c542;
+  }
+  body[data-skin="light"] .pad-pill { color: #b45309; }
+  .pad-pill.connected { background: rgba(52, 211, 153, 0.16); color: #34d399; }
+
+  .ctrl-bar { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ctrl-btn, .ctrl-link {
+    appearance: none; height: 27px; padding: 0 10px; border-radius: 7px;
+    border: 1px solid var(--stage-line); background: transparent; color: var(--stage-ink);
+    font-family: inherit; font-size: 12px; font-weight: 400;
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer;
+  }
+  .ctrl-btn:hover, .ctrl-link:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .ctrl-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .ctrl-link { color: var(--accent); border-color: rgba(59, 158, 255, 0.35); }
+
+  #targetInput {
+    width: 100%; height: 92px; padding: 11px 13px; border-radius: 10px;
+    border: 1px solid var(--stage-line); background: rgba(0, 0, 0, 0.24);
+    color: var(--stage-ink); font-family: inherit; font-size: 17px; line-height: 1.5; resize: none; outline: none;
+  }
+  body[data-skin="light"] #targetInput { background: #f5f7fa; }
+
+  .sim-foot {
+    margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: 8px; font-size: 11.5px; color: var(--stage-muted);
+  }
+  .kbd {
+    display: inline-flex; align-items: center; padding: 1px 5px; border-radius: 4px;
+    background: rgba(125, 165, 220, 0.14); color: var(--stage-ink); font-size: 10.5px; margin: 0 1px;
+  }
+
+  /* 手柄输入法主体 */
+  .pad-wrap {
+    position: relative;
+    padding-top: 26px;
+    width: 372px;
+    max-width: calc(100vw - 16px);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    transform-origin: top center;
+    transition: width 0.16s ease, transform 0.12s ease;
+    z-index: 30;
+  }
+  .pad-wrap.wide { width: 604px; }
+  .pad-wrap.is-dragged { position: fixed; margin: 0; transform-origin: 0 0; }
+
+  /* 贴合主框左上角的蓝色拼音小标签（参考图二，零跳动预留） */
+  .pre-bubble {
+    position: absolute;
+    left: 16px;
+    top: 3px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 7px 7px 0 0;
+    background: var(--bubble-bg);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.28);
+    max-width: calc(100% - 32px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 4;
+  }
+  .pre-bubble.show { display: inline-flex; }
+  .pb-confirmed { color: #e8f4ff; }
+  .pb-sep { opacity: 0.55; margin: 0 2px; }
+  .pb-py { color: #fff; }
+  .pb-lock {
+    margin-left: 4px; padding: 1px 5px; border-radius: 4px;
+    background: rgba(255, 255, 255, 0.22); color: #fff; font-size: 10px; font-weight: 700; line-height: 1.2;
+  }
+
+  /* 融进主框顶部的候选栏（打字/预输入/联想时展开） */
+  .cand-bar {
+    display: none;
+    margin: -12px -12px 10px;
+    border-bottom: 1px solid var(--sep);
+    background: rgba(255, 255, 255, 0.02);
+    overflow: hidden;
+    transition: box-shadow 0.12s, background 0.12s;
+  }
+  .cand-bar.show { display: block; }
+  .cand-bar.is-cand-focus {
+    background: rgba(59, 158, 255, 0.07);
+    box-shadow: inset 0 -1px 0 rgba(140, 200, 255, 0.45);
+  }
+  .cf-preedit {
+    padding: 5px 12px; font-size: 13px; color: var(--key-ink);
+    background: rgba(59, 158, 255, 0.10); border-bottom: 1px solid var(--sep);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .cf-preedit-tag { font-size: 10.5px; font-weight: 700; color: var(--accent); flex: 0 0 auto; }
+  .cf-preedit-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cf-row {
+    height: 40px; display: flex; align-items: center; overflow-x: auto; scrollbar-width: none;
+  }
+  .cf-row::-webkit-scrollbar { display: none; }
+  .cand {
+    position: relative; flex: 0 0 auto; height: 100%; padding: 0 12px;
+    border: none; background: transparent; color: var(--key-ink);
+    font-family: inherit; font-size: 16px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; white-space: nowrap;
+  }
+  .cand + .cand::before {
+    content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 1px; background: var(--sep); pointer-events: none;
+  }
+  .cand.active {
+    color: var(--cand-active-ink); font-weight: 700;
+    background: var(--cand-active-bg);
+    text-shadow: var(--cand-active-shadow);
+  }
+  .cand.pred { font-size: 14.5px; color: var(--key-sub); }
+  .cand.pred.active { color: var(--cand-active-ink); }
+
+  /* 主面板（所有模式共用当前皮肤） */
+  .pad-card {
+    position: relative;
+    background: var(--pad-bg);
+    border: 1px solid var(--pad-border);
+    border-radius: 18px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    padding: 12px 12px 9px;
+    cursor: grab;
+    overflow: hidden;
+  }
+  .pad-card:active { cursor: grabbing; }
+  body[data-skin="light"] .pad-card {
+    box-shadow: 0 20px 48px -18px rgba(15, 23, 42, 0.28);
+  }
+
+  /* 3x3 正方形键帽（九宫格 & 快捷中心共用） */
+  .t9-grid, .quick-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 94px);
+    gap: 10px;
+  }
+  .gk {
+    position: relative;
+    border: 1px solid var(--key-line);
+    border-radius: 11px;
+    background: var(--key-bg);
+    color: var(--key-ink);
+    font-family: var(--font);
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.07s ease, border-color 0.09s ease, box-shadow 0.09s ease, background 0.09s ease;
+  }
+  .gk > * { pointer-events: none; }
+  .gk.is-focus {
+    background: var(--key-focus-bg);
+    border-color: var(--key-focus-line);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(140, 200, 255, 0.35), 0 0 22px rgba(22, 91, 163, 0.45);
+    transform: scale(1.03);
+    z-index: 2;
+  }
+  .gk.is-pressed, .gk:active { transform: scale(0.97); }
+  .gk.num-mode { font-size: 26px; font-weight: 400; }
+  .gk.num-mode.is-focus {
+    background: linear-gradient(180deg, #a16207 0%, #713f12 100%);
+    border-color: #fde68a;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+  }
+
+  /* 快捷中心 3x3 图标格 */
+  .quick-tile {
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .quick-tile .qt-ico {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+    opacity: 0.92;
+  }
+  .quick-tile .qt-ico.qt-zh {
+    display: inline-flex; align-items: baseline; justify-content: center; gap: 1px;
+    font-size: 16px; line-height: 1;
+  }
+  .qt-zh .on { color: var(--key-ink); font-weight: 700; font-size: 19px; }
+  .qt-zh .off { color: var(--key-sub); font-weight: 400; font-size: 14px; }
+  .qt-zh .slash { color: var(--key-sub); font-weight: 400; font-size: 13px; opacity: 0.7; }
+  .quick-tile.is-focus .qt-zh .on { color: #fff; }
+  .quick-tile.is-focus .qt-zh .off, .quick-tile.is-focus .qt-zh .slash { color: rgba(255, 255, 255, 0.72); }
+  .quick-tile .qt-ico.svg-ico {
+    width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .quick-tile .qt-ico svg {
+    width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .quick-tile .qt-sub {
+    position: absolute; top: 7px; right: 8px;
+    font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 999px;
+    background: var(--accent-soft); color: #8cc8ff; letter-spacing: 0;
+  }
+  body[data-skin="light"] .quick-tile .qt-sub { color: var(--accent); }
+  .quick-tile.is-active {
+    border-color: rgba(59, 158, 255, 0.45);
+    background: rgba(25, 62, 110, 0.50);
+  }
+  body[data-skin="light"] .quick-tile.is-active {
+    background: rgba(37, 123, 224, 0.12);
+  }
+  .quick-tile.is-focus .qt-sub { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+  /* 星空无框 26 键（居中顶标数字/符号） */
+  .q26-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 6px 2px 4px;
+  }
+  .q26-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .q26-row.r2 { padding: 0 22px; }
+  .q26-k {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 60px;
+    border: 1px solid var(--q26-line);
+    border-radius: 12px;
+    background: var(--q26-bg);
+    color: var(--key-ink);
+    font-family: inherit;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding-top: 8px;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.07s ease, background 0.09s ease, border-color 0.09s ease, box-shadow 0.09s ease;
+  }
+  .q26-k > * { pointer-events: none; }
+  .q26-k .hint {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--key-sub);
+    transition: color 0.1s ease, transform 0.1s ease, text-shadow 0.1s ease;
+  }
+  .q26-k .main {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.2px;
+    transition: opacity 0.1s ease, transform 0.1s ease;
+  }
+  .q26-k.fn-key {
+    flex: 1.25 1 0;
+    padding-top: 0;
+    color: var(--key-ink);
+  }
+  .q26-k.fn-key svg {
+    width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .q26-k.fn-key.is-on {
+    background: rgba(59, 158, 255, 0.22);
+    border-color: rgba(140, 200, 255, 0.45);
+    color: #93cbff;
+  }
+  .q26-k.is-focus {
+    background: linear-gradient(180deg, rgba(26, 100, 179, 0.90) 0%, rgba(14, 70, 130, 0.92) 100%);
+    border-color: rgba(140, 200, 255, 0.92);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(140, 200, 255, 0.32), 0 0 22px rgba(26, 100, 179, 0.52);
+    transform: scale(1.05);
+    z-index: 2;
+  }
+  .q26-k.is-focus .hint { color: rgba(220, 238, 255, 0.88); }
+  .q26-k.is-pressed, .q26-k:active { transform: scale(0.95); }
+
+  /* 按住 RT 时高亮顶标数字/符号层 */
+  .q26-wrap.rt-layer .q26-k .hint {
+    color: #f8c85c;
+    font-size: 13.5px;
+    font-weight: 700;
+    top: 10px;
+    text-shadow: 0 0 12px rgba(248, 200, 92, 0.55);
+  }
+  body[data-skin="light"] .q26-wrap.rt-layer .q26-k .hint { color: #b45309; text-shadow: none; }
+  .q26-wrap.rt-layer .q26-k .main {
+    opacity: 0.32;
+    transform: translateY(10px) scale(0.76);
+  }
+  .q26-wrap.rt-layer .q26-k.is-focus {
+    background: linear-gradient(180deg, rgba(180, 114, 16, 0.92) 0%, rgba(113, 63, 18, 0.94) 100%);
+    border-color: #fde68a;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.42);
+  }
+  .q26-wrap.rt-layer .q26-k.is-focus .hint { color: #fff8db; }
+
+  /* 子面板（符号 / 短语 / 123 / 剪贴板 / 设置） */
+  .sub-panel { display: flex; flex-direction: column; gap: 8px; min-height: 302px; }
+  .sub-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 12px; font-weight: 700; color: var(--key-sub); padding: 0 2px;
+  }
+  .sub-title { color: var(--key-ink); }
+  .sub-tabs { display: inline-flex; gap: 4px; align-items: center; }
+  .sub-tab {
+    height: 26px; padding: 0 11px; border: 1px solid var(--key-line); border-radius: 7px;
+    background: var(--key-bg); color: var(--key-sub); font-family: inherit; font-size: 12px; font-weight: 400;
+    cursor: pointer; transition: all 0.08s ease;
+  }
+  .sub-tab.active {
+    background: var(--accent-soft); border-color: var(--accent); color: #8cc8ff; font-weight: 700;
+  }
+  body[data-skin="light"] .sub-tab.active { color: var(--accent); }
+  .km-presets { display: inline-flex; gap: 4px; }
+  .km-preset {
+    height: 24px; padding: 0 8px; border: 1px solid var(--key-line); border-radius: 6px;
+    background: var(--key-bg); color: var(--key-sub); font-family: inherit; font-size: 11px; font-weight: 400; cursor: pointer;
+  }
+  .km-preset.active, .km-preset:hover {
+    background: var(--accent-soft); border-color: var(--accent); color: #8cc8ff; font-weight: 700;
+  }
+  body[data-skin="light"] .km-preset.active, body[data-skin="light"] .km-preset:hover { color: var(--accent); }
+  .km-list {
+    display: flex; flex-direction: column; gap: 6px; flex: 1;
+    max-height: 274px; overflow-y: auto; scrollbar-width: thin;
+    scrollbar-color: rgba(145, 165, 195, 0.35) transparent;
+  }
+  .km-list::-webkit-scrollbar { width: 4px; }
+  .km-list::-webkit-scrollbar-thumb { background: rgba(145, 165, 195, 0.32); border-radius: 999px; }
+  .km-item {
+    flex-shrink: 0;
+    border-radius: 9px; background: var(--key-bg); border: 1px solid var(--key-line);
+    overflow: hidden; transition: border-color 0.08s, box-shadow 0.08s;
+  }
+  .km-item.is-open {
+    border-color: rgba(140, 200, 255, 0.55);
+    background: rgba(18, 42, 78, 0.42);
+  }
+  body[data-skin="light"] .km-item.is-open { background: rgba(37, 123, 224, 0.06); }
+  .km-row {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 10px; border: none; background: transparent; font-family: inherit;
+    font-size: 12.5px; color: var(--key-ink); cursor: pointer; text-align: left;
+  }
+  .km-row.is-focus {
+    background: rgba(22, 91, 163, 0.30);
+    box-shadow: inset 0 0 0 1px var(--key-focus-line);
+  }
+  body[data-skin="light"] .km-row.is-focus { background: rgba(37, 123, 224, 0.12); }
+  .km-key { display: inline-flex; align-items: center; gap: 8px; color: var(--key-ink); font-weight: 400; pointer-events: none; }
+  .km-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 24px; height: 22px; padding: 0 6px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; color: #fff; background: #64748b; line-height: 1;
+  }
+  .km-badge.a { background: #1ea672; }
+  .km-badge.b { background: #d64550; }
+  .km-badge.x { background: #2b7fe0; }
+  .km-badge.y { background: #d99116; }
+  .km-badge.pill { border-radius: 5px; background: rgba(59, 158, 255, 0.24); color: #7cc4ff; }
+  body[data-skin="light"] .km-badge.pill { color: var(--accent); }
+  .km-trigger {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 24px; padding: 0 9px; border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid var(--key-line);
+    font-size: 11.5px; font-weight: 400; color: var(--key-ink); pointer-events: none;
+  }
+  body[data-skin="light"] .km-trigger { background: rgba(0, 0, 0, 0.04); }
+  .km-item.is-open .km-trigger {
+    background: var(--accent-soft); border-color: var(--accent); color: #8cc8ff;
+  }
+  body[data-skin="light"] .km-item.is-open .km-trigger { color: var(--accent); }
+  .km-chev { font-size: 10px; opacity: 0.8; transition: transform 0.12s ease; }
+  .km-item.is-open .km-chev { transform: rotate(180deg); }
+  .km-opts {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+    padding: 6px 8px 8px; border-top: 1px solid var(--sep);
+    background: rgba(0, 0, 0, 0.16);
+  }
+  body[data-skin="light"] .km-opts { background: rgba(0, 0, 0, 0.03); }
+  .km-opts.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .km-opt {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    height: 29px; padding: 0 5px; border-radius: 6px;
+    border: 1px solid var(--key-line); background: var(--key-bg);
+    color: var(--key-ink); font-family: inherit; font-size: 11.5px; font-weight: 400;
+    cursor: pointer; white-space: nowrap; transition: all 0.08s ease;
+  }
+  .km-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .km-opt.active {
+    background: var(--accent-soft); border-color: var(--accent); color: #8cc8ff; font-weight: 700;
+  }
+  body[data-skin="light"] .km-opt.active { color: var(--accent); }
+  .km-opt.is-focus {
+    background: var(--key-focus-bg); border-color: var(--key-focus-line); color: #fff;
+    box-shadow: 0 0 0 1px rgba(140, 200, 255, 0.35);
+  }
+  .km-owner {
+    font-size: 9px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
+    background: rgba(255, 255, 255, 0.12); color: var(--key-sub); line-height: 1.1; pointer-events: none;
+  }
+  body[data-skin="light"] .km-owner { background: rgba(0, 0, 0, 0.08); }
+  .km-opt.is-focus .km-owner { background: rgba(255, 255, 255, 0.24); color: #fff; }
+  .sym-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; flex: 1; align-content: start; }
+  .sym-grid .gk { height: 60px; font-size: 18px; border-radius: 9px; letter-spacing: 0; }
+
+  .num-pad-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 76px); gap: 8px;
+  }
+  .num-pad-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .num-pad-row .gk { height: 46px; font-size: 16px; border-radius: 10px; }
+
+  .phrase-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+    flex: 1; max-height: 236px; overflow-y: auto; align-content: start;
+    scrollbar-width: thin; scrollbar-color: rgba(145, 165, 195, 0.35) transparent;
+  }
+  .phrase-grid::-webkit-scrollbar, .clip-list::-webkit-scrollbar { width: 4px; }
+  .phrase-grid::-webkit-scrollbar-thumb, .clip-list::-webkit-scrollbar-thumb { background: rgba(145, 165, 195, 0.32); border-radius: 999px; }
+  .phrase-btn {
+    display: flex; align-items: center; height: 42px; padding: 0 7px 0 10px;
+    border: 1px solid var(--key-line); border-radius: 9px;
+    background: var(--key-bg); color: var(--key-ink);
+    font-family: inherit; font-size: 12.5px; cursor: pointer;
+  }
+  .phrase-btn.is-focus { background: var(--key-focus-bg); border-color: var(--key-focus-line); color: #fff; }
+  .phrase-txt { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; pointer-events: none; }
+  .phrase-del { border: none; background: transparent; color: var(--key-sub); font-size: 14px; cursor: pointer; padding: 2px 4px; }
+  .phrase-add { display: flex; gap: 6px; }
+  .phrase-add input {
+    flex: 1; height: 30px; border-radius: 7px; padding: 0 9px;
+    border: 1px solid var(--pad-border); background: rgba(0, 0, 0, 0.25);
+    color: var(--key-ink); font-family: inherit; font-size: 12px; outline: none;
+    user-select: text; -webkit-user-select: text;
+  }
+  body[data-skin="light"] .phrase-add input { background: #fff; }
+
+  .clip-list {
+    display: flex; flex-direction: column; gap: 6px; flex: 1; max-height: 270px; overflow-y: auto;
+  }
+  .clip-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 11px; border: 1px solid var(--key-line); border-radius: 9px;
+    background: var(--key-bg); color: var(--key-ink); font-family: inherit; font-size: 12.5px;
+    text-align: left; cursor: pointer;
+  }
+  .clip-item.is-focus { background: var(--key-focus-bg); border-color: var(--key-focus-line); color: #fff; }
+  .clip-txt { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+  .clip-empty {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    color: var(--key-sub); font-size: 12.5px; text-align: center; padding: 24px 12px;
+    border: 1px dashed var(--sep); border-radius: 10px;
+  }
+
+  /* 设置面板（8 项一屏完整显示） */
+  .settings-grid {
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .set-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 10px; border-radius: 8px; background: var(--key-bg); border: 1px solid var(--key-line);
+    font-size: 12.5px; transition: border-color 0.08s, box-shadow 0.08s;
+  }
+  .set-row.is-focus {
+    border-color: var(--key-focus-line);
+    box-shadow: 0 0 0 1px rgba(140, 200, 255, 0.30);
+    background: rgba(22, 91, 163, 0.24);
+  }
+  body[data-skin="light"] .set-row.is-focus { background: rgba(37, 123, 224, 0.10); }
+  .set-opts { display: inline-flex; gap: 3px; align-items: center; }
+  .set-opts.compact { gap: 2px; }
+  .set-opts.compact .set-pill { padding: 0 5px; font-size: 10.5px; height: 23px; }
+  .set-pill {
+    height: 24px; padding: 0 7px; border: none; border-radius: 6px;
+    background: transparent; color: var(--key-sub); font-family: var(--font); font-size: 11px; font-weight: 400; cursor: pointer;
+  }
+  .set-pill.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  body:not([data-skin="light"]) .set-pill.active { color: #8cc8ff; }
+
+  /* 底部紧凑铺满双行按键提示（已去除右下角齿轮与 View 快捷） */
+  .card-foot {
+    margin-top: 9px;
+    padding-top: 7px;
+    border-top: 1px solid var(--sep);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 10.5px;
+    color: var(--key-sub);
+  }
+  .legend-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+  }
+  .legend-row.spread {
+    justify-content: space-between;
+    gap: 4px;
+    padding: 0 2px;
+  }
+  .lg {
+    display: inline-flex; align-items: center; gap: 3px; line-height: 1; white-space: nowrap;
+    border: none; background: transparent; color: inherit; font: inherit; padding: 1px 1px; border-radius: 5px;
+  }
+  button.lg { cursor: pointer; }
+  button.lg:hover { background: var(--accent-soft); color: var(--key-ink); }
+  .lg-k {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 15px; height: 15px; padding: 0 3.5px; border-radius: 999px;
+    font-size: 9px; font-weight: 700; line-height: 1; color: #fff; background: #64748b;
+  }
+  .lg-k.a { background: #1ea672; }
+  .lg-k.b { background: #d64550; }
+  .lg-k.x { background: #2b7fe0; }
+  .lg-k.y { background: #d99116; }
+  .lg-k.pill { border-radius: 4px; background: rgba(59, 158, 255, 0.20); color: #7cc4ff; }
+  body[data-skin="light"] .lg-k.pill { color: var(--accent); }
+
+  .toast {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-8px);
+    padding: 6px 13px; border-radius: 999px; background: #1d2430; color: #fff;
+    font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.18s ease; z-index: 250;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* MaxTool 原生免抢焦点浮窗宿主模式 (?host=maxtool) */
+  html.maxtool-host, html.maxtool-host body, body.maxtool-host { margin: 0 !important; padding: 0 !important; width: 100% !important; height: 100% !important; background: color-mix(in srgb, #0b1522 calc(14% + var(--ime-card-alpha, 0.94) * 86%), transparent) !important; overflow: hidden !important; }
+  html.maxtool-host body[data-skin="light"], body.maxtool-host[data-skin="light"] { background: color-mix(in srgb, #e8f0fc calc(14% + var(--ime-card-alpha, 0.94) * 86%), transparent) !important; }
+  html.maxtool-host .stage, body.maxtool-host .stage { margin: 0 !important; padding: 0 !important; min-height: 0 !important; display: block !important; width: auto !important; height: auto !important; }
+  html.maxtool-host .sim-card, body.maxtool-host .sim-card { display: none !important; }
+  html.maxtool-host #padWrap, body.maxtool-host #padWrap { position: relative !important; left: 0 !important; top: 0 !important; margin: 0 !important; padding: 0 !important; max-width: none !important; transform-origin: top left !important; }
+  html.maxtool-host #padWrap:has(.pre-bubble.show), body.maxtool-host #padWrap:has(.pre-bubble.show) { padding-top: 24px !important; }
+  html.maxtool-host .pad-card, body.maxtool-host .pad-card { border: none !important; border-radius: 0 !important; box-shadow: none !important; position: relative !important; isolation: isolate !important; background: transparent !important; opacity: 1 !important; }
+  html.maxtool-host .pad-card::before, body.maxtool-host .pad-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--pad-bg); opacity: calc(0.14 + var(--ime-card-alpha, 0.94) * 0.86); }
+  html.maxtool-host .pre-bubble, body.maxtool-host .pre-bubble { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; max-width: none !important; border-radius: 0 !important; box-shadow: none !important; }
+  html.maxtool-host .toast, body.maxtool-host .toast { top: 8px !important; }
+  html.maxtool-host .quick-tile .qt-zh, body.maxtool-host .quick-tile .qt-zh { font-size: 20px; }
+  /* v0.66 hostTheme sync palettes (preserves exact original compact gamepad layout) */
+  body[data-host-theme="aurora"] { --accent: #22d3ee; --accent-soft: rgba(34,211,238,0.20); --bubble-bg: #0891b2; --pad-border: rgba(34,211,238,0.22); --key-focus-bg: linear-gradient(180deg,#0e7490 0%,#0b4a62 100%); --key-focus-line: #67e8f9; }
+  body[data-host-theme="nebula-violet"] { --accent: #f472b6; --accent-soft: rgba(244,114,182,0.20); --bubble-bg: #be185d; --pad-border: rgba(244,114,182,0.24); --pad-bg: linear-gradient(155deg,#12081f 0%,#1f1038 52%,#110a24 100%); --key-focus-bg: linear-gradient(180deg,#9d174d 0%,#6b1037 100%); --key-focus-line: #f9a8d4; }
+  body[data-host-theme="emerald-tactical"] { --accent: #34d399; --accent-soft: rgba(52,211,153,0.20); --bubble-bg: #059669; --pad-border: rgba(52,211,153,0.22); --pad-bg: linear-gradient(155deg,#051715 0%,#0b2824 52%,#061816 100%); --key-focus-bg: linear-gradient(180deg,#047857 0%,#064e3b 100%); --key-focus-line: #6ee7b7; }
+  body[data-host-theme="crimson-forge"] { --accent: #fbbf24; --accent-soft: rgba(251,191,36,0.20); --bubble-bg: #b45309; --pad-border: rgba(251,191,36,0.24); --pad-bg: linear-gradient(155deg,#1a0c21 0%,#2b1428 52%,#1b0d1e 100%); --key-focus-bg: linear-gradient(180deg,#b45309 0%,#78350f 100%); --key-focus-line: #fcd34d; }
+  body[data-host-theme="crimson-shadow"] { --accent: #fb7185; --accent-soft: rgba(251,113,133,0.20); --bubble-bg: #be123c; --pad-border: rgba(251,113,133,0.24); --pad-bg: linear-gradient(155deg,#1d080f 0%,#2f1018 52%,#1b080d 100%); --key-focus-bg: linear-gradient(180deg,#be123c 0%,#881337 100%); --key-focus-line: #fda4af; }
+  body[data-host-theme="frost"] { --accent: #2563eb; --accent-soft: rgba(37,99,235,0.14); --bubble-bg: #2563eb; --pad-bg: #e8f0fc; --pad-border: rgba(37,99,235,0.18); --key-bg: #ffffff; --key-line: rgba(15,23,42,0.09); --key-ink: #0f172a; --key-sub: #475569; --sep: rgba(15,23,42,0.09); --key-focus-bg: linear-gradient(180deg,#2563eb 0%,#1d4ed8 100%); --key-focus-line: #93c5fd; }
+  body[data-host-theme="liquid-light"] { --accent: #0f766e; --accent-soft: rgba(15,118,110,0.14); --bubble-bg: #0f766e; --pad-bg: #dff2ec; --pad-border: rgba(15,118,110,0.18); --key-bg: #ffffff; --key-line: rgba(15,23,42,0.09); --key-ink: #0f172a; --key-sub: #334155; --sep: rgba(15,23,42,0.09); --key-focus-bg: linear-gradient(180deg,#0f766e 0%,#115e59 100%); --key-focus-line: #5eead4; }
+  body[data-host-theme="oat-honey"] { --accent: #be123c; --accent-soft: rgba(190,18,60,0.13); --bubble-bg: #be123c; --pad-bg: #fae9ee; --pad-border: rgba(190,18,60,0.16); --key-bg: #ffffff; --key-line: rgba(15,23,42,0.09); --key-ink: #1f1720; --key-sub: #5c4b52; --sep: rgba(15,23,42,0.09); --key-focus-bg: linear-gradient(180deg,#be123c 0%,#9f1239 100%); --key-focus-line: #fda4af; }
+  /* v0.66p host style / fontScale / cardOpacity sync (D06: backdrop-only monotonic transparency, text stays 100% opaque) */
+  body.maxtool-host { --ime-font-scale: 1; --ime-card-alpha: 0.94; }
+  body.maxtool-host .pad-card { opacity: 1 !important; font-size: calc(14px * var(--ime-font-scale, 1)); }
+  body.maxtool-host[data-skin="light"] .gk,
+  body.maxtool-host[data-skin="light"] .q26-k { background: color-mix(in srgb, var(--key-bg) calc(36% + var(--ime-card-alpha, 0.94) * 64%), transparent); }
+  body.maxtool-host .gk { font-size: calc(20px * var(--ime-font-scale, 1)) !important; }
+  body.maxtool-host .gk.num-mode { font-size: calc(24px * var(--ime-font-scale, 1)) !important; }
+  body.maxtool-host .q26-k { font-size: calc(13.5px * var(--ime-font-scale, 1)) !important; }
+  body.maxtool-host .cand { font-size: calc(16px * var(--ime-font-scale, 1)) !important; }
+  body.maxtool-host .cf-preedit { font-size: calc(13px * var(--ime-font-scale, 1)) !important; }
+  body.maxtool-host[data-ui-style="capsule"] .gk,
+  body.maxtool-host[data-ui-style="capsule"] .q26-k,
+  body.maxtool-host[data-ui-style="capsule"] .cand { border-radius: 999px !important; }
+  body.maxtool-host[data-ui-style="bevel"] .gk,
+  body.maxtool-host[data-ui-style="bevel"] .q26-k,
+  body.maxtool-host[data-ui-style="bevel"] .cand { border-radius: 9px !important; }
+  body.maxtool-host[data-ui-style="cyber"] .gk,
+  body.maxtool-host[data-ui-style="cyber"] .q26-k { border-radius: 4px !important; box-shadow: inset 0 0 0 1px var(--pad-border) !important; }
+  body.maxtool-host[data-ui-style="glass"] .gk { backdrop-filter: blur(8px); }
+  body.maxtool-host[data-ui-style="minimal"] .gk,
+  body.maxtool-host[data-ui-style="minimal"] .q26-k { box-shadow: none !important; border: 1px solid var(--sep) !important; border-radius: 7px !important; }
+</style>
+</head>
+<body data-skin="starry">
+<div class="stage">
+  <div class="sim-card">
+    <div class="sim-head">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>MaxTool 手柄输入法</span>
+        <span id="padStatus" class="pad-pill">未接手柄 · 可用键盘模拟</span>
+      </div>
+      <div class="ctrl-bar">
+        <button class="ctrl-btn" data-skin="starry">星夜</button>
+        <button class="ctrl-btn" data-skin="ocean">深海</button>
+        <button class="ctrl-btn" data-skin="dark">暗夜</button>
+        <button class="ctrl-btn" data-skin="light">浅白</button>
+        <button class="ctrl-btn active" id="btnSimKey">模拟：开</button>
+        <button class="ctrl-btn" id="btnOutputMode">直出</button>
+        <button class="ctrl-btn" id="btnResetPos">复位</button>
+        <button class="ctrl-btn" id="btnClear">清空</button>
+        <a class="ctrl-link" href="./maxtool-touch-ime.html">← 触屏版</a>
+      </div>
+    </div>
+    <textarea id="targetInput" placeholder="A确认 · B退格 · X空格 · Y切英文26键 · L1/R1选词或移光标 · 按住RT在26键输顶标数字/符号；试试 748453（睡了）！"></textarea>
+    <div class="sim-foot">
+      <span><span class="kbd">WASD</span>摇杆 <span class="kbd">↑↓←→</span>十字键(全选/剪贴板/复制/粘贴) <span class="kbd">J</span>A <span class="kbd">K</span>B <span class="kbd">U</span>X <span class="kbd">I</span>Y <span class="kbd">Q</span>L1 <span class="kbd">E</span>R1 <span class="kbd">1</span>LT <span class="kbd">3</span>RT <span class="kbd">Tab</span>快捷 <span class="kbd">Enter</span>Start</span>
+      <span id="activeBtnText">就绪</span>
+    </div>
+  </div>
+
+  <div id="padWrap" class="pad-wrap" role="application" aria-label="MaxTool 手柄输入法">
+    <div id="preBubble" class="pre-bubble"></div>
+    <div class="pad-card">
+      <div id="candBar" class="cand-bar"></div>
+      <div id="padBody"></div>
+      <div class="card-foot" id="legendBar"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="autotestResult" hidden></div>
+
+<script src="./ime-dict.js?v=20261229v072c"></script>
+<script src="./ime-engine.js?v=20261229v072c"></script>
+<script>
+(function () {
+  'use strict';
+  const HOST_MODE = (new URLSearchParams(location.search).get('host') === 'maxtool') && !!(window.chrome && window.chrome.webview);
+  const DARK_SKIN_KEY = 'maxtool_gamepad_ime_dark_skin_v1';
+  var lastHostThemeKey = '';
+  function hostPost(msg) {
+    if (HOST_MODE) { try { window.chrome.webview.postMessage(msg); } catch (e) {} }
+  }
+  const nativeEdgeQueue = [];
+  const padFrames = [];
+  let lastPadFrame = 0;
+  let pollRafId = 0;
+  window.__maxtoolNativeGamepad = null;
+  if (HOST_MODE) {
+    document.body.classList.add('maxtool-host');
+    window.chrome.webview.addEventListener('message', (ev) => {
+      const d = ev && ev.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.type === 'gamepad') {
+        if (!d.connected) {
+          window.__maxtoolNativeGamepad = null;
+          nativeEdgeQueue.length = 0; padFrames.length = 0; lastPadFrame = 0;
+          Object.keys(btnState).forEach(k => delete btnState[k]);
+          const hadMods = !!(state.ltHeld || state.rtHeld);
+          state.stickActive = false;
+          state.ltHeld = false;
+          state.rtHeld = false;
+          if (hadMods && typeof render === 'function') {
+            try { render(); } catch (e) {}
+          }
+        } else {
+          lastPadFrame = performance.now();
+          const previous = window.__maxtoolNativeGamepad;
+          if (!previous || d.buttons.some((button,i) => button.pressed !== previous.buttons[i]?.pressed)) {
+            if (padFrames.length >= 12) padFrames.shift();
+            padFrames.push(d);
+          }
+          window.__maxtoolNativeGamepad = d;
+          if (Array.isArray(d.edges) && d.edges.length) {
+            for (const ed of d.edges) {
+              if (nativeEdgeQueue.length < 64) nativeEdgeQueue.push(ed);
+            }
+          }
+          if (typeof wakeGamepadPoll === 'function') wakeGamepadPoll();
+        }
+      } else if (d.type === 'clipboardSync' && d.text) {
+        try { addClip(String(d.text)); if (state.mode === 'clip') render(); } catch (e) {}
+      } else if (d.type === 'sendFailed') {
+        try {
+          if (typeof showToast === 'function') showToast('发送未受理，请确认目标窗口焦点');
+        } catch (e) {}
+      } else if (d.type === 'hostTheme' && d.theme) {
+        const th = String(d.theme).toLowerCase();
+        const hostKey = th + '|' + (d.isLight ? '1' : '0');
+        if (d.style) document.body.dataset.uiStyle = String(d.style).toLowerCase();
+        if (Number.isFinite(Number(d.fontScale))) {
+          const fs = Math.max(0.85, Math.min(1.25, Number(d.fontScale) / 100));
+          document.body.style.setProperty('--ime-font-scale', fs.toFixed(3));
+        }
+        if (Number.isFinite(Number(d.cardOpacity))) {
+          const op = Math.max(0, Math.min(1, Number(d.cardOpacity) / 100));
+          document.body.style.setProperty('--ime-card-alpha', op.toFixed(3));
+          document.body.dataset.imeAlpha = String(Math.round(op * 100));
+        }
+        if (hostKey !== lastHostThemeKey) {
+          lastHostThemeKey = hostKey;
+          if (typeof applySkin === 'function') {
+            if (d.isLight) {
+              document.body.dataset.hostTheme = th;
+              applySkin('light', false, true);
+            } else {
+              const prefDark = loadPreferredDarkSkin();
+              if (prefDark) {
+                delete document.body.dataset.hostTheme;
+                applySkin(prefDark, false, true);
+              } else {
+                document.body.dataset.hostTheme = th;
+                if (state.skin === 'light' || document.body.dataset.skin === 'light') applySkin('starry', false, true);
+              }
+            }
+          }
+        }
+        if (typeof window.__maxtoolGamepadReportSize === 'function') window.__maxtoolGamepadReportSize();
+      }
+    });
+  }
+  const engine = window.MaxToolImeEngine;
+  const targetInput = document.getElementById('targetInput');
+  const padStatus = document.getElementById('padStatus');
+  const activeBtnText = document.getElementById('activeBtnText');
+  const padWrap = document.getElementById('padWrap');
+  const preBubble = document.getElementById('preBubble');
+  const candBar = document.getElementById('candBar');
+  const padBody = document.getElementById('padBody');
+  const legendBar = document.getElementById('legendBar');
+  const toastEl = document.getElementById('toast');
+
+  const S_CHARS = '这个们来时过没还进动话为么样经画图标号语让给请帮带听见觉应该错买卖钱车门东长热难爱乐气风云鱼鸟龙飞变级数据码录记载处统环显触钮换选择确认删复制贴历词库写读连断线蓝声温帧锁隐启游戏电脑键盘设简体说问马网页里后开关机输谢发总实对会现产与专严丝两丧临举义乌书争于亏亚亮亲仅从仓仪价任份伤伦伪体余佛作佣侠侧侦侨俩保信修俱倾偿储儿克兑入兴军农决况凉净凌减几凤凭凯击划则创初别利剂制刹刺刻前剧剩功劳务势勋化医区千协单卖卢卧卫厅压厌厕厚厢厨去参双反变发叙叠口只叫台叶叹吃各合吉吊同后向吓吗君吟听启吴吸吹吻呆呈告员鸣周味呵呼命和品哄哈响哪哭哲哺哦哨唤喜喝喷喻嗅';
+  const T_CHARS = '這個們來時過沒還進動話為麼樣經畫圖標號語讓給請幫帶聽見覺應該錯買賣錢車門東長熱難愛樂氣風雲魚鳥龍飛變級數據碼錄記載處統環顯觸鈕換選擇確認刪複製貼歷詞庫寫讀連斷線藍聲溫幀鎖隱啟遊戲電腦鍵盤設簡體說問馬網頁裡後開關機輸謝發總實對會現產與專嚴絲兩喪臨舉義烏書爭於虧亞亮親僅從倉儀價任份傷倫偽體餘佛作傭俠側偵僑倆保信修俱傾償儲兒克兌入興軍農決況涼淨凌減幾鳳憑凱擊劃則創初別利劑製剎刺刻前劇剩功勞務勢勳化醫區千協單賣盧臥衛廳壓厭廁厚廂廚去參雙反變發敘疊口只叫台葉嘆吃各合吉吊同後向嚇嗎君吟聽啟吳吸吹吻呆呈告員鳴周味呵呼命和品哄哈響哪哭哲哺哦哨喚喜喝噴喻嗅';
+  const S2T = Object.create(null);
+  for (let i = 0; i < Math.min(S_CHARS.length, T_CHARS.length); i++) {
+    if (S_CHARS[i] !== T_CHARS[i]) S2T[S_CHARS[i]] = T_CHARS[i];
+  }
+  function toDisplayText(str) {
+    if (!state.tradMode || !str) return str;
+    let out = '';
+    for (const ch of str) out += S2T[ch] || ch;
+    return out;
+  }
+
+  const PHRASE_KEY = 'maxtool_gamepad_phrases_v1';
+  const SCALE_KEY = 'maxtool_gamepad_scale_v1';
+  const CLIP_KEY = 'maxtool_gamepad_clip_v1';
+  const KEYMAP_KEY = 'maxtool_gamepad_keymap_v1';
+  const SKIN_KEY = 'maxtool_ime_skin_v1';
+  const VALID_SKINS = ['starry', 'ocean', 'dark', 'light'];
+
+  const FACE_KEYS = ['A', 'B', 'X', 'Y'];
+  const TRIGGER_KEYS = ['LT', 'RT'];
+  const DPAD_KEYS = ['DPAD_UP', 'DPAD_LEFT', 'DPAD_RIGHT', 'DPAD_DOWN'];
+  const FACE_OPTS = ['confirm', 'backspace', 'space', 'toggle_lang', 'send', 'quick'];
+  const TRIGGER_OPTS = ['num_shift', 'send_hint'];
+  const DPAD_OPTS = ['select_all', 'copy', 'paste', 'cut', 'clip', 'clear'];
+  const ACT_LABELS = {
+    confirm: '确认', backspace: '退格', space: '空格', toggle_lang: '中/英',
+    send: '发送', quick: '快捷', num_shift: '数字/大写', send_hint: '发送/顶标',
+    select_all: '全选', copy: '复制', paste: '粘贴', cut: '剪切', clip: '剪贴板', clear: '清空'
+  };
+  const DEFAULT_KEYMAP = {
+    A: 'confirm', B: 'backspace', X: 'space', Y: 'toggle_lang',
+    LT: 'num_shift', RT: 'send_hint',
+    DPAD_UP: 'select_all', DPAD_LEFT: 'copy', DPAD_RIGHT: 'paste', DPAD_DOWN: 'clip'
+  };
+  const SWITCH_FACE_MAP = { A: 'backspace', B: 'confirm', X: 'toggle_lang', Y: 'space' };
+  const DEFAULT_PHRASES = [
+    '笑死我了！', '等一下，马上到',
+    '谢谢大佬，辛苦了', '拉我一下，谢谢',
+    '集合开怪，注意走位', '没蓝了，稳住别冲',
+    '打完这把就下了', '再来一把！'
+  ];
+  function loadPhrases() {
+    try { const s = JSON.parse(localStorage.getItem(PHRASE_KEY) || 'null'); if (Array.isArray(s) && s.length) return s; } catch (e) {}
+    return DEFAULT_PHRASES.slice();
+  }
+  function savePhrases(list) { try { localStorage.setItem(PHRASE_KEY, JSON.stringify(list)); } catch (e) {} }
+  function loadClips() {
+    try { const s = JSON.parse(localStorage.getItem(CLIP_KEY) || 'null'); if (Array.isArray(s)) return s; } catch (e) {}
+    return [];
+  }
+  function saveClips(list) { try { localStorage.setItem(CLIP_KEY, JSON.stringify(list.slice(0, 20))); } catch (e) {} }
+  const SCALE_OPTS = [0.75, 0.88, 1, 1.15, 1.3, 1.45];
+  function loadScale() {
+    try { const v = parseFloat(localStorage.getItem(SCALE_KEY) || '1'); return SCALE_OPTS.includes(v) ? v : 1; } catch (e) { return 1; }
+  }
+  function saveScale(v) {
+    if (location.search.includes('autotest=1')) return;
+    try { localStorage.setItem(SCALE_KEY, String(v)); } catch (e) {}
+  }
+  function loadSharedSkin() {
+    try { const s = localStorage.getItem(SKIN_KEY); return VALID_SKINS.includes(s) ? s : 'starry'; } catch (e) { return 'starry'; }
+  }
+  function loadKeymap() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEYMAP_KEY) || 'null');
+      if (s && typeof s === 'object') return { ...DEFAULT_KEYMAP, ...s };
+    } catch (e) {}
+    return { ...DEFAULT_KEYMAP };
+  }
+  function saveKeymap(km) {
+    if (location.search.includes('autotest=1')) return;
+    try { localStorage.setItem(KEYMAP_KEY, JSON.stringify(km)); } catch (e) {}
+  }
+
+  const T9_CELLS = [
+    { d: '1', main: '快捷' }, { d: '2', main: 'ABC' }, { d: '3', main: 'DEF' },
+    { d: '4', main: 'GHI' },  { d: '5', main: 'JKL' }, { d: '6', main: 'MNO' },
+    { d: '7', main: 'PQRS' }, { d: '8', main: 'TUV' }, { d: '9', main: 'WXYZ' }
+  ];
+
+  const SVG_GEAR = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.12H21a2 2 0 1 1 0 4h-.09c-.64.1-1.15.52-1.51 1.12z"/></svg>';
+  const SVG_CLIP = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4.5V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1.5M9 10h6M9 14h6"/></svg>';
+  const SVG_COPY = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const SVG_PASTE = '<svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>';
+  const SVG_SELECT_ALL = '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/><path d="M8.5 12h7M12 8.5v7"/></svg>';
+  const SVG_CUT = '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>';
+  const SVG_KEYMAP = '<svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>';
+  const SVG_SHIFT = '<svg viewBox="0 0 24 24"><path d="M12 4l8 8h-5v7H9v-7H4l8-8z"/></svg>';
+  const SVG_BKSP = '<svg viewBox="0 0 24 24"><path d="M21 6H9l-6 6 6 6h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/><path d="M12 9l5 6M17 9l-5 6"/></svg>';
+  const SVG_CLOSE = '<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+  const QUICK_HUB = [
+    { id: 'sym',        label: '符号',     ico: '符' },
+    { id: 'close-ime',  label: '关闭',     ico: SVG_CLOSE, svg: true },
+    { id: 'keymap',     label: '自定义',   ico: SVG_KEYMAP, svg: true },
+    { id: 'select-all', label: '全选',     ico: SVG_SELECT_ALL, svg: true },
+    { id: 'copy',       label: '复制',     ico: SVG_COPY, svg: true },
+    { id: 'paste',      label: '粘贴',     ico: SVG_PASTE, svg: true },
+    { id: 'cut',        label: '剪切',     ico: SVG_CUT, svg: true },
+    { id: 'trad',       label: '简 / 繁',  ico: '简' },
+    { id: 'settings',   label: '设置',     ico: SVG_GEAR, svg: true }
+  ];
+
+  const QUICK_SYMS = ['，','。','？','！','、','；','：','“','”','（','）','《','》','…','～','@','#','￥','%','+','-','×','÷','→'];
+
+  // 图二风格 26 键 + 居中顶标数字/符号
+  const Q26_ROWS = [
+    [
+      { k: 'q', h: '1' }, { k: 'w', h: '2' }, { k: 'e', h: '3' }, { k: 'r', h: '4' }, { k: 't', h: '5' },
+      { k: 'y', h: '6' }, { k: 'u', h: '7' }, { k: 'i', h: '8' }, { k: 'o', h: '9' }, { k: 'p', h: '0' }
+    ],
+    [
+      { k: 'a', h: '~' }, { k: 's', h: '@' }, { k: 'd', h: '#' }, { k: 'f', h: '%' }, { k: 'g', h: '*' },
+      { k: 'h', h: '-' }, { k: 'j', h: '_' }, { k: 'k', h: '/' }, { k: 'l', h: "'" }
+    ],
+    [
+      { k: 'SHIFT', fn: true },
+      { k: 'z', h: '(' }, { k: 'x', h: ')' }, { k: 'c', h: '?' }, { k: 'v', h: '!' },
+      { k: 'b', h: ':' }, { k: 'n', h: ';' }, { k: 'm', h: '"' },
+      { k: 'BKSP', fn: true }
+    ]
+  ];
+
+  const SET_ITEMS = ['layout', 'trad', 'fuzzy', 'output', 'scale', 'haptic', 'sound', 'skin'];
+
+  const urlParams = new URLSearchParams(location.search);
+  const initSkin = VALID_SKINS.includes(urlParams.get('skin')) ? urlParams.get('skin') : loadSharedSkin();
+  const modeParam = urlParams.get('mode');
+  const tabParam = urlParams.get('tab');
+  const validModes = new Set(['t9', 'q26', 'quick', 'sym', 'clip', 'keymap', 'num', 'settings']);
+  const initMode = modeParam === 'phrase' ? 'clip' : (validModes.has(modeParam) ? modeParam : 't9');
+  const initClipTab = (modeParam === 'phrase' || tabParam === 'phrase') ? 'phrase' : 'clip';
+  const initKeymapTab = tabParam === 'dpad' ? 'dpad' : 'main';
+
+  const state = {
+    mode: initMode,
+    typingMode: initMode === 'q26' ? 'q26' : 't9',
+    lang: initMode === 'q26' ? 'en' : 'zh',
+    skin: initSkin,
+    tradMode: false,
+    shiftOn: false,
+    preeditMode: false,
+    preeditBuffer: '',
+    simKeyboard: true,
+    soundOn: false,
+    hapticOn: true,
+    scale: loadScale(),
+    ltHeld: false,
+    rtHeld: false,
+    focusIdx: 0,
+    quickIdx: 0,
+    qRow: 1, qCol: 4,
+    phraseIdx: 0,
+    symIdx: 0,
+    numIdx: 4,
+    clipIdx: 0,
+    clipTab: initClipTab,
+    clipReturnMode: 'quick',
+    keymapTab: initKeymapTab,
+    keymapIdx: 0,
+    keymapOpenKey: urlParams.get('open') || null,
+    keymapOptIdx: 0,
+    keymap: loadKeymap(),
+    setIdx: 0,
+    phrases: loadPhrases(),
+    clipboard: loadClips(),
+    digits: '', pinyin: '', lockedSyl: '',
+    pendingParts: [],
+    lastCommitted: '',
+    segIdx: 0, segments: [], syllables: [], candidates: [], candIdx: 0,
+    predictions: [], displayPinyin: '',
+    candFocus: false, stickActive: false
+  };
+
+  function loadPreferredDarkSkin() {
+    try {
+      const s = localStorage.getItem(DARK_SKIN_KEY);
+      if (s && s !== 'light' && VALID_SKINS.includes(s)) return s;
+    } catch (e) {}
+    return '';
+  }
+
+  function applySkin(skin, persist, fromHost) {
+    if (!VALID_SKINS.includes(skin)) skin = 'starry';
+    state.skin = skin;
+    if (!fromHost && persist) delete document.body.dataset.hostTheme;
+    document.body.dataset.skin = skin;
+    document.querySelectorAll('.ctrl-bar [data-skin]').forEach(b => b.classList.toggle('active', b.dataset.skin === skin));
+    if (HOST_MODE && !fromHost) hostPost({ type: 'skin', skin });
+    if (persist && !location.search.includes('autotest=1')) {
+      try {
+        localStorage.setItem(SKIN_KEY, skin);
+        if (!fromHost && skin !== 'light') localStorage.setItem(DARK_SKIN_KEY, skin);
+      } catch (e) {}
+    }
+  }
+  function applyScale() {
+    padWrap.style.transform = Math.abs(state.scale - 1) < 0.01 ? '' : `scale(${state.scale})`;
+    if (HOST_MODE) {
+      padWrap.classList.remove('is-dragged');
+      padWrap.style.left = '';
+      padWrap.style.top = '';
+      if (typeof window.__maxtoolGamepadReportSize === 'function') window.__maxtoolGamepadReportSize();
+    }
+  }
+  applySkin(initSkin, false);
+  applyScale();
+
+  let audioCtx = null;
+  function playTap() {
+    if (!state.soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(480, t); osc.frequency.exponentialRampToValueAtTime(160, t + 0.025);
+      gain.gain.setValueAtTime(0.05, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.03);
+    } catch (e) {}
+  }
+
+  let activeGpRef = null;
+  function playHaptic() {
+    if (!state.hapticOn || !activeGpRef || !activeGpRef.vibrationActuator) return;
+    try {
+      activeGpRef.vibrationActuator.playEffect('dual-rumble', {
+        startDelay: 0, duration: 18, weakMagnitude: 0.14, strongMagnitude: 0.0
+      });
+    } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1300);
+  }
+  function escHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+  function syncReadonly() { if (state.simKeyboard) targetInput.setAttribute('readonly', 'readonly'); else targetInput.removeAttribute('readonly'); }
+  syncReadonly();
+
+  function addClip(text) {
+    if (!text) return;
+    state.clipboard = [text, ...state.clipboard.filter(x => x !== text)].slice(0, 20);
+    saveClips(state.clipboard);
+  }
+
+  document.addEventListener('copy', () => {
+    const sel = window.getSelection()?.toString() || '';
+    if (sel) addClip(sel);
+  });
+  document.addEventListener('cut', () => {
+    const sel = window.getSelection()?.toString() || '';
+    if (sel) addClip(sel);
+  });
+  document.addEventListener('paste', (e) => {
+    const txt = e.clipboardData?.getData('text/plain') || '';
+    if (txt) addClip(txt);
+  });
+
+  function moveCaret(delta) {
+    if (HOST_MODE) { hostPost({ type: 'sendKey', vk: delta < 0 ? 0x25 : 0x27 }); return; }
+    const len = targetInput.value.length;
+    const next = Math.max(0, Math.min(len, (targetInput.selectionStart ?? len) + delta));
+    targetInput.setSelectionRange(next, next);
+  }
+  function deliverText(text) {
+    if (!text) return;
+    if (state.preeditMode) state.preeditBuffer += text;
+    else if (HOST_MODE) { hostPost({ type: 'sendText', text: String(text) }); }
+    else {
+      const s = targetInput.selectionStart ?? targetInput.value.length;
+      const e = targetInput.selectionEnd ?? targetInput.value.length;
+      targetInput.value = targetInput.value.slice(0, s) + text + targetInput.value.slice(e);
+      targetInput.setSelectionRange(s + text.length, s + text.length);
+    }
+  }
+  function backspaceDelivered() {
+    if (state.preeditMode) {
+      if (!state.preeditBuffer) return;
+      // B06: 按完整字素簇删除（兼容组合 Emoji 与肤色修饰符），兜底按完整码点
+      if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+        const segs = Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(state.preeditBuffer), s => s.segment);
+        segs.pop();
+        state.preeditBuffer = segs.join('');
+      } else {
+        const cps = Array.from(state.preeditBuffer);
+        cps.pop();
+        state.preeditBuffer = cps.join('');
+      }
+    }
+    else if (HOST_MODE) { hostPost({ type: 'sendKey', vk: 0x08 }); }
+    else {
+      const s = targetInput.selectionStart ?? targetInput.value.length;
+      const e = targetInput.selectionEnd ?? targetInput.value.length;
+      if (s !== e) { targetInput.value = targetInput.value.slice(0, s) + targetInput.value.slice(e); targetInput.setSelectionRange(s, s); }
+      else if (s > 0) { targetInput.value = targetInput.value.slice(0, s - 1) + targetInput.value.slice(s); targetInput.setSelectionRange(s - 1, s - 1); }
+    }
+  }
+  function flushPreedit() {
+    if (!state.preeditBuffer) return;
+    const text = state.preeditBuffer;
+    if (HOST_MODE) { hostPost({ type: 'sendText', text: String(text) }); state.preeditBuffer = ''; showToast('已发送：' + text); return; }
+    const s = targetInput.selectionStart ?? targetInput.value.length;
+    targetInput.value = targetInput.value.slice(0, s) + text + targetInput.value.slice(s);
+    targetInput.setSelectionRange(s + text.length, s + text.length);
+    state.preeditBuffer = '';
+    showToast(`已发送：${text}`);
+  }
+
+  function hasComposing() {
+    return (state.mode === 't9' && (state.digits.length > 0 || state.pendingParts.length > 0))
+        || (state.mode === 'q26' && state.lang === 'zh' && (state.pinyin.length > 0 || state.pendingParts.length > 0));
+  }
+
+  function refreshQuery() {
+    if (state.mode === 't9' && state.digits) {
+      const res = engine.queryT9(state.digits, { lockedSyllable: state.lockedSyl, segmentIndex: state.segIdx });
+      state.displayPinyin = res.displayPinyin; state.segments = res.segments; state.syllables = res.syllables;
+      state.lockedSyl = res.lockedSyllable; state.candidates = res.candidates;
+      state.candIdx = Math.min(state.candIdx, Math.max(0, state.candidates.length - 1));
+      state.predictions = [];
+    } else if (state.mode === 'q26' && state.lang === 'zh' && state.pinyin) {
+      const res = engine.queryPinyin(state.pinyin, { segmentIndex: state.segIdx });
+      state.displayPinyin = res.displayPinyin; state.segments = res.segments; state.syllables = [];
+      state.candidates = res.candidates;
+      state.candIdx = Math.min(state.candIdx, Math.max(0, state.candidates.length - 1));
+      state.predictions = [];
+    } else {
+      state.displayPinyin = ''; state.segments = []; state.syllables = []; state.candidates = []; state.candIdx = 0;
+    }
+  }
+
+  function commitSelected() {
+    if (!state.candidates.length) return;
+    const cand = state.candidates[state.candIdx] || state.candidates[0];
+    const isT9 = state.mode === 't9';
+    const curRaw = isT9 ? state.digits : state.pinyin;
+    const consumedLen = cand.consumed || curRaw.replace(/'/g, '').length;
+    const consumedSlice = curRaw.slice(0, consumedLen);
+    const rest = engine.consumeInput(curRaw, consumedLen);
+    if (rest.length > 0) {
+      state.pendingParts.push({ text: toDisplayText(cand.text), rawText: cand.text, raw: consumedSlice, pinyin: cand.pinyin || '' });
+      if (isT9) state.digits = rest; else state.pinyin = rest;
+      state.lockedSyl = ''; state.segIdx = 0; state.candIdx = 0; state.candFocus = false;
+      refreshQuery(); render(); return;
+    }
+    const fullText = state.pendingParts.map(p => p.text).join('') + toDisplayText(cand.text);
+    const rawFullText = state.pendingParts.map(p => p.rawText || p.text).join('') + cand.text;
+    const fullPinyin = state.pendingParts.map(p => p.pinyin).concat([cand.pinyin || '']).filter(Boolean).join("'");
+    state.pendingParts = [];
+    if (isT9) state.digits = ''; else state.pinyin = '';
+    state.lockedSyl = ''; state.segIdx = 0; state.candIdx = 0; state.candFocus = false;
+    deliverText(fullText);
+    engine.recordCommit(rawFullText, fullPinyin, state.lastCommitted);
+    state.lastCommitted = rawFullText;
+    state.predictions = engine.getPredictions(rawFullText);
+    refreshQuery(); render();
+  }
+
+  function clearComposing() {
+    state.digits = ''; state.pinyin = ''; state.lockedSyl = ''; state.pendingParts = [];
+    state.segIdx = 0; state.candIdx = 0; state.candFocus = false;
+    refreshQuery(); render();
+  }
+
+  // Y 键：英文 26 键 ↔ 中文 9 键
+  function toggleEn26Zh9() {
+    clearComposing();
+    if (state.mode === 'q26' && state.lang === 'en') {
+      state.lang = 'zh';
+      state.mode = 't9';
+      state.typingMode = 't9';
+      state.rtHeld = false;
+      showToast('中文 9 键');
+    } else {
+      state.lang = 'en';
+      state.mode = 'q26';
+      state.typingMode = 'q26';
+      state.shiftOn = false;
+      showToast('英文 26 键');
+    }
+    render();
+  }
+
+  function doCopy(returnToTyping) {
+    if (HOST_MODE) { hostPost({ type: 'sendChord', vk: 0x43, ctrl: true, syncClip: true }); showToast('已复制'); if (returnToTyping) state.mode = state.typingMode; render(); return; }
+    const s = targetInput.selectionStart ?? 0, e = targetInput.selectionEnd ?? 0;
+    const txt = s !== e ? targetInput.value.slice(s, e) : targetInput.value;
+    if (!txt) { showToast('输入框为空'); return; }
+    addClip(txt);
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {}); } catch (err) {}
+    showToast('已复制');
+    if (returnToTyping) state.mode = state.typingMode;
+    render();
+  }
+
+  function doPaste(returnToTyping) {
+    if (HOST_MODE) { hostPost({ type: 'sendChord', vk: 0x56, ctrl: true }); showToast('已粘贴'); if (returnToTyping) state.mode = state.typingMode; render(); return; }
+    const latest = state.clipboard[0] || '';
+    if (latest) {
+      deliverText(latest);
+      showToast('已粘贴');
+      if (returnToTyping) state.mode = state.typingMode;
+      render();
+      return;
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText().then(t => {
+          if (t) { addClip(t); deliverText(t); showToast('已粘贴'); }
+          else showToast('剪贴板为空');
+          if (returnToTyping) state.mode = state.typingMode;
+          render();
+        }).catch(() => { showToast('剪贴板为空'); });
+        return;
+      }
+    } catch (err) {}
+    showToast('剪贴板为空');
+  }
+
+  function doCut(returnToTyping) {
+    if (HOST_MODE) { hostPost({ type: 'sendChord', vk: 0x58, ctrl: true, syncClip: true }); showToast('已剪切'); if (returnToTyping) state.mode = state.typingMode; render(); return; }
+    const s = targetInput.selectionStart ?? 0, e = targetInput.selectionEnd ?? 0;
+    const hasSel = s !== e;
+    const txt = hasSel ? targetInput.value.slice(s, e) : targetInput.value;
+    if (!txt) { showToast('输入框为空'); return; }
+    addClip(txt);
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {}); } catch (err) {}
+    if (hasSel) {
+      targetInput.value = targetInput.value.slice(0, s) + targetInput.value.slice(e);
+      targetInput.setSelectionRange(s, s);
+    } else {
+      targetInput.value = '';
+      targetInput.setSelectionRange(0, 0);
+    }
+    showToast('已剪切');
+    if (returnToTyping) state.mode = state.typingMode;
+    render();
+  }
+
+  function isSwitchPreset() {
+    return FACE_KEYS.every(k => state.keymap[k] === SWITCH_FACE_MAP[k]);
+  }
+  function isXboxPreset() {
+    return Object.keys(DEFAULT_KEYMAP).every(k => state.keymap[k] === DEFAULT_KEYMAP[k]);
+  }
+  function getKeymapGroup(btnKey) {
+    return FACE_KEYS.includes(btnKey) ? FACE_KEYS : (TRIGGER_KEYS.includes(btnKey) ? TRIGGER_KEYS : DPAD_KEYS);
+  }
+  function getKeymapOpts(btnKey) {
+    return FACE_KEYS.includes(btnKey) ? FACE_OPTS : (TRIGGER_KEYS.includes(btnKey) ? TRIGGER_OPTS : DPAD_OPTS);
+  }
+  function shortKeyBadge(k) {
+    return { DPAD_UP: '↑', DPAD_LEFT: '←', DPAD_RIGHT: '→', DPAD_DOWN: '↓' }[k] || k;
+  }
+  function applyKeymapPreset(preset) {
+    if (preset === 'xbox') {
+      state.keymap = { ...DEFAULT_KEYMAP };
+      showToast('已恢复 Xbox 默认键位');
+    } else if (preset === 'switch') {
+      state.keymap = { ...state.keymap, ...SWITCH_FACE_MAP };
+      showToast('已切换 Switch 键位');
+    }
+    state.keymapOpenKey = null;
+    saveKeymap(state.keymap);
+    render();
+  }
+  function setKeymapAction(btnKey, nextAct) {
+    const group = getKeymapGroup(btnKey);
+    const cur = state.keymap[btnKey];
+    if (nextAct === cur) {
+      state.keymapOpenKey = null;
+      render();
+      return;
+    }
+    const holder = group.find(k => k !== btnKey && state.keymap[k] === nextAct);
+    if (holder) {
+      state.keymap[holder] = cur;
+      state.keymap[btnKey] = nextAct;
+      showToast(`已互换 ${shortKeyBadge(btnKey)} ↔ ${shortKeyBadge(holder)}`);
+    } else if (FACE_KEYS.includes(btnKey) && cur === 'confirm') {
+      const swapKey = FACE_KEYS[(FACE_KEYS.indexOf(btnKey) + 1) % FACE_KEYS.length];
+      state.keymap[btnKey] = nextAct;
+      state.keymap[swapKey] = 'confirm';
+      showToast(`${shortKeyBadge(btnKey)} → ${ACT_LABELS[nextAct]}（确认移至 ${shortKeyBadge(swapKey)}）`);
+    } else {
+      state.keymap[btnKey] = nextAct;
+      showToast(`${shortKeyBadge(btnKey)} → ${ACT_LABELS[nextAct]}`);
+    }
+    state.keymapOpenKey = null;
+    saveKeymap(state.keymap);
+    render();
+  }
+  function getKeyForAction(group, act) {
+    return group.find(k => state.keymap[k] === act) || null;
+  }
+
+  function handleQuickHubAction(id) {
+    if (id === 'sym') { state.mode = 'sym'; state.symIdx = 0; render(); return; }
+    if (id === 'close-ime') { if (HOST_MODE) hostPost({ type: 'close' }); else showToast('已关闭'); return; }
+    if (id === 'clip') { state.clipReturnMode = 'quick'; state.mode = 'clip'; state.clipIdx = 0; render(); return; }
+    if (id === 'keymap') { state.mode = 'keymap'; state.keymapIdx = 0; render(); return; }
+    if (id === 'settings') { state.mode = 'settings'; state.setIdx = 0; render(); return; }
+    if (id === 'trad') {
+      state.tradMode = !state.tradMode;
+      showToast(state.tradMode ? '繁体输出' : '简体输出');
+      render();
+      return;
+    }
+    if (id === 'select-all') {
+      if (HOST_MODE) { hostPost({ type: 'sendChord', vk: 0x41, ctrl: true }); showToast('已全选'); return; }
+      if (!targetInput.value) { showToast('输入框为空'); return; }
+      targetInput.focus();
+      targetInput.setSelectionRange(0, targetInput.value.length);
+      state.quickIdx = QUICK_HUB.findIndex(item => item.id === 'copy');
+      showToast('已全选');
+      render();
+      return;
+    }
+    if (id === 'copy') { doCopy(true); return; }
+    if (id === 'paste') { doPaste(true); return; }
+    if (id === 'cut') { doCut(true); return; }
+  }
+
+  function applySettingStep(key, dir) {
+    switch (key) {
+      case 'layout': {
+        const next = state.typingMode === 'q26' ? 't9' : 'q26';
+        state.typingMode = next;
+        state.lang = next === 'q26' ? 'en' : 'zh';
+        break;
+      }
+      case 'trad': state.tradMode = !state.tradMode; showToast(state.tradMode ? '繁体输出' : '简体输出'); break;
+      case 'fuzzy': engine.setFuzzy(!engine.getFuzzy()); showToast(engine.getFuzzy() ? '模糊音：开' : '模糊音：关'); break;
+      case 'output': state.preeditMode = !state.preeditMode; syncTopOutputBtn(); break;
+      case 'scale': {
+        const i = SCALE_OPTS.indexOf(state.scale);
+        state.scale = SCALE_OPTS[(i + (dir < 0 ? SCALE_OPTS.length - 1 : 1)) % SCALE_OPTS.length];
+        applyScale(); saveScale(state.scale);
+        break;
+      }
+      case 'haptic': state.hapticOn = !state.hapticOn; break;
+      case 'sound': state.soundOn = !state.soundOn; break;
+      case 'skin': {
+        const i = VALID_SKINS.indexOf(state.skin);
+        const next = VALID_SKINS[(i + (dir < 0 ? VALID_SKINS.length - 1 : 1)) % VALID_SKINS.length];
+        applySkin(next, true);
+        break;
+      }
+    }
+    render();
+  }
+
+  function updateFocusVisual() {
+    if (state.mode === 't9') {
+      padBody.querySelectorAll('[data-t9-idx]').forEach(el => el.classList.toggle('is-focus', parseInt(el.dataset.t9Idx, 10) === state.focusIdx));
+    } else if (state.mode === 'quick') {
+      padBody.querySelectorAll('[data-qhub-idx]').forEach(el => el.classList.toggle('is-focus', parseInt(el.dataset.qhubIdx, 10) === state.quickIdx));
+    } else if (state.mode === 'q26') {
+      padBody.querySelectorAll('[data-qpos]').forEach(el => el.classList.toggle('is-focus', el.dataset.qpos === `${state.qRow},${state.qCol}`));
+    } else if (state.mode === 'sym') {
+      padBody.querySelectorAll('[data-sym-idx]').forEach(el => el.classList.toggle('is-focus', parseInt(el.dataset.symIdx, 10) === state.symIdx));
+    } else if (state.mode === 'clip' && state.clipTab === 'phrase') {
+      padBody.querySelectorAll('[data-phrase-idx]').forEach(el => el.classList.toggle('is-focus', parseInt(el.dataset.phraseIdx, 10) === state.phraseIdx));
+    } else if (state.mode === 'clip') {
+      padBody.querySelectorAll('[data-clip-idx]').forEach(el => el.classList.toggle('is-focus', parseInt(el.dataset.clipIdx, 10) === state.clipIdx));
+    } else if (state.mode === 'keymap') {
+      if (state.keymapOpenKey) {
+        padBody.querySelectorAll('[data-km-opt-idx]').forEach(el => el.classList.toggle('is-focus', parseInt(el.dataset.kmOptIdx, 10) === state.keymapOptIdx));
+      } else {
+        padBody.querySelectorAll('[data-km-idx]').forEach(el => el.classList.toggle('is-focus', parseInt(el.dataset.kmIdx, 10) === state.keymapIdx));
+      }
+    } else if (state.mode === 'num') {
+      padBody.querySelectorAll('[data-num-idx]').forEach(el => el.classList.toggle('is-focus', parseInt(el.dataset.numIdx, 10) === state.numIdx));
+    } else if (state.mode === 'clip') {
+      padBody.querySelectorAll('[data-clip-idx]').forEach(el => el.classList.toggle('is-focus', parseInt(el.dataset.clipIdx, 10) === state.clipIdx));
+    } else if (state.mode === 'settings') {
+      padBody.querySelectorAll('[data-set-idx]').forEach(el => el.classList.toggle('is-focus', parseInt(el.dataset.setIdx, 10) === state.setIdx));
+    }
+  }
+
+  function handleBackspaceAction() {
+    if (state.digits) {
+      state.digits = state.digits.slice(0, -1).replace(/'+$/, '');
+      if (!state.digits && !state.pendingParts.length) { state.lockedSyl = ''; state.candFocus = false; }
+      refreshQuery(); render(); return;
+    }
+    if (state.pinyin) {
+      state.pinyin = state.pinyin.slice(0, -1).replace(/'+$/, '');
+      if (!state.pinyin && !state.pendingParts.length) state.candFocus = false;
+      refreshQuery(); render(); return;
+    }
+    if (state.pendingParts.length > 0) {
+      const last = state.pendingParts.pop();
+      if (state.mode === 't9') state.digits = last.raw + state.digits;
+      else state.pinyin = last.raw + state.pinyin;
+      refreshQuery(); render(); return;
+    }
+    backspaceDelivered();
+  }
+
+  function handleSpaceAction() {
+    if (hasComposing() && state.candidates.length) {
+      commitSelected();
+    } else {
+      deliverText(' ');
+    }
+    playTap(); playHaptic();
+  }
+
+  function cycleCandidate(delta) {
+    if ((hasComposing() && state.candidates.length) || state.predictions.length) {
+      const listLen = hasComposing() ? state.candidates.length : state.predictions.length;
+      state.candFocus = true;
+      state.candIdx = (state.candIdx + (delta > 0 ? 1 : listLen - 1)) % listLen;
+      renderCandArea(); renderLegend();
+      return true;
+    }
+    return false;
+  }
+
+  function moveQ26(dir) {
+    const r = state.qRow, c = state.qCol;
+    const ratio = (col, len) => len <= 1 ? 0 : col / (len - 1);
+    const curLen = Q26_ROWS[r].length;
+    if (dir === 'LEFT') {
+      state.qCol = (c - 1 + curLen) % curLen;
+    } else if (dir === 'RIGHT') {
+      state.qCol = (c + 1) % curLen;
+    } else if (dir === 'UP') {
+      const nr = (r + 2) % 3;
+      const nLen = Q26_ROWS[nr].length;
+      state.qRow = nr;
+      state.qCol = Math.max(0, Math.min(nLen - 1, Math.round(ratio(c, curLen) * (nLen - 1))));
+    } else if (dir === 'DOWN') {
+      const nr = (r + 1) % 3;
+      const nLen = Q26_ROWS[nr].length;
+      state.qRow = nr;
+      state.qCol = Math.max(0, Math.min(nLen - 1, Math.round(ratio(c, curLen) * (nLen - 1))));
+    }
+    updateFocusVisual();
+  }
+
+  function runDpadAction(act) {
+    if (act === 'select_all') {
+      if (HOST_MODE) { hostPost({ type: 'sendChord', vk: 0x41, ctrl: true }); showToast('已全选'); playTap(); playHaptic(); return; }
+      if (!targetInput.value) { showToast('输入框为空'); return; }
+      targetInput.focus();
+      targetInput.setSelectionRange(0, targetInput.value.length);
+      showToast('已全选'); playTap(); playHaptic();
+    } else if (act === 'copy') { doCopy(false); playTap(); playHaptic(); }
+    else if (act === 'paste') { doPaste(false); playTap(); playHaptic(); }
+    else if (act === 'cut') { doCut(false); playTap(); playHaptic(); }
+    else if (act === 'clip') {
+      state.clipReturnMode = 't9';
+      state.clipTab = 'clip';
+      state.mode = 'clip';
+      state.clipIdx = 0;
+      playTap(); playHaptic(); render();
+    } else if (act === 'clear') {
+      if (hasComposing()) clearComposing();
+      else { targetInput.value = ''; state.preeditBuffer = ''; state.predictions = []; }
+      showToast('已清空'); playTap(); playHaptic(); render();
+    }
+  }
+
+  function runFaceAction(act) {
+    if (act === 'backspace') { handleBackspaceAction(); return; }
+    if (act === 'space') { handleSpaceAction(); return; }
+    if (act === 'toggle_lang') { toggleEn26Zh9(); return; }
+    if (act === 'send') {
+      if (state.preeditMode && state.preeditBuffer) flushPreedit();
+      else if (hasComposing()) { commitSelected(); deliverText('\n'); }
+      else deliverText('\n');
+      playTap(); playHaptic(); render(); return;
+    }
+    if (act === 'quick') {
+      state.typingMode = state.mode === 'q26' ? 'q26' : 't9';
+      state.mode = 'quick';
+      state.quickIdx = 0;
+      render(); return;
+    }
+    if (act === 'confirm') {
+      if (state.mode === 't9') {
+        if (state.candFocus && ((hasComposing() && state.candidates.length) || state.predictions.length)) {
+          if (hasComposing()) commitSelected();
+          else {
+            const w = state.predictions[state.candIdx] || state.predictions[0];
+            deliverText(toDisplayText(w)); engine.recordCommit(w, '', state.lastCommitted);
+            state.lastCommitted = w; state.predictions = engine.getPredictions(w);
+            state.candIdx = 0; state.candFocus = false; render();
+          }
+          playTap(); playHaptic(); return;
+        }
+        const cell = T9_CELLS[state.focusIdx];
+        if (cell.d === '1') {
+          if (hasComposing()) {
+            if (!state.digits.endsWith("'")) { state.digits += "'"; refreshQuery(); }
+          } else {
+            state.typingMode = 't9';
+            state.mode = 'quick';
+            state.quickIdx = 0;
+          }
+        } else {
+          state.digits += cell.d;
+          state.candIdx = 0;
+          state.candFocus = false;
+          refreshQuery();
+        }
+        playTap(); playHaptic(); render(); return;
+      }
+      if (state.mode === 'q26') {
+        const keyObj = Q26_ROWS[state.qRow][state.qCol];
+        if (keyObj.k === 'SHIFT') { state.shiftOn = !state.shiftOn; render(); return; }
+        if (keyObj.k === 'BKSP') { handleBackspaceAction(); return; }
+        if (state.rtHeld && keyObj.h) {
+          deliverText(keyObj.h);
+          playTap(); playHaptic();
+          return;
+        }
+        if (state.lang === 'zh') {
+          state.pinyin += keyObj.k;
+          state.candIdx = 0;
+          refreshQuery();
+          render();
+        } else {
+          const upper = state.ltHeld || state.shiftOn;
+          deliverText(upper ? keyObj.k.toUpperCase() : keyObj.k);
+          if (state.shiftOn) { state.shiftOn = false; render(); }
+        }
+        playTap(); playHaptic();
+      }
+    }
+  }
+
+  function triggerAction(action) {
+    activeBtnText.textContent = `按键：${action}`;
+
+    // 九宫格下十字键直达自定义快捷功能；其他模式映射回普通方向导航
+    if (action.startsWith('DPAD_')) {
+      if (state.mode === 't9') {
+        runDpadAction(state.keymap[action] || 'copy');
+        return;
+      }
+      action = action.slice(5);
+    }
+
+    if (action === 'LT_DOWN' || action === 'RT_DOWN') {
+      const trig = action === 'LT_DOWN' ? 'LT' : 'RT';
+      const role = state.keymap[trig];
+      if (role === 'num_shift') { state.ltHeld = true; render(); return; }
+      if (state.mode === 'q26') { state.rtHeld = true; render(); return; }
+      if (state.mode === 't9' && hasComposing()) { clearComposing(); showToast('已清空拼音'); return; }
+      if (state.preeditMode && state.preeditBuffer) flushPreedit();
+      else deliverText('\n');
+      render();
+      return;
+    }
+    if (action === 'LT_UP' || action === 'RT_UP') {
+      const trig = action === 'LT_UP' ? 'LT' : 'RT';
+      const role = state.keymap[trig];
+      if (role === 'num_shift' && state.ltHeld) { state.ltHeld = false; render(); return; }
+      if (role === 'send_hint' && state.rtHeld) { state.rtHeld = false; render(); return; }
+      return;
+    }
+    if (action === 'SELECT') {
+      if (state.mode === 'quick') state.mode = state.typingMode;
+      else if (['sym','num','clip','keymap','settings'].includes(state.mode)) state.mode = 'quick';
+      else {
+        state.typingMode = state.mode === 'q26' ? 'q26' : 't9';
+        state.mode = 'quick';
+        state.quickIdx = 0;
+      }
+      render(); return;
+    }
+    if (action === 'START') {
+      if (state.preeditMode && state.preeditBuffer) flushPreedit();
+      else if (hasComposing()) { commitSelected(); deliverText('\n'); }
+      else deliverText('\n');
+      render(); return;
+    }
+
+    // 3x3 快捷中心
+    if (state.mode === 'quick') {
+      if (action === 'LEFT') { state.quickIdx = (state.quickIdx + 8) % 9; updateFocusVisual(); return; }
+      if (action === 'RIGHT') { state.quickIdx = (state.quickIdx + 1) % 9; updateFocusVisual(); return; }
+      if (action === 'UP') { state.quickIdx = (state.quickIdx + 6) % 9; updateFocusVisual(); return; }
+      if (action === 'DOWN') { state.quickIdx = (state.quickIdx + 3) % 9; updateFocusVisual(); return; }
+      if (action === 'A') { handleQuickHubAction(QUICK_HUB[state.quickIdx].id); playTap(); playHaptic(); return; }
+      if (action === 'B') { state.mode = state.typingMode; render(); return; }
+      return;
+    }
+
+    // 子面板：自定义键位（点击或按 A 展开选项自选）
+    if (state.mode === 'keymap') {
+      const list = state.keymapTab === 'main' ? [...FACE_KEYS, ...TRIGGER_KEYS] : DPAD_KEYS;
+      if (action === 'LB' || action === 'RB') {
+        state.keymapOpenKey = null;
+        state.keymapTab = state.keymapTab === 'main' ? 'dpad' : 'main';
+        state.keymapIdx = 0;
+        render(); return;
+      }
+      if (state.keymapOpenKey) {
+        const opts = getKeymapOpts(state.keymapOpenKey);
+        const cols = opts.length === 2 ? 2 : 3;
+        const len = opts.length;
+        if (action === 'LEFT') { state.keymapOptIdx = (state.keymapOptIdx - 1 + len) % len; updateFocusVisual(); return; }
+        if (action === 'RIGHT') { state.keymapOptIdx = (state.keymapOptIdx + 1) % len; updateFocusVisual(); return; }
+        if (action === 'UP') { state.keymapOptIdx = (state.keymapOptIdx - cols + len) % len; updateFocusVisual(); return; }
+        if (action === 'DOWN') { state.keymapOptIdx = (state.keymapOptIdx + cols) % len; updateFocusVisual(); return; }
+        if (action === 'A') { setKeymapAction(state.keymapOpenKey, opts[state.keymapOptIdx]); playTap(); playHaptic(); return; }
+        if (action === 'B') { state.keymapOpenKey = null; render(); return; }
+        return;
+      }
+      if (action === 'UP') { state.keymapIdx = (state.keymapIdx - 1 + list.length) % list.length; updateFocusVisual(); return; }
+      if (action === 'DOWN') { state.keymapIdx = (state.keymapIdx + 1) % list.length; updateFocusVisual(); return; }
+      if (action === 'A') {
+        const targetKey = list[state.keymapIdx];
+        const opts = getKeymapOpts(targetKey);
+        state.keymapOpenKey = targetKey;
+        state.keymapOptIdx = Math.max(0, opts.indexOf(state.keymap[targetKey]));
+        render();
+        return;
+      }
+      if (action === 'B') { state.keymapOpenKey = null; state.mode = 'quick'; render(); return; }
+      return;
+    }
+
+    // 子面板：设置
+    if (state.mode === 'settings') {
+      if (action === 'UP') { state.setIdx = (state.setIdx - 1 + SET_ITEMS.length) % SET_ITEMS.length; updateFocusVisual(); return; }
+      if (action === 'DOWN') { state.setIdx = (state.setIdx + 1) % SET_ITEMS.length; updateFocusVisual(); return; }
+      if (action === 'LEFT') { applySettingStep(SET_ITEMS[state.setIdx], -1); playHaptic(); return; }
+      if (action === 'RIGHT' || action === 'A') { applySettingStep(SET_ITEMS[state.setIdx], 1); playHaptic(); return; }
+      if (action === 'B') { state.mode = 'quick'; render(); return; }
+      return;
+    }
+
+    // 子面板：符号
+    if (state.mode === 'sym') {
+      const len = QUICK_SYMS.length;
+      if (action === 'UP') { state.symIdx = (state.symIdx - 6 + len) % len; updateFocusVisual(); return; }
+      if (action === 'DOWN') { state.symIdx = (state.symIdx + 6) % len; updateFocusVisual(); return; }
+      if (action === 'LEFT') { state.symIdx = (state.symIdx - 1 + len) % len; updateFocusVisual(); return; }
+      if (action === 'RIGHT') { state.symIdx = (state.symIdx + 1) % len; updateFocusVisual(); return; }
+      if (action === 'A') { deliverText(QUICK_SYMS[state.symIdx]); playTap(); playHaptic(); return; }
+      if (action === 'B') { state.mode = 'quick'; render(); return; }
+      return;
+    }
+
+    // 子面板：123 数字键盘
+    if (state.mode === 'num') {
+      if (action === 'LEFT') { state.numIdx = (state.numIdx + 8) % 9; updateFocusVisual(); return; }
+      if (action === 'RIGHT') { state.numIdx = (state.numIdx + 1) % 9; updateFocusVisual(); return; }
+      if (action === 'UP') { state.numIdx = (state.numIdx + 6) % 9; updateFocusVisual(); return; }
+      if (action === 'DOWN') { state.numIdx = (state.numIdx + 3) % 9; updateFocusVisual(); return; }
+      if (action === 'A') { deliverText(String(state.numIdx + 1)); playTap(); playHaptic(); return; }
+      if (action === 'X') { deliverText('0'); playTap(); playHaptic(); return; }
+      if (action === 'Y') { deliverText('.'); playTap(); playHaptic(); return; }
+      if (action === 'B') { state.mode = 'quick'; render(); return; }
+      return;
+    }
+
+    // 子面板：剪贴板 / 常用语（L1/R1 切换）
+    if (state.mode === 'clip') {
+      if (action === 'LB' || action === 'RB') {
+        state.clipTab = state.clipTab === 'clip' ? 'phrase' : 'clip';
+        render(); return;
+      }
+      if (state.clipTab === 'phrase') {
+        const len = Math.max(1, state.phrases.length);
+        if (action === 'UP') { state.phraseIdx = (state.phraseIdx - 2 + len) % len; updateFocusVisual(); return; }
+        if (action === 'DOWN') { state.phraseIdx = (state.phraseIdx + 2) % len; updateFocusVisual(); return; }
+        if (action === 'LEFT') { state.phraseIdx = (state.phraseIdx - 1 + len) % len; updateFocusVisual(); return; }
+        if (action === 'RIGHT') { state.phraseIdx = (state.phraseIdx + 1) % len; updateFocusVisual(); return; }
+        if (action === 'A' && state.phrases[state.phraseIdx]) { deliverText(state.phrases[state.phraseIdx]); playTap(); playHaptic(); showToast('已发送'); return; }
+      } else {
+        const len = state.clipboard.length;
+        if (len > 0) {
+          if (action === 'UP') { state.clipIdx = (state.clipIdx - 1 + len) % len; updateFocusVisual(); return; }
+          if (action === 'DOWN') { state.clipIdx = (state.clipIdx + 1) % len; updateFocusVisual(); return; }
+          if (action === 'A') { deliverText(state.clipboard[state.clipIdx]); playTap(); playHaptic(); showToast('已粘贴'); return; }
+        }
+      }
+      if (action === 'B') { state.mode = state.clipReturnMode || 'quick'; render(); return; }
+      return;
+    }
+
+    // LT(数字/大写) 按住时的 9 键临时数字层
+    if (state.ltHeld && state.mode === 't9' && FACE_KEYS.includes(action)) {
+      const role = state.keymap[action];
+      if (role === 'confirm') { deliverText(String(state.focusIdx + 1)); playTap(); playHaptic(); return; }
+      if (role === 'toggle_lang') { deliverText('0'); playTap(); playHaptic(); return; }
+      if (role === 'backspace') { backspaceDelivered(); return; }
+      if (role === 'space') { handleSpaceAction(); return; }
+      runFaceAction(role);
+      return;
+    }
+
+    // 9 键主模式
+    if (state.mode === 't9') {
+      if (FACE_KEYS.includes(action)) { runFaceAction(state.keymap[action]); return; }
+      if (action === 'LB') { if (!cycleCandidate(-1)) moveCaret(-1); return; }
+      if (action === 'RB') { if (!cycleCandidate(1)) moveCaret(1); return; }
+      if (action === 'LEFT') { state.candFocus = false; state.stickActive = false; state.focusIdx = (state.focusIdx + 8) % 9; updateFocusVisual(); renderCandArea(); renderLegend(); return; }
+      if (action === 'RIGHT') { state.candFocus = false; state.stickActive = false; state.focusIdx = (state.focusIdx + 1) % 9; updateFocusVisual(); renderCandArea(); renderLegend(); return; }
+      if (action === 'UP') { state.candFocus = false; state.stickActive = false; state.focusIdx = (state.focusIdx + 6) % 9; updateFocusVisual(); renderCandArea(); renderLegend(); return; }
+      if (action === 'DOWN') { state.candFocus = false; state.stickActive = false; state.focusIdx = (state.focusIdx + 3) % 9; updateFocusVisual(); renderCandArea(); renderLegend(); return; }
+      return;
+    }
+
+    // 星空无框 26 键
+    if (state.mode === 'q26') {
+      if (action === 'LEFT' || action === 'RIGHT' || action === 'UP' || action === 'DOWN') { moveQ26(action); return; }
+      if (FACE_KEYS.includes(action)) { runFaceAction(state.keymap[action]); return; }
+      if (action === 'LB') { if (!cycleCandidate(-1)) moveCaret(-1); return; }
+      if (action === 'RB') { if (!cycleCandidate(1)) moveCaret(1); return; }
+    }
+  }
+
+  let dragState = null;
+  padWrap.addEventListener('pointerdown', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+    const btn = e.target.closest('[data-act]');
+    if (!btn) {
+      if (HOST_MODE) return;
+      e.preventDefault();
+      const rect = padWrap.getBoundingClientRect();
+      padWrap.classList.add('is-dragged');
+      padWrap.style.left = rect.left + 'px'; padWrap.style.top = rect.top + 'px';
+      dragState = { ox: e.clientX - rect.left, oy: e.clientY - rect.top };
+      return;
+    }
+    e.preventDefault();
+    btn.classList.add('is-pressed');
+    const act = btn.dataset.act, val = btn.dataset.val || '';
+    switch (act) {
+      case 't9': state.focusIdx = parseInt(val, 10); runFaceAction('confirm'); break;
+      case 'qhub': state.quickIdx = parseInt(val, 10); triggerAction('A'); break;
+      case 'qkey': { const [r, c] = val.split(',').map(Number); state.qRow = r; state.qCol = c; runFaceAction('confirm'); break; }
+      case 'cand': state.candIdx = parseInt(val, 10); commitSelected(); break;
+      case 'pred':
+        deliverText(toDisplayText(val)); engine.recordCommit(val, '', state.lastCommitted);
+        state.lastCommitted = val; state.predictions = engine.getPredictions(val); render(); break;
+      case 'sym': state.symIdx = parseInt(val, 10); triggerAction('A'); break;
+      case 'num': state.numIdx = parseInt(val, 10); triggerAction('A'); break;
+      case 'num-zero': deliverText('0'); playTap(); playHaptic(); break;
+      case 'num-dot': deliverText('.'); playTap(); playHaptic(); break;
+      case 'num-back': state.mode = 'quick'; render(); break;
+      case 'clip-tab': state.clipTab = val; render(); break;
+      case 'clip-item': state.clipIdx = parseInt(val, 10); triggerAction('A'); break;
+      case 'phrase': state.phraseIdx = parseInt(val, 10); triggerAction('A'); break;
+      case 'phrase-del': { const i = parseInt(val, 10); state.phrases.splice(i, 1); savePhrases(state.phrases); render(); break; }
+      case 'phrase-add': {
+        const inp = document.getElementById('newPhraseInput');
+        const v = inp ? inp.value.trim() : '';
+        if (!v) return;
+        state.phrases.push(v); savePhrases(state.phrases); render(); break;
+      }
+      case 'km-tab': state.keymapOpenKey = null; state.keymapTab = val; state.keymapIdx = 0; render(); break;
+      case 'km-preset': applyKeymapPreset(val); break;
+      case 'km-toggle': {
+        const list = state.keymapTab === 'main' ? [...FACE_KEYS, ...TRIGGER_KEYS] : DPAD_KEYS;
+        const idx = list.indexOf(val);
+        if (idx >= 0) state.keymapIdx = idx;
+        if (state.keymapOpenKey === val) state.keymapOpenKey = null;
+        else {
+          const opts = getKeymapOpts(val);
+          state.keymapOpenKey = val;
+          state.keymapOptIdx = Math.max(0, opts.indexOf(state.keymap[val]));
+        }
+        render();
+        if (state.keymapOpenKey) {
+          requestAnimationFrame(() => {
+            const el = padBody.querySelector('.km-item.is-open');
+            if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+          });
+        }
+        break;
+      }
+      case 'km-pick': {
+        const sep = val.indexOf(':');
+        if (sep > 0) {
+          setKeymapAction(val.slice(0, sep), val.slice(sep + 1));
+          playTap(); playHaptic();
+        }
+        break;
+      }
+      case 'sub-back': state.mode = 'quick'; render(); break;
+      case 'legend-act': if (val) triggerAction(val); break;
+      case 'set-mode':
+        state.typingMode = val;
+        state.lang = val === 'q26' ? 'en' : 'zh';
+        render(); break;
+      case 'set-trad': state.tradMode = val === 'on'; render(); break;
+      case 'set-fuzzy': engine.setFuzzy(val === 'on'); render(); break;
+      case 'set-output': state.preeditMode = val === 'preedit'; syncTopOutputBtn(); render(); break;
+      case 'set-scale': state.scale = parseFloat(val) || 1; applyScale(); saveScale(state.scale); render(); break;
+      case 'set-haptic': state.hapticOn = val === 'on'; render(); break;
+      case 'set-sound': state.soundOn = val === 'on'; render(); break;
+      case 'set-skin': applySkin(val, true); render(); break;
+    }
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragState) return;
+    padWrap.style.left = Math.max(6, Math.min(window.innerWidth - 140, e.clientX - dragState.ox)) + 'px';
+    padWrap.style.top = Math.max(6, Math.min(window.innerHeight - 100, e.clientY - dragState.oy)) + 'px';
+  });
+  window.addEventListener('pointerup', () => {
+    dragState = null; document.querySelectorAll('.is-pressed').forEach(el => el.classList.remove('is-pressed'));
+  });
+
+  function syncTopOutputBtn() {
+    const b = document.getElementById('btnOutputMode');
+    b.classList.toggle('active', state.preeditMode);
+    b.textContent = state.preeditMode ? '预输入' : '直出';
+  }
+
+  function renderCandArea() {
+    const showPre = state.preeditMode && state.preeditBuffer.length > 0;
+    const showComp = hasComposing() && state.candidates.length > 0;
+    const showPred = !hasComposing() && state.predictions.length > 0 && state.mode === 't9' && state.lang === 'zh';
+    const visible = showPre || showComp || showPred;
+
+    if (showComp) {
+      const confirmed = state.pendingParts.map(p => p.text).join('');
+      const py = state.displayPinyin || (state.mode === 't9' ? state.digits : state.pinyin);
+      const lock = state.lockedSyl ? `<span class="pb-lock">锁:${escHtml(state.lockedSyl)}</span>` : '';
+      preBubble.innerHTML = `${confirmed ? `<span class="pb-confirmed">${escHtml(confirmed)}</span><span class="pb-sep">|</span>` : ''}<span class="pb-py">${escHtml(py)}</span>${lock}`;
+      preBubble.classList.add('show');
+    } else {
+      preBubble.innerHTML = '';
+      preBubble.classList.remove('show');
+    }
+
+    candBar.classList.toggle('show', visible);
+    candBar.classList.toggle('is-cand-focus', state.candFocus && (showComp || showPred));
+    if (!visible) { candBar.innerHTML = ''; return; }
+
+    let html = '';
+    if (showPre) {
+      html += `<div class="cf-preedit"><span class="cf-preedit-tag">预输入</span><span class="cf-preedit-val">${escHtml(state.preeditBuffer)}</span></div>`;
+    }
+    if (showComp) {
+      html += `<div class="cf-row">${state.candidates.slice(0, 18).map((c, i) =>
+        `<button type="button" class="cand${i === state.candIdx ? ' active' : ''}" data-act="cand" data-val="${i}">${escHtml(toDisplayText(c.text))}</button>`
+      ).join('')}</div>`;
+    } else if (showPred) {
+      html += `<div class="cf-row">${state.predictions.map((w, i) =>
+        `<button type="button" class="cand pred${state.candFocus && i === state.candIdx ? ' active' : ''}" data-act="pred" data-val="${escHtml(w)}">${escHtml(toDisplayText(w))}</button>`
+      ).join('')}</div>`;
+    }
+    candBar.innerHTML = html;
+  }
+
+  function renderBody() {
+    padWrap.classList.toggle('wide', state.mode === 'q26');
+
+    if (state.mode === 't9') {
+      padBody.innerHTML = `<div class="t9-grid">${T9_CELLS.map((cell, idx) => {
+        const cls = `gk${state.focusIdx === idx ? ' is-focus' : ''}${state.ltHeld ? ' num-mode' : ''}`;
+        const label = state.ltHeld ? String(idx + 1) : (cell.d === '1' && hasComposing() ? '分词' : cell.main);
+        return `<button type="button" class="${cls}" data-t9-idx="${idx}" data-act="t9" data-val="${idx}">${label}</button>`;
+      }).join('')}</div>`;
+      return;
+    }
+
+    if (state.mode === 'quick') {
+      padBody.innerHTML = `<div class="quick-hub-grid">${QUICK_HUB.map((item, idx) => {
+        const isTrad = item.id === 'trad';
+        const isActive = isTrad && state.tradMode;
+        const cls = `gk quick-tile${state.quickIdx === idx ? ' is-focus' : ''}${isActive ? ' is-active' : ''}`;
+        if (isTrad) {
+          const icoHtml = `<span class="qt-ico qt-zh"><span class="${!state.tradMode ? 'on' : 'off'}">简</span><span class="slash">/</span><span class="${state.tradMode ? 'on' : 'off'}">繁</span></span>`;
+          return `<button type="button" class="${cls}" data-qhub-idx="${idx}" data-qhub="${item.id}" data-act="qhub" data-val="${idx}">${icoHtml}</button>`;
+        }
+        const badge = (item.id === 'clip' && state.clipboard.length ? `<span class="qt-sub">${state.clipboard.length}</span>` : '');
+        const icoHtml = item.svg ? `<span class="qt-ico svg-ico">${item.ico}</span>` : `<span class="qt-ico">${escHtml(item.ico)}</span>`;
+        return `<button type="button" class="${cls}" data-qhub-idx="${idx}" data-qhub="${item.id}" data-act="qhub" data-val="${idx}">${badge}${icoHtml}<span>${item.label}</span></button>`;
+      }).join('')}</div>`;
+      return;
+    }
+
+    if (state.mode === 'q26') {
+      const upper = state.ltHeld || state.shiftOn;
+      padBody.innerHTML = `<div class="q26-wrap${state.rtHeld ? ' rt-layer' : ''}">${Q26_ROWS.map((rk, r) =>
+        `<div class="q26-row${r === 1 ? ' r2' : ''}">${rk.map((item, c) => {
+          const isFocus = state.qRow === r && state.qCol === c;
+          if (item.fn) {
+            const isShiftOn = item.k === 'SHIFT' && upper;
+            const icon = item.k === 'SHIFT' ? SVG_SHIFT : SVG_BKSP;
+            return `<button type="button" class="q26-k fn-key${isFocus ? ' is-focus' : ''}${isShiftOn ? ' is-on' : ''}" data-qpos="${r},${c}" data-act="qkey" data-val="${r},${c}" aria-label="${item.k}">${icon}</button>`;
+          }
+          const ch = upper ? item.k.toUpperCase() : item.k;
+          return `<button type="button" class="q26-k${isFocus ? ' is-focus' : ''}" data-qpos="${r},${c}" data-act="qkey" data-val="${r},${c}"><span class="hint">${escHtml(item.h)}</span><span class="main">${ch}</span></button>`;
+        }).join('')}</div>`
+      ).join('')}</div>`;
+      return;
+    }
+
+    if (state.mode === 'sym') {
+      padBody.innerHTML = `<div class="sub-panel">
+        <div class="sub-head"><span class="sub-title">常用符号</span></div>
+        <div class="sym-grid">${QUICK_SYMS.map((s, idx) =>
+          `<button type="button" class="gk${idx === state.symIdx ? ' is-focus' : ''}" data-sym-idx="${idx}" data-act="sym" data-val="${idx}">${escHtml(s)}</button>`
+        ).join('')}</div></div>`;
+      return;
+    }
+
+    if (state.mode === 'num') {
+      padBody.innerHTML = `<div class="sub-panel">
+        <div class="sub-head"><span class="sub-title">数字键盘</span></div>
+        <div class="num-pad-grid">${[1,2,3,4,5,6,7,8,9].map((n, idx) =>
+          `<button type="button" class="gk num-mode${idx === state.numIdx ? ' is-focus' : ''}" data-num-idx="${idx}" data-act="num" data-val="${idx}">${n}</button>`
+        ).join('')}</div>
+        <div class="num-pad-row">
+          <button type="button" class="gk" data-act="num-zero">0</button>
+          <button type="button" class="gk" data-act="num-dot">.</button>
+          <button type="button" class="gk" data-act="num-back">返回</button>
+        </div></div>`;
+      return;
+    }
+
+    if (state.mode === 'clip') {
+      const head = `<div class="sub-head"><div class="sub-tabs">
+        <button type="button" class="sub-tab${state.clipTab === 'clip' ? ' active' : ''}" data-act="clip-tab" data-val="clip">剪贴板</button>
+        <button type="button" class="sub-tab${state.clipTab === 'phrase' ? ' active' : ''}" data-act="clip-tab" data-val="phrase">常用语</button>
+      </div></div>`;
+      if (state.clipTab === 'phrase') {
+        padBody.innerHTML = `<div class="sub-panel">${head}
+          <div class="phrase-grid">${state.phrases.map((p, idx) =>
+            `<button type="button" class="phrase-btn${idx === state.phraseIdx ? ' is-focus' : ''}" data-phrase-idx="${idx}" data-act="phrase" data-val="${idx}">
+              <span class="phrase-txt">${escHtml(p)}</span>
+              <span class="phrase-del" data-act="phrase-del" data-val="${idx}">×</span>
+            </button>`).join('')}</div>
+          <div class="phrase-add">
+            <input id="newPhraseInput" placeholder="新增常用语">
+            <button type="button" class="ctrl-btn active" data-act="phrase-add">添加</button>
+          </div></div>`;
+      } else {
+        padBody.innerHTML = `<div class="sub-panel">${head}
+          ${state.clipboard.length
+            ? `<div class="clip-list">${state.clipboard.map((t, idx) =>
+                `<button type="button" class="clip-item${idx === state.clipIdx ? ' is-focus' : ''}" data-clip-idx="${idx}" data-act="clip-item" data-val="${idx}"><span class="clip-txt">${escHtml(t)}</span></button>`
+              ).join('')}</div>`
+            : `<div class="clip-empty">暂无剪贴板内容<br>使用「复制」或 Ctrl+C 后会显示在这里</div>`}
+        </div>`;
+      }
+      return;
+    }
+
+    if (state.mode === 'keymap') {
+      const list = state.keymapTab === 'main' ? [...FACE_KEYS, ...TRIGGER_KEYS] : DPAD_KEYS;
+      const meta = {
+        A: ['a', 'A', 'A 键'], B: ['b', 'B', 'B 键'], X: ['x', 'X', 'X 键'], Y: ['y', 'Y', 'Y 键'],
+        LT: ['pill', 'LT', '左扳机'], RT: ['pill', 'RT', '右扳机'],
+        DPAD_UP: ['pill', '↑', '十字键 上'], DPAD_LEFT: ['pill', '←', '十字键 左'],
+        DPAD_RIGHT: ['pill', '→', '十字键 右'], DPAD_DOWN: ['pill', '↓', '十字键 下']
+      };
+      const head = `<div class="sub-head">
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab${state.keymapTab === 'main' ? ' active' : ''}" data-act="km-tab" data-val="main">功能键</button>
+          <button type="button" class="sub-tab${state.keymapTab === 'dpad' ? ' active' : ''}" data-act="km-tab" data-val="dpad">十字键</button>
+        </div>
+        <div class="km-presets">
+          <button type="button" class="km-preset${isXboxPreset() ? ' active' : ''}" data-act="km-preset" data-val="xbox">Xbox</button>
+          <button type="button" class="km-preset${isSwitchPreset() ? ' active' : ''}" data-act="km-preset" data-val="switch">Switch</button>
+        </div>
+      </div>`;
+      padBody.innerHTML = `<div class="sub-panel">${head}
+        <div class="km-list">${list.map((k, i) => {
+          const [cls, badge, name] = meta[k];
+          const valLabel = ACT_LABELS[state.keymap[k]] || state.keymap[k];
+          const isOpen = state.keymapOpenKey === k;
+          const group = getKeymapGroup(k);
+          const opts = getKeymapOpts(k);
+          const optsHtml = isOpen ? `<div class="km-opts${opts.length === 2 ? ' cols-2' : ''}">${opts.map((opt, oi) => {
+            const isCur = state.keymap[k] === opt;
+            const owner = group.find(ok => ok !== k && state.keymap[ok] === opt);
+            const ownerHtml = owner ? `<span class="km-owner">${shortKeyBadge(owner)}</span>` : '';
+            const optCls = `km-opt${isCur ? ' active' : ''}${oi === state.keymapOptIdx ? ' is-focus' : ''}`;
+            return `<button type="button" class="${optCls}" data-km-opt-idx="${oi}" data-act="km-pick" data-val="${k}:${opt}">${ACT_LABELS[opt]}${ownerHtml}</button>`;
+          }).join('')}</div>` : '';
+          return `<div class="km-item${isOpen ? ' is-open' : ''}">
+            <button type="button" class="km-row${!state.keymapOpenKey && i === state.keymapIdx ? ' is-focus' : ''}" data-km-idx="${i}" data-act="km-toggle" data-val="${k}">
+              <span class="km-key"><span class="km-badge ${cls}">${badge}</span>${name}</span>
+              <span class="km-trigger">${valLabel}<span class="km-chev">▾</span></span>
+            </button>${optsHtml}
+          </div>`;
+        }).join('')}</div></div>`;
+      return;
+    }
+
+    const fz = engine.getFuzzy();
+    const rows = [
+      ['键盘布局', `<button type="button" class="set-pill${state.typingMode !== 'q26' ? ' active' : ''}" data-act="set-mode" data-val="t9">9键</button><button type="button" class="set-pill${state.typingMode === 'q26' ? ' active' : ''}" data-act="set-mode" data-val="q26">26键</button>`],
+      ['简繁输出', `<button type="button" class="set-pill${!state.tradMode ? ' active' : ''}" data-act="set-trad" data-val="off">简体</button><button type="button" class="set-pill${state.tradMode ? ' active' : ''}" data-act="set-trad" data-val="on">繁体</button>`],
+      ['模糊音', `<button type="button" class="set-pill${!fz ? ' active' : ''}" data-act="set-fuzzy" data-val="off">关</button><button type="button" class="set-pill${fz ? ' active' : ''}" data-act="set-fuzzy" data-val="on">开</button>`],
+      ['输出方式', `<button type="button" class="set-pill${!state.preeditMode ? ' active' : ''}" data-act="set-output" data-val="direct">直出</button><button type="button" class="set-pill${state.preeditMode ? ' active' : ''}" data-act="set-output" data-val="preedit">预输入</button>`],
+      ['面板大小', SCALE_OPTS.map(s => `<button type="button" class="set-pill${state.scale === s ? ' active' : ''}" data-act="set-scale" data-val="${s}">${Math.round(s * 100)}%</button>`).join(''), true],
+      ['按键震动', `<button type="button" class="set-pill${!state.hapticOn ? ' active' : ''}" data-act="set-haptic" data-val="off">关</button><button type="button" class="set-pill${state.hapticOn ? ' active' : ''}" data-act="set-haptic" data-val="on">开</button>`],
+      ['按键音效', `<button type="button" class="set-pill${!state.soundOn ? ' active' : ''}" data-act="set-sound" data-val="off">关</button><button type="button" class="set-pill${state.soundOn ? ' active' : ''}" data-act="set-sound" data-val="on">开</button>`],
+      ['外观皮肤', `<button type="button" class="set-pill${state.skin === 'starry' ? ' active' : ''}" data-act="set-skin" data-val="starry">星夜</button><button type="button" class="set-pill${state.skin === 'ocean' ? ' active' : ''}" data-act="set-skin" data-val="ocean">深海</button><button type="button" class="set-pill${state.skin === 'dark' ? ' active' : ''}" data-act="set-skin" data-val="dark">暗夜</button><button type="button" class="set-pill${state.skin === 'light' ? ' active' : ''}" data-act="set-skin" data-val="light">浅白</button>`]
+    ];
+    padBody.innerHTML = `<div class="sub-panel">
+      <div class="sub-head"><span class="sub-title">输入法设置</span></div>
+      <div class="settings-grid">${rows.map(([label, opts, compact], i) =>
+        `<div class="set-row${i === state.setIdx ? ' is-focus' : ''}" data-set-idx="${i}"><span>${label}</span><div class="set-opts${compact ? ' compact' : ''}">${opts}</div></div>`
+      ).join('')}</div></div>`;
+  }
+
+  function renderLegend() {
+    const faceLbl = (k, isQ26) => {
+      const a = state.keymap[k];
+      if (a === 'toggle_lang') return isQ26 ? '中文' : '英文';
+      return ACT_LABELS[a] || a;
+    };
+    const faceBtn = (k, isQ26) => [k.toLowerCase(), k, faceLbl(k, isQ26), k];
+    const numKey = getKeyForAction(TRIGGER_KEYS, 'num_shift') || 'LT';
+    const sendKey = getKeyForAction(TRIGGER_KEYS, 'send_hint') || 'RT';
+    const dpadArrow = { DPAD_UP: '↑', DPAD_LEFT: '←', DPAD_RIGHT: '→', DPAD_DOWN: '↓' };
+
+    let rows = [];
+    let spread = false;
+    if (state.mode === 'settings') {
+      rows = [[['pill','↑/↓','选择'],['a','A','切换'],['b','B','返回','B']]];
+    } else if (state.mode === 'keymap') {
+      rows = state.keymapOpenKey
+        ? [[['pill','方向','选功能'],['a','A','确认','A'],['b','B','收起','B']]]
+        : [[['pill','↑/↓','选择'],['a','A','展开','A'],['pill','L1/R1','切页','LB'],['b','B','返回','B']]];
+    } else if (state.mode === 'quick') {
+      rows = [[['a','A','打开','A'],['b','B','返回','B']]];
+    } else if (state.mode === 'num') {
+      rows = [[['a','A','1–9','A'],['x','X','0','X'],['y','Y','.','Y'],['b','B','返回','B']]];
+    } else if (state.mode === 'sym') {
+      rows = [[['a','A','插入','A'],['b','B','返回','B']]];
+    } else if (state.mode === 'clip') {
+      rows = [[['a','A',state.clipTab === 'clip' ? '粘贴' : '发送','A'],['pill','L1/R1','切换','LB'],['b','B','返回','B']]];
+    } else if (state.ltHeld && state.mode === 't9') {
+      const kConf = getKeyForAction(FACE_KEYS, 'confirm') || 'A';
+      const kLang = getKeyForAction(FACE_KEYS, 'toggle_lang') || 'Y';
+      const kBksp = getKeyForAction(FACE_KEYS, 'backspace') || 'B';
+      const kSpc = getKeyForAction(FACE_KEYS, 'space') || 'X';
+      rows = [[
+        [kConf.toLowerCase(), kConf, '1–9', kConf],
+        [kLang.toLowerCase(), kLang, '0', kLang],
+        [kBksp.toLowerCase(), kBksp, '退格', kBksp],
+        [kSpc.toLowerCase(), kSpc, '空格', kSpc],
+        ['pill', sendKey, '发送', sendKey + '_DOWN']
+      ]];
+    } else if (state.mode === 'q26' && state.rtHeld) {
+      rows = [[
+        ...FACE_KEYS.map(k => [k.toLowerCase(), k, state.keymap[k] === 'confirm' ? '顶标' : faceLbl(k, true), k]),
+        ['pill', 'Start', '发送', 'START']
+      ]];
+    } else if (state.mode === 'q26') {
+      rows = [[
+        ...FACE_KEYS.map(k => faceBtn(k, true)),
+        ['pill', 'L1/R1', '选词'],
+        ['pill', numKey, '大写'],
+        ['pill', sendKey, '顶标'],
+        ['pill', 'Start', '发送', 'START']
+      ]];
+    } else if (hasComposing()) {
+      spread = true;
+      rows = [
+        [...FACE_KEYS.map(k => faceBtn(k, false)), ['pill', 'L1/R1', '选词'], ['pill', sendKey, '清空', sendKey + '_DOWN']],
+        [...DPAD_KEYS.map(dk => ['pill', dpadArrow[dk], ACT_LABELS[state.keymap[dk]] || dk, dk]), ['pill', 'Start', '发送', 'START']]
+      ];
+    } else {
+      spread = true;
+      rows = [
+        [...FACE_KEYS.map(k => faceBtn(k, false)), ['pill', 'L1/R1', '选词'], ['pill', sendKey, '发送', sendKey + '_DOWN']],
+        [...DPAD_KEYS.map(dk => ['pill', dpadArrow[dk], ACT_LABELS[state.keymap[dk]] || dk, dk]), ['pill', numKey, '数字']]
+      ];
+    }
+    legendBar.innerHTML = rows.map(items =>
+      `<div class="legend-row${spread ? ' spread' : ''}">${items.map(([c, k, t, act]) =>
+        act
+          ? `<button type="button" class="lg" data-act="legend-act" data-val="${act}"><span class="lg-k ${c}">${k}</span>${t}</button>`
+          : `<span class="lg"><span class="lg-k ${c}">${k}</span>${t}</span>`
+      ).join('')}</div>`
+    ).join('');
+  }
+
+  function render() {
+    renderCandArea();
+    renderBody();
+    renderLegend();
+  }
+
+  // 真手柄轮询（左摇杆 8 向 + 回中第 5 格；右摇杆选词/移光标；方向键/B 退格长按连发）
+  const DEADZONE = 0.30;
+  const REPEAT_BTNS = new Set([1, 12, 13, 14, 15]);
+  const btnState = {};
+  let stickRepeatAt = 0, rStickRepeatAt = 0;
+
+  function wakeGamepadPoll() {
+    if (pollRafId || document.hidden) return;
+    pollRafId = requestAnimationFrame(pollGamepad);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (pollRafId) { cancelAnimationFrame(pollRafId); pollRafId = 0; }
+    } else {
+      wakeGamepadPoll();
+    }
+  });
+
+  function pollGamepad() {
+    pollRafId = 0;
+    if (document.hidden) return;
+    const now = Date.now();
+    // B03: 优先按序消费宿主推送的短按边沿队列，防止两帧之间的快按被吞
+    while (nativeEdgeQueue.length > 0) {
+      const ed = nativeEdgeQueue.shift();
+      if (ed && ed.action) triggerAction(ed.action);
+    }
+    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    if (HOST_MODE && performance.now() - lastPadFrame > 350) {
+      padFrames.length = 0; window.__maxtoolNativeGamepad = null;
+    }
+    const gp = HOST_MODE ? (padFrames.shift() || window.__maxtoolNativeGamepad) : (Array.from(pads).find(p => p && p.connected) || null);
+    activeGpRef = gp;
+    if (!gp && Object.keys(btnState).length > 0) {
+      // B02: 手柄断联时立刻清空按住态与连发，防断线继续删字
+      Object.keys(btnState).forEach(k => delete btnState[k]);
+      state.stickActive = false;
+      state.ltHeld = false;
+      state.rtHeld = false;
+      padStatus.classList.remove('connected');
+      padStatus.textContent = '未接手柄 · 可用键盘模拟';
+    }
+    if (gp) {
+      padStatus.classList.add('connected');
+      padStatus.textContent = `已连接：${gp.id.slice(0, 22)}`;
+
+      const lx = Math.abs(gp.axes[0] || 0) > DEADZONE ? gp.axes[0] : 0;
+      const ly = Math.abs(gp.axes[1] || 0) > DEADZONE ? gp.axes[1] : 0;
+      if ((state.mode === 't9' || state.mode === 'quick') && !state.candFocus) {
+        const mag = Math.hypot(gp.axes[0] || 0, gp.axes[1] || 0);
+        if (mag > 0.35) {
+          state.stickActive = true;
+          const col = lx < -0.38 ? 0 : (lx > 0.38 ? 2 : 1);
+          const row = ly < -0.38 ? 0 : (ly > 0.38 ? 2 : 1);
+          const ni = row * 3 + col;
+          if (state.mode === 't9' && ni !== state.focusIdx) { state.focusIdx = ni; updateFocusVisual(); }
+          if (state.mode === 'quick' && ni !== state.quickIdx) { state.quickIdx = ni; updateFocusVisual(); }
+        } else if (state.stickActive && mag <= DEADZONE) {
+          state.stickActive = false;
+          if (state.mode === 't9' && state.focusIdx !== 4) { state.focusIdx = 4; updateFocusVisual(); }
+        }
+      } else if (now > stickRepeatAt && (Math.abs(lx) > 0.55 || Math.abs(ly) > 0.55)) {
+        stickRepeatAt = now + 165;
+        triggerAction(Math.abs(lx) > Math.abs(ly) ? (lx < 0 ? 'LEFT' : 'RIGHT') : (ly < 0 ? 'UP' : 'DOWN'));
+      }
+
+      const rx = Math.abs(gp.axes[2] || 0) > 0.55 ? gp.axes[2] : 0;
+      if (rx !== 0 && now > rStickRepeatAt) {
+        rStickRepeatAt = now + 155;
+        if (!cycleCandidate(rx > 0 ? 1 : -1)) moveCaret(rx > 0 ? 1 : -1);
+      }
+
+      const map = [[0,'A'],[1,'B'],[2,'X'],[3,'Y'],[4,'LB'],[5,'RB'],[8,'SELECT'],[9,'START'],[12,'DPAD_UP'],[13,'DPAD_DOWN'],[14,'DPAD_LEFT'],[15,'DPAD_RIGHT']];
+      map.forEach(([i, a]) => {
+        const cur = !!(gp.buttons[i] && gp.buttons[i].pressed);
+        const prev = btnState[i];
+        const isBkspBtn = i <= 3 && state.keymap[a] === 'backspace';
+        const allowRepeat = (isBkspBtn && (state.mode === 't9' || state.mode === 'q26')) || (i >= 12 && state.mode !== 't9');
+        if (cur && !prev) {
+          btnState[i] = { nextAt: now + 340 };
+          triggerAction(a);
+        } else if (cur && prev && allowRepeat && now >= prev.nextAt) {
+          prev.nextAt = now + 85;
+          triggerAction(a);
+        } else if (!cur && prev) {
+          delete btnState[i];
+        }
+      });
+
+      const lt = !!(gp.buttons[6] && (gp.buttons[6].pressed || gp.buttons[6].value > 0.45));
+      if (state.keymap.LT === 'num_shift' || state.mode === 'q26') {
+        if (lt !== (state.keymap.LT === 'num_shift' ? state.ltHeld : state.rtHeld)) triggerAction(lt ? 'LT_DOWN' : 'LT_UP');
+        if (!lt && btnState[6]) delete btnState[6];
+      } else {
+        if (lt && !btnState[6]) { btnState[6] = { nextAt: Infinity }; triggerAction('LT_DOWN'); }
+        else if (!lt && btnState[6]) { delete btnState[6]; }
+      }
+      const rt = !!(gp.buttons[7] && (gp.buttons[7].pressed || gp.buttons[7].value > 0.45));
+      if (state.keymap.RT === 'num_shift' || state.mode === 'q26') {
+        if (rt !== (state.keymap.RT === 'num_shift' ? state.ltHeld : state.rtHeld)) triggerAction(rt ? 'RT_DOWN' : 'RT_UP');
+        if (!rt && btnState[7]) delete btnState[7];
+      } else {
+        if (rt && !btnState[7]) { btnState[7] = { nextAt: Infinity }; triggerAction('RT_DOWN'); }
+        else if (!rt && btnState[7]) { delete btnState[7]; }
+      }
+    }
+    if (!HOST_MODE || gp || nativeEdgeQueue.length > 0 || padFrames.length > 0 || Object.keys(btnState).length > 0) {
+      wakeGamepadPoll();
+    }
+  }
+  // B01: 宿主监听、自由拖动与 ResizeObserver 仅一次性注册（严禁放进 pollGamepad 循环体）
+  if (HOST_MODE) {
+    state.simKeyboard = false;
+    const padCard = padWrap.querySelector('.pad-card');
+    if (padCard) {
+      let gpDrag = null;
+      padCard.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, input, textarea, select')) return;
+        gpDrag = { sx: e.screenX, sy: e.screenY };
+        try { padCard.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      padCard.addEventListener('pointermove', (e) => {
+        if (!gpDrag) return;
+        const dx = Math.round(e.screenX - gpDrag.sx), dy = Math.round(e.screenY - gpDrag.sy);
+        if (dx || dy) { gpDrag.sx = e.screenX; gpDrag.sy = e.screenY; hostPost({ type: 'moveBy', dx, dy }); }
+      });
+      const endDrag = () => { gpDrag = null; };
+      padCard.addEventListener('pointerup', endDrag);
+      padCard.addEventListener('pointercancel', endDrag);
+    }
+    if (typeof ResizeObserver === 'function') {
+      let rzRaf = 0, lastW = 0, lastH = 0;
+      const reportSize = () => {
+        rzRaf = 0;
+        padWrap.classList.remove('is-dragged');
+        padWrap.style.left = '';
+        padWrap.style.top = '';
+        const r = padWrap.getBoundingClientRect();
+        const w = Math.ceil(r.width), h = Math.ceil(r.height);
+        if (w > 200 && h > 140 && (w !== lastW || h !== lastH)) {
+          lastW = w; lastH = h;
+          hostPost({ type: 'resize', width: w, height: h });
+        }
+      };
+      window.__maxtoolGamepadReportSize = () => { if (!rzRaf) rzRaf = requestAnimationFrame(reportSize); };
+      const ro = new ResizeObserver(() => { if (!rzRaf) rzRaf = requestAnimationFrame(reportSize); });
+      ro.observe(padWrap);
+      setTimeout(reportSize, 40);
+    }
+  }
+  if (!HOST_MODE) wakeGamepadPoll();
+
+  document.addEventListener('keydown', (e) => {
+    if (!state.simKeyboard) return;
+    if (e.target && e.target.id === 'newPhraseInput') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    const map = { w:'UP',s:'DOWN',a:'LEFT',d:'RIGHT',arrowup:'DPAD_UP',arrowdown:'DPAD_DOWN',arrowleft:'DPAD_LEFT',arrowright:'DPAD_RIGHT',j:'A',k:'B',u:'X',i:'Y',q:'LB',e:'RB',enter:'START',tab:'SELECT' };
+    if (k === '1') { e.preventDefault(); if (!state.ltHeld) triggerAction('LT_DOWN'); return; }
+    if (k === '3') { e.preventDefault(); if (!e.repeat) triggerAction('RT_DOWN'); return; }
+    if (map[k]) { e.preventDefault(); triggerAction(map[k]); }
+  });
+  document.addEventListener('keyup', (e) => {
+    if (e.key === '1') triggerAction('LT_UP');
+    if (e.key === '3') triggerAction('RT_UP');
+  });
+
+  document.querySelectorAll('.ctrl-bar [data-skin]').forEach(btn => {
+    btn.addEventListener('click', () => { applySkin(btn.dataset.skin, true); render(); });
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key === SKIN_KEY && VALID_SKINS.includes(e.newValue) && e.newValue !== state.skin) {
+      applySkin(e.newValue, false);
+      render();
+    }
+  });
+  document.getElementById('btnSimKey').addEventListener('click', (e) => {
+    state.simKeyboard = !state.simKeyboard; syncReadonly();
+    e.currentTarget.classList.toggle('active', state.simKeyboard);
+    e.currentTarget.textContent = `模拟：${state.simKeyboard ? '开' : '关'}`;
+  });
+  document.getElementById('btnOutputMode').addEventListener('click', () => {
+    state.preeditMode = !state.preeditMode; syncTopOutputBtn(); render();
+  });
+  document.getElementById('btnResetPos').addEventListener('click', () => {
+    padWrap.classList.remove('is-dragged'); padWrap.style.left = ''; padWrap.style.top = ''; padWrap.style.transformOrigin = '';
+    state.scale = 1; applyScale(); saveScale(1);
+  });
+  document.getElementById('btnClear').addEventListener('click', () => {
+    targetInput.value = ''; state.preeditBuffer = ''; state.predictions = []; clearComposing();
+  });
+
+  const demo = urlParams.get('demo');
+  if (demo) { state.digits = demo; refreshQuery(); }
+  render();
+
+  if (location.search.includes('autotest=1')) {
+    const fire = (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) throw new Error('missing ' + sel);
+      el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+      window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    };
+    const keyPress = (key) => document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    const keyUp = (key) => document.dispatchEvent(new KeyboardEvent('keyup', { key, bubbles: true, cancelable: true }));
+    const resEl = document.getElementById('autotestResult');
+    try {
+      targetInput.value = ''; targetInput.focus();
+      const hasRadar = !!(document.querySelector('.radar') || document.querySelector('.radar-box'));
+      if (document.body.dataset.skin !== 'starry') throw new Error('default skin should be starry');
+      if (legendBar.textContent.includes('L3') || legendBar.textContent.includes('R3')) throw new Error('L3/R3 should be removed');
+      if (legendBar.textContent.includes('View') || legendBar.textContent.includes('移光标') || legendBar.textContent.includes('英文26键')) throw new Error('legend labels not compressed');
+      if (!legendBar.textContent.includes('英文') || !legendBar.textContent.includes('选词') || !legendBar.textContent.includes('全选') || !legendBar.textContent.includes('复制') || !legendBar.textContent.includes('粘贴') || !legendBar.textContent.includes('剪贴板')) throw new Error('legend missing dpad shortcuts');
+      if (document.querySelector('.gear-btn')) throw new Error('gear-btn should be removed');
+      if (document.querySelector('.drag-strip')) throw new Error('drag-strip should be removed');
+      if (document.getElementById('candFloat')) throw new Error('candFloat should be removed');
+      if (!document.querySelector('.pad-card #candBar')) throw new Error('candBar should be inside pad-card');
+      if (document.querySelectorAll('.legend-row').length !== 2) throw new Error('idle t9 legend should have 2 rows');
+
+      // 1) 748453 -> 验证融合候选条与拼音小标签显示 + 2行提示 -> X(空格) -> 睡了
+      '748453'.split('').forEach(d => fire(`[data-act="t9"][data-val="${Number(d)-1}"]`));
+      if (!preBubble.classList.contains('show')) throw new Error('preBubble should show while typing');
+      if (!candBar.classList.contains('show')) throw new Error('candBar should show while typing');
+      if (document.querySelectorAll('.legend-row').length !== 2) throw new Error('composing t9 legend should have 2 rows');
+      keyPress('u');
+      if (preBubble.classList.contains('show')) throw new Error('preBubble should hide after commit');
+      // 2) 9426749653 + X(空格) -> 笑死我了
+      '9426749653'.split('').forEach(d => fire(`[data-act="t9"][data-val="${Number(d)-1}"]`));
+      keyPress('u');
+      // 3) 644262 + B(退格去2) + RB(e) + LB(q) + A(j) -> 你好
+      '644262'.split('').forEach(d => fire(`[data-act="t9"][data-val="${Number(d)-1}"]`));
+      keyPress('k'); keyPress('e'); keyPress('q'); keyPress('j');
+      // 4) Y(i) 切英文 26 键 -> 验证 1 行紧凑提示 -> LT+m -> M, a, x, RT+q -> 1 -> Y(i) 回中文 9 键
+      keyPress('i');
+      if (state.mode !== 'q26' || state.lang !== 'en') throw new Error('Y should switch to en q26');
+      if (document.querySelectorAll('.legend-row').length !== 1) throw new Error('q26 legend should have 1 compact row');
+      keyPress('1'); fire('[data-qpos="2,7"]'); keyUp('1');
+      fire('[data-qpos="1,0"]');
+      fire('[data-qpos="2,2"]');
+      keyPress('3'); fire('[data-qpos="0,0"]'); keyUp('3');
+      keyPress('i');
+      if (state.mode !== 't9' || state.lang !== 'zh') throw new Error('Y should restore zh t9');
+      // 5) 快捷九宫格 9 格（剪贴/短语合并，新增自定义键位） + 简/繁 切换 -> 96894 + X -> 遊戲 -> 切回简体
+      keyPress('Tab');
+      if (state.mode !== 'quick') throw new Error('Tab should open quick hub');
+      if (document.querySelectorAll('.quick-tile').length !== 9) throw new Error('quick hub should have 9 tiles');
+      if (document.querySelector('[data-qhub="phrase"]') || document.querySelector('[data-qhub="num"]') || document.querySelector('[data-qhub="clear"]')) throw new Error('phrase/num/clear should not be separate quick tiles');
+      if (!document.querySelector('[data-qhub="close-ime"]') || !document.querySelector('[data-qhub="keymap"]') || !document.querySelector('[data-qhub="select-all"]') || !document.querySelector('[data-qhub="cut"]') || !document.querySelector('[data-qhub="copy"]') || !document.querySelector('[data-qhub="paste"]')) throw new Error('quick hub missing merged/edit/keymap tiles');
+      if (document.querySelector('[data-qhub="trad"] .qt-sub')) throw new Error('trad tile should not have redundant corner badge');
+      if (!document.querySelector('[data-qhub="trad"]').textContent.includes('简/繁')) throw new Error('trad tile should show 简/繁');
+      fire('[data-qhub="trad"]');
+      if (!state.tradMode) throw new Error('trad tile should enable tradMode');
+      keyPress('k');
+      '96894'.split('').forEach(d => fire(`[data-act="t9"][data-val="${Number(d)-1}"]`));
+      keyPress('u');
+      keyPress('Tab');
+      fire('[data-qhub="trad"]');
+      if (state.tradMode) throw new Error('trad tile should disable tradMode');
+      // 6) 验证所有子面板无「返回快捷」文案；符号 -> B -> 设置 -> B -> 自定义键位 Switch 预设 -> B -> B 回九宫格
+      fire('[data-qhub="sym"]');
+      if (state.mode !== 'sym') throw new Error('sym did not open');
+      if (padBody.textContent.includes('返回快捷')) throw new Error('sym should not show 返回快捷');
+      keyPress('j');
+      keyPress('k');
+      if (state.mode !== 'quick') throw new Error('B from sym should return to quick');
+      fire('[data-qhub="settings"]');
+      if (state.mode !== 'settings') throw new Error('settings did not open');
+      if (padBody.textContent.includes('返回快捷')) throw new Error('settings should not show 返回快捷');
+      if (document.querySelectorAll('[data-act="set-scale"]').length !== 6) throw new Error('settings should have 6 scale options');
+      fire('[data-act="set-scale"][data-val="1.3"]');
+      if (state.scale !== 1.3) throw new Error('scale 130% failed');
+      fire('[data-act="set-scale"][data-val="1"]');
+      keyPress('k');
+      if (state.mode !== 'quick') throw new Error('B from settings should return to quick');
+      fire('[data-qhub="keymap"]');
+      if (state.mode !== 'keymap') throw new Error('keymap did not open');
+      if (padBody.textContent.includes('返回快捷')) throw new Error('keymap should not show 返回快捷');
+      // 点击展开 A 键选项并直选「退格」，验证自动与 B 键互换并收起
+      fire('[data-act="km-toggle"][data-val="A"]');
+      if (document.querySelectorAll('.km-opt').length < 6) throw new Error('km-opts should expand on click');
+      fire('[data-act="km-pick"][data-val="A:backspace"]');
+      if (state.keymapOpenKey !== null) throw new Error('km drawer should collapse after pick');
+      if (state.keymap.A !== 'backspace' || state.keymap.B !== 'confirm') throw new Error('A/B should auto-swap on pick');
+      fire('[data-act="km-preset"][data-val="switch"]');
+      keyPress('k'); keyPress('k');
+      if (state.mode !== 't9') throw new Error('should return to t9');
+      if (!legendBar.textContent.includes('A退格') || !legendBar.textContent.includes('B确认') || !legendBar.textContent.includes('X英文') || !legendBar.textContent.includes('Y空格')) throw new Error('switch legend did not update: ' + legendBar.textContent);
+      // 用 Switch 键位（Y=空格）实测恢复 Xbox 默认键位
+      keyPress('Tab');
+      fire('[data-qhub="keymap"]');
+      fire('[data-act="km-preset"][data-val="xbox"]');
+      keyPress('k'); keyPress('k');
+      if (!legendBar.textContent.includes('A确认') || !legendBar.textContent.includes('B退格')) throw new Error('xbox reset failed');
+
+      // 7) 十字键直达：选中「睡了」-> ← 复制 -> 末尾 -> → 粘贴 -> ↓ 剪贴板(R1/L1 切常用语/剪贴板) -> B 直接回九宫格 -> ↑ 全选
+      targetInput.setSelectionRange(0, 2);
+      keyPress('ArrowLeft');
+      const endPos = targetInput.value.length;
+      targetInput.setSelectionRange(endPos, endPos);
+      keyPress('ArrowRight');
+      keyPress('ArrowDown');
+      if (state.mode !== 'clip') throw new Error('DPAD_DOWN should open clip');
+      if (padBody.textContent.includes('返回快捷')) throw new Error('clip should not show 返回快捷');
+      if (!legendBar.textContent.includes('L1/R1') || !legendBar.textContent.includes('切换')) throw new Error('clip legend missing L1/R1 switch');
+      keyPress('e');
+      if (state.clipTab !== 'phrase') throw new Error('R1 should switch to phrase tab');
+      keyPress('q');
+      if (state.clipTab !== 'clip') throw new Error('L1 should switch back to clip tab');
+      keyPress('k');
+      if (state.mode !== 't9') throw new Error('B from clip opened via DPAD_DOWN should return to t9');
+      keyPress('ArrowUp');
+      if (targetInput.selectionStart !== 0 || targetInput.selectionEnd !== targetInput.value.length) throw new Error('DPAD_UP should select all');
+
+      // 8) 验证皮肤切换函数正常
+      applySkin('light', false);
+      if (document.body.dataset.skin !== 'light') throw new Error('light skin failed');
+      applySkin('starry', false);
+
+      const expected = '睡了笑死我了你好Max1遊戲，睡了';
+      resEl.textContent = (!hasRadar && targetInput.value === expected ? 'PASS' : 'FAIL') + '|noRadar=' + (!hasRadar) + '|' + targetInput.value;
+    } catch (err) { resEl.textContent = 'FAIL|' + err.message; }
+  }
+})();
+</script>
+</body>
+</html>

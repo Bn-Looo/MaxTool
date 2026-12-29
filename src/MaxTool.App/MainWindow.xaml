@@ -1,0 +1,44 @@
+<Window Background='Transparent' Icon='Assets/app.ico' AllowsTransparency='False' ResizeMode='CanResize' WindowStyle='SingleBorderWindow' WindowStartupLocation='CenterScreen' MinHeight='260' MinWidth='320' Height='860' Width='1520' Title='MaxTool' xmlns:view='clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf' xmlns:u='http://schemas.microsoft.com/winfx/2006/xaml' xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' u:Class='MaxTool.App.MainWindow'>
+    <WindowChrome.WindowChrome>
+        <WindowChrome UseAeroCaptionButtons='False' ResizeBorderThickness='6' GlassFrameThickness='0' CornerRadius='0' CaptionHeight='0'/>
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <SolidColorBrush Color='#2B3A3D' u:Key='MistBackdrop'/>
+        <SolidColorBrush Color='#223033' u:Key='MistCard'/>
+        <SolidColorBrush Color='#3D5256' u:Key='MistBorder'/>
+        <Style TargetType='Button' u:Key='FallbackButton'>
+            <Setter Value='20,8' Property='Padding'/>
+            <Setter Value='Hand' Property='Cursor'/>
+        </Style>
+    </Window.Resources>
+    <Grid Background='{StaticResource MistBackdrop}' u:Name='RootGrid'>
+        <view:WebView2 DefaultBackgroundColor='#2B3A3D' u:Name='ConsoleWebView'/>
+
+        <!-- Shown only when the interface engine fails to load: a native fallback that
+             stays visible even when WebView2 itself is unavailable. -->
+        <Border Background='{StaticResource MistBackdrop}' Visibility='Collapsed' u:Name='StartupLoadingPanel'/>
+        <Border Background='{StaticResource MistBackdrop}' Visibility='Collapsed' u:Name='StartupFallbackPanel'>
+            <Border BorderThickness='1' BorderBrush='{StaticResource MistBorder}' Background='{StaticResource MistCard}' CornerRadius='12' Padding='28,24' VerticalAlignment='Center' HorizontalAlignment='Center' Margin='24' MaxWidth='760'>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height='Auto'/>
+                        <RowDefinition Height='Auto'/>
+                        <RowDefinition Height='Auto'/>
+                        <RowDefinition Height='Auto'/>
+                        <RowDefinition Height='Auto'/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Foreground='#EEF4F5' FontWeight='SemiBold' FontSize='22' Text='界面没有加载出来' Grid.Row='0'/>
+                    <TextBlock TextWrapping='Wrap' Foreground='#B8CBCE' FontSize='13.5' Margin='0,12,0,0' u:Name='StartupFallbackMessage' Grid.Row='1'/>
+                    <TextBlock TextWrapping='Wrap' Foreground='#82999E' FontSize='12' Margin='0,10,0,0' u:Name='StartupFallbackPath' Grid.Row='2'/>
+                    <WrapPanel Margin='0,20,0,0' Grid.Row='3'>
+                        <Button Click='OnRetryWebViewClick' Style='{StaticResource FallbackButton}' Margin='0,0,10,0' Content='重试' u:Name='BtnRetryWebView'/>
+                        <Button Click='OnResetWebViewCacheClick' Style='{StaticResource FallbackButton}' Margin='0,0,10,0' Content='清理界面缓存后重试' u:Name='BtnResetWebViewCache'/>
+                        <Button Click='OnOpenLogsClick' Style='{StaticResource FallbackButton}' Margin='0,0,10,0' Content='打开日志目录' u:Name='BtnOpenLogs'/>
+                        <Button Click='OnFixWebViewRuntimeClick' Style='{StaticResource FallbackButton}' Content='下载运行时' u:Name='BtnFixWebViewRuntime'/>
+                    </WrapPanel>
+                    <TextBlock Text='程序没有退出，只是界面没加载出来；上面的「重试」通常就能恢复。' TextWrapping='Wrap' Foreground='#6F7C93' FontSize='12' Margin='0,16,0,0' Grid.Row='4'/>
+                </Grid>
+            </Border>
+        </Border>
+    </Grid>
+</Window>

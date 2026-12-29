@@ -1,0 +1,47 @@
+<Window IsHitTestVisible='False' Focusable='False' ShowActivated='False' ShowInTaskbar='False' SizeToContent='WidthAndHeight' ResizeMode='NoResize' Topmost='True' Background='Transparent' AllowsTransparency='True' WindowStyle='None' Title='MaxTool OSD' u:Class='MaxTool.App.OverlayHudWindow' xmlns:u='http://schemas.microsoft.com/winfx/2006/xaml' xmlns:local='clr-namespace:MaxTool.App' xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'>
+    <!-- HUD shell: compact line by default, richer per-metric panel and item grid when enabled. -->
+    <Window.Resources>
+        <Style TargetType='TextBlock' u:Key='HudMetric'>
+            <Setter Value='0' Property='Margin'/>
+            <Setter Value='11.5' Property='FontSize'/>
+        </Style>
+    </Window.Resources>
+    <Border Padding='10,5' CornerRadius='0,0,8,8' BorderThickness='1' BorderBrush='#404DA6FF' Background='#DC0B111B' u:Name='RootCard'>
+        <StackPanel TextElement.FontFamily='Cascadia Code, Consolas, Segoe UI, Microsoft YaHei UI' Orientation='Vertical'>
+            <local:HudTextHalo u:Name='LineHalo'>
+                <TextBlock Visibility='Visible' FontWeight='SemiBold' FontSize='12' FontFamily='Cascadia Code, Segoe UI, Microsoft YaHei UI' Foreground='#F2F6FC' u:Name='CompactLineText'/>
+            </local:HudTextHalo>
+            <StackPanel Margin='0,2,0,0' Visibility='Collapsed' u:Name='RichPanel'>
+                <Grid Margin='0,0,0,2'>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width='*'/>
+                        <ColumnDefinition Width='Auto'/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock FontWeight='Bold' FontSize='11.5' Foreground='#79C0FF' Text='MaxTool HUD' u:Name='HeaderTitleText'/>
+                    <TextBlock FontWeight='SemiBold' FontSize='11' Foreground='#94A3B8' Grid.Column='1' u:Name='HeaderRightText'/>
+                </Grid>
+                <TextBlock Margin='0,0,0,3' FontWeight='Bold' FontSize='11.5' Foreground='#38BDF8' u:Name='FpsLineText'/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width='Auto'/>
+                        <ColumnDefinition Width='16'/>
+                        <ColumnDefinition Width='Auto'/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column='0'>
+                        <TextBlock FontWeight='SemiBold' Foreground='#F8FAFC' Style='{StaticResource HudMetric}' u:Name='ApuLineText'/>
+                        <TextBlock Foreground='#93C5FD' Style='{StaticResource HudMetric}' u:Name='GpuLineText'/>
+                        <TextBlock Foreground='#86EFAC' Style='{StaticResource HudMetric}' u:Name='CpuLineText'/>
+                    </StackPanel>
+                    <StackPanel Grid.Column='2'>
+                        <TextBlock Foreground='#E2E8F0' Style='{StaticResource HudMetric}' u:Name='RamLineText'/>
+                        <TextBlock Foreground='#CBD5E1' Style='{StaticResource HudMetric}' u:Name='FanLineText'/>
+                        <TextBlock Foreground='#FCD34D' Style='{StaticResource HudMetric}' u:Name='PowerLineText'/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+            <local:HudTextHalo u:Name='GridHalo'>
+                <Grid Margin='0,2,0,0' Visibility='Collapsed' u:Name='ItemGridPanel'/>
+            </local:HudTextHalo>
+        </StackPanel>
+    </Border>
+</Window>

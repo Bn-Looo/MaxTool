@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MaxTool 手机式触屏输入法（全拼 9键 / 26键）</title>
+<script>if (location.search.indexOf('host=maxtool') !== -1) document.documentElement.classList.add('maxtool-host');</script>
+<style>
+  /* 皮肤 1：星夜无框（默认，纯 CSS 星空渐变 + 零边框浮字排版） */
+  :root, body[data-skin="starry"] {
+    --accent: #4aa8ff;
+    --accent-press: #2c8eef;
+    --accent-soft: rgba(74, 168, 255, 0.22);
+    --bubble-bg: #2a7cc7;
+    --bg-stage: #070b14;
+    --stage-card: rgba(14, 20, 36, 0.92);
+    --stage-line: rgba(160, 195, 255, 0.14);
+    --stage-ink: #eef4ff;
+    --stage-muted: #8ea0be;
+
+    --kb-bg:
+      radial-gradient(1.5px 1.5px at 14% 22%, rgba(255,255,255,0.92), transparent 60%),
+      radial-gradient(1.2px 1.2px at 28% 68%, rgba(215,232,255,0.78), transparent 60%),
+      radial-gradient(1.6px 1.6px at 44% 16%, rgba(255,255,255,0.82), transparent 60%),
+      radial-gradient(1.1px 1.1px at 62% 38%, rgba(205,228,255,0.75), transparent 60%),
+      radial-gradient(1.8px 1.8px at 78% 18%, rgba(255,255,255,0.92), transparent 60%),
+      radial-gradient(1.2px 1.2px at 86% 62%, rgba(210,230,255,0.80), transparent 60%),
+      radial-gradient(1.0px 1.0px at 36% 84%, rgba(255,255,255,0.70), transparent 60%),
+      radial-gradient(1.3px 1.3px at 70% 82%, rgba(220,236,255,0.75), transparent 60%),
+      radial-gradient(1.0px 1.0px at 9% 76%, rgba(255,255,255,0.68), transparent 60%),
+      radial-gradient(1.4px 1.4px at 54% 58%, rgba(255,255,255,0.76), transparent 60%),
+      radial-gradient(1.0px 1.0px at 92% 30%, rgba(235,244,255,0.82), transparent 60%),
+      radial-gradient(1.1px 1.1px at 22% 44%, rgba(255,255,255,0.66), transparent 60%),
+      radial-gradient(1.3px 1.3px at 66% 10%, rgba(255,255,255,0.80), transparent 60%),
+      radial-gradient(ellipse 68% 85% at 24% 86%, rgba(120, 148, 224, 0.28), transparent 68%),
+      radial-gradient(ellipse 58% 72% at 54% 34%, rgba(152, 118, 214, 0.18), transparent 68%),
+      radial-gradient(ellipse 46% 52% at 88% 24%, rgba(92, 182, 255, 0.24), transparent 62%),
+      linear-gradient(155deg, #090e1f 0%, #141c38 48%, #0b1328 100%);
+    --kb-border: rgba(185, 212, 255, 0.16);
+    --kb-sep: rgba(255, 255, 255, 0.11);
+    --key-bg: transparent;
+    --key-alt: transparent;
+    --key-press: rgba(255, 255, 255, 0.16);
+    --key-shadow: none;
+    --key-ink: #f7faff;
+    --key-sub: rgba(230, 240, 255, 0.56);
+    --panel-bg: rgba(11, 18, 36, 0.72);
+    --panel-cell: rgba(255, 255, 255, 0.06);
+    --font: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  }
+
+  /* 皮肤 2：深海通透（无框冰蓝） */
+  body[data-skin="ocean"] {
+    --accent: #4aa8ff;
+    --accent-press: #2a8bf0;
+    --accent-soft: rgba(74, 168, 255, 0.20);
+    --bubble-bg: #1e6fb8;
+    --bg-stage: #060f1b;
+    --stage-card: rgba(12, 24, 42, 0.92);
+    --stage-line: rgba(130, 185, 245, 0.16);
+    --stage-ink: #edf6ff;
+    --stage-muted: #88a6c4;
+
+    --kb-bg:
+      radial-gradient(ellipse 70% 80% at 18% 90%, rgba(56, 152, 235, 0.24), transparent 68%),
+      radial-gradient(ellipse 52% 62% at 86% 18%, rgba(74, 192, 248, 0.18), transparent 64%),
+      linear-gradient(160deg, #0b182b 0%, #10243d 55%, #091526 100%);
+    --kb-border: rgba(130, 185, 245, 0.20);
+    --kb-sep: rgba(160, 205, 250, 0.12);
+    --key-bg: transparent;
+    --key-alt: transparent;
+    --key-press: rgba(130, 195, 255, 0.18);
+    --key-shadow: none;
+    --key-ink: #f0f7ff;
+    --key-sub: rgba(196, 222, 250, 0.58);
+    --panel-bg: rgba(9, 20, 36, 0.72);
+    --panel-cell: rgba(130, 185, 245, 0.08);
+  }
+
+  /* 皮肤 3：暗夜键帽 */
+  body[data-skin="dark"] {
+    --accent: #3b9eff;
+    --accent-press: #2587ea;
+    --accent-soft: rgba(59, 158, 255, 0.18);
+    --bubble-bg: #2a7cc7;
+    --bg-stage: #0a0e14;
+    --stage-card: #131820;
+    --stage-line: rgba(255, 255, 255, 0.08);
+    --stage-ink: #eef3fa;
+    --stage-muted: #8492a6;
+
+    --kb-bg: #171a21;
+    --kb-border: rgba(255, 255, 255, 0.08);
+    --kb-sep: rgba(255, 255, 255, 0.08);
+    --key-bg: #2a2f3a;
+    --key-alt: #1f232c;
+    --key-press: #39404f;
+    --key-shadow: 0 1px 0 rgba(0, 0, 0, 0.62);
+    --key-ink: #f4f7fb;
+    --key-sub: #8f98a8;
+    --panel-bg: #171a21;
+    --panel-cell: #252a34;
+  }
+
+  /* 皮肤 4：浅白键帽 */
+  body[data-skin="light"] {
+    --accent: #0b75e0;
+    --accent-press: #0962bc;
+    --accent-soft: rgba(11, 117, 224, 0.13);
+    --bubble-bg: #0b75e0;
+    --bg-stage: #e8ecf2;
+    --stage-card: #ffffff;
+    --stage-line: rgba(0, 0, 0, 0.08);
+    --stage-ink: #131922;
+    --stage-muted: #606d7f;
+
+    --kb-bg: #d3d8e1;
+    --kb-border: rgba(0, 0, 0, 0.08);
+    --kb-sep: rgba(0, 0, 0, 0.09);
+    --key-bg: #ffffff;
+    --key-alt: #b4bcc8;
+    --key-press: #e5e9f0;
+    --key-shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
+    --key-ink: #11161d;
+    --key-sub: #5d6673;
+    --panel-bg: #dde1e8;
+    --panel-cell: #ffffff;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  button, input, textarea { font-family: var(--font); -webkit-font-smoothing: antialiased; }
+
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    background: var(--bg-stage);
+    color: var(--stage-ink);
+    font-family: var(--font);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .stage {
+    min-height: 100vh;
+    padding: 18px 16px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .sim-card {
+    width: min(820px, 100%);
+    background: var(--stage-card);
+    border: 1px solid var(--stage-line);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .sim-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .ctrl-bar { margin-left: auto; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .ctrl-btn, .ctrl-link {
+    appearance: none; height: 27px; padding: 0 9px; border-radius: 7px;
+    border: 1px solid var(--stage-line); background: transparent; color: var(--stage-ink);
+    font-family: inherit; font-size: 12px; font-weight: 400;
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer;
+  }
+  .ctrl-btn:hover, .ctrl-link:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .ctrl-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .ctrl-link { color: var(--accent); border-color: rgba(74, 168, 255, 0.35); }
+
+  #targetInput {
+    width: 100%; height: 102px; padding: 11px 13px; border-radius: 10px;
+    border: 1px solid var(--stage-line); background: rgba(0, 0, 0, 0.22);
+    color: var(--stage-ink); font-family: inherit; font-size: 17px; line-height: 1.55; resize: none; outline: none;
+  }
+  body[data-skin="light"] #targetInput { background: #f5f7fa; }
+  #targetInput:focus { border-color: var(--accent); }
+  .sim-foot { margin-top: 8px; display: flex; justify-content: space-between; font-size: 11.5px; color: var(--stage-muted); }
+
+  /* 键盘外层容器：默认单手尺寸，支持无感边框/四角及双指捏合缩放 */
+  .ime-shell {
+    position: relative;
+    padding-top: 26px;
+    width: 404px;
+    max-width: calc(100vw - 12px);
+    transform-origin: top center;
+    touch-action: none;
+    z-index: 30;
+  }
+  .ime-shell.is-26 { width: 508px; }
+  .ime-shell.is-hidden { display: none; }
+  .ime-shell.is-dragged { position: fixed; margin: 0; transform-origin: 0 0; }
+  @keyframes imePopIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .ime-shell.just-shown .phone-ime { animation: imePopIn 0.16s ease-out; }
+
+  /* 完全隐形的 8 向边框/四角缩放热区（跨边 -14px ~ +6px，不遮挡内部按键中心，前端零视觉痕迹） */
+  .rz-zone {
+    position: absolute;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    touch-action: none;
+    pointer-events: auto;
+    z-index: 45;
+  }
+  .rz-n { left: 16px; right: 16px; top: -14px; height: 20px; cursor: ns-resize; }
+  .rz-s { left: 16px; right: 16px; bottom: -14px; height: 20px; cursor: ns-resize; }
+  .rz-w { top: 16px; bottom: 16px; left: -14px; width: 20px; cursor: ew-resize; }
+  .rz-e { top: 16px; bottom: 16px; right: -14px; width: 20px; cursor: ew-resize; }
+  .rz-nw { top: -14px; left: -14px; width: 28px; height: 28px; cursor: nwse-resize; }
+  .rz-ne { top: -14px; right: -14px; width: 28px; height: 28px; cursor: nesw-resize; }
+  .rz-sw { bottom: -14px; left: -14px; width: 28px; height: 28px; cursor: nesw-resize; }
+  .rz-se { bottom: -14px; right: -14px; width: 28px; height: 28px; cursor: nwse-resize; }
+
+  /* 悬浮拼音气泡（紧贴键盘左上角上沿） */
+  .pre-bubble {
+    position: absolute;
+    left: 12px;
+    top: 3px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 6px 6px 0 0;
+    background: var(--bubble-bg);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.30);
+    max-width: calc(100% - 24px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pre-bubble.show { display: inline-flex; }
+  .pre-bubble .pb-confirmed { color: #e8f4ff; }
+  .pre-bubble .pb-sep { opacity: 0.55; }
+  .pre-bubble .pb-py { color: #fff; }
+  .pre-bubble .pb-lock {
+    margin-left: 4px; padding: 1px 5px; border-radius: 4px; border: none;
+    background: rgba(255, 255, 255, 0.22); color: #fff; font-size: 10.5px; font-weight: 700; cursor: pointer; line-height: 1.2;
+  }
+
+  /* 一体化通栏键盘面板（已移除顶部拖拽横条，按空白区直接拖动） */
+  .phone-ime {
+    position: relative;
+    width: 100%;
+    background: var(--kb-bg);
+    border: 1px solid var(--kb-border);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 24px 56px -18px rgba(0, 0, 0, 0.78);
+    overflow: visible;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+  .phone-ime-clip {
+    width: 100%;
+    border-radius: 13px;
+    overflow: hidden;
+  }
+  body[data-skin="light"] .phone-ime {
+    box-shadow: 0 20px 48px -18px rgba(15, 23, 42, 0.28);
+  }
+
+  /* 顶部栏（工具栏 / 候选栏 / 联想栏 统一 48px，无拖拽条直接贴顶） */
+  .kb-top {
+    height: 48px;
+    border-bottom: 1px solid var(--kb-sep);
+  }
+  body[data-frameless="1"] .kb-top { border-bottom-color: transparent; }
+  body[data-frameless="1"] .kb-top.has-divider { border-bottom-color: var(--kb-sep); }
+
+  .kb-toolbar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 8px;
+    touch-action: none;
+    cursor: grab;
+  }
+  .kb-toolbar:active { cursor: grabbing; }
+
+  .tb-btn {
+    width: 32px; height: 32px; padding: 0; border: none; border-radius: 8px;
+    flex: 0 0 32px;
+    background: transparent; color: var(--key-ink);
+    font-family: inherit; font-size: 14px; font-weight: 400; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    opacity: 0.90;
+  }
+  .tb-btn > * { pointer-events: none; }
+  .tb-btn:hover { opacity: 1; background: var(--key-press); }
+  .tb-btn.active { opacity: 1; color: var(--accent); background: var(--accent-soft); }
+  body[data-skin="starry"] .tb-btn.active, body[data-skin="ocean"] .tb-btn.active { color: #7ec4ff; }
+  .tb-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+  .tb-gear {
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    color: #fff !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+  }
+  body[data-skin="light"] .tb-gear {
+    background: rgba(0, 0, 0, 0.08) !important;
+    border-color: rgba(0, 0, 0, 0.16) !important;
+    color: #11161d !important;
+    box-shadow: none;
+  }
+  .tb-gear:hover { background: rgba(255, 255, 255, 0.20) !important; }
+  .tb-gear.active { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+  .tb-trad { font-size: 16px; font-weight: 400; line-height: 1; }
+  .tb-layout { font-size: 13px; font-weight: 700; line-height: 1; }
+  .tb-spacer { flex: 1; min-width: 12px; height: 100%; touch-action: none; }
+  .tb-hide svg { opacity: 0.88; }
+
+  /* 候选栏 */
+  .kb-cands { height: 100%; display: flex; align-items: center; }
+  .cand-scroll {
+    flex: 1; height: 100%; display: flex; align-items: center;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none; touch-action: pan-x;
+  }
+  .cand-scroll::-webkit-scrollbar { display: none; }
+  .cand-btn {
+    position: relative; flex: 0 0 auto; height: 100%; padding: 0 13px;
+    border: none; background: transparent; color: var(--key-ink);
+    font-family: inherit; font-size: 16px; font-weight: 400; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; white-space: nowrap;
+  }
+  .cand-btn + .cand-btn::before {
+    content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: var(--kb-sep); pointer-events: none;
+  }
+  body[data-frameless="1"] .cand-btn + .cand-btn::before { opacity: 0.45; }
+  .cand-btn.first { color: #fff; font-weight: 700; text-shadow: 0 0 12px rgba(74, 168, 255, 0.55); }
+  body[data-skin="light"] .cand-btn.first, body[data-skin="dark"] .cand-btn.first { color: var(--accent); text-shadow: none; }
+  .cand-btn.pred { font-size: 14.5px; }
+  .cand-btn:active { background: var(--key-press); }
+  .cand-more {
+    flex: 0 0 42px; height: 100%; border: none; border-left: 1px solid var(--kb-sep);
+    background: transparent; color: var(--key-ink); font-size: 18px;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0.85;
+  }
+  body[data-frameless="1"] .cand-more { border-left-color: transparent; }
+  .cand-more:hover { opacity: 1; background: var(--key-press); }
+  .cand-more svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+
+  /* 键盘区容器 */
+  .kb-pad { padding: 4px 6px 8px; }
+  .kb-pad.is-flat { padding: 0; }
+
+  /* 键帽 */
+  .k {
+    position: relative; border: none; border-radius: 10px;
+    background: var(--key-bg); color: var(--key-ink); box-shadow: var(--key-shadow);
+    font-family: inherit; line-height: 1;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; touch-action: manipulation;
+    transition: background 0.06s, transform 0.06s;
+  }
+  .k > * { pointer-events: none; }
+  .k:hover { background: rgba(255, 255, 255, 0.07); }
+  body[data-skin="light"] .k:hover { background: #f2f5f9; }
+  .k.is-pressed, .k:active { background: var(--key-press); transform: scale(0.95); }
+  .k.alt { background: var(--key-alt); font-weight: 400; }
+  .k.alt:hover { background: rgba(255, 255, 255, 0.07); }
+  body[data-skin="light"] .k.alt:hover { background: #a8b1be; }
+  .k.send { background: var(--accent); color: #fff; font-weight: 700; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.30); }
+  .k.send.is-pressed, .k.send:active { background: var(--accent-press); }
+  body[data-frameless="1"] .k.send.is-idle { background: transparent; color: var(--key-ink); box-shadow: none; font-weight: 400; }
+  body[data-frameless="1"] .k.send.is-idle:hover { background: rgba(255, 255, 255, 0.08); }
+  body[data-frameless="1"] .k.send.is-idle:active { background: var(--key-press); }
+  .k.on { background: var(--accent-soft); color: var(--accent); }
+  .k svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* 9 键 + 左侧可下拉常用符号轨（末尾带自定义图标） */
+  .t9-wrap { display: grid; grid-template-columns: 52px 1fr 62px; gap: 4px; }
+  .t9-track {
+    background: var(--key-alt); border-radius: 10px; height: 182px;
+    display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none;
+    box-shadow: var(--key-shadow); touch-action: none;
+  }
+  .t9-track::-webkit-scrollbar { display: none; }
+  .track-btn {
+    flex: 0 0 45.5px; border: none; border-bottom: 1px solid var(--kb-sep);
+    background: transparent; color: var(--key-ink); font-family: inherit;
+    font-size: 15.5px; font-weight: 400; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    border-radius: 9px;
+  }
+  body[data-frameless="1"] .track-btn { border-bottom: none; }
+  .track-btn:last-child { border-bottom: none; }
+  .track-btn:hover { background: rgba(255, 255, 255, 0.07); }
+  .track-btn.active { color: #fff; font-weight: 700; background: var(--accent-soft); }
+  body[data-skin="light"] .track-btn.active { color: var(--accent); }
+  .track-btn.custom-btn { color: var(--key-sub); }
+  .track-btn.custom-btn:hover { color: var(--accent); }
+  .track-btn.custom-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+
+  .t9-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 58px); gap: 4px; }
+  .t9-key .num { font-size: 10.5px; color: var(--key-sub); font-weight: 400; margin-bottom: 3px; line-height: 1; }
+  .t9-key .main { font-size: 20px; font-weight: 400; letter-spacing: 0.4px; line-height: 1; }
+  .t9-side { display: grid; grid-template-rows: repeat(3, 58px); gap: 4px; }
+  .t9-side .k { font-size: 15.5px; }
+  .t9-side .zero-k .main { font-size: 18.5px; font-weight: 400; }
+
+  /* 底栏 */
+  .kb-bottom { display: grid; grid-template-columns: 52px 56px 1fr 62px 62px; gap: 4px; margin-top: 4px; }
+  .kb-bottom.for-26 { grid-template-columns: 44px 48px 34px 1fr 34px 56px 56px; }
+  .kb-bottom.for-num { grid-template-columns: 52px 56px 1fr 56px 62px; }
+  .kb-bottom .k { height: 46px; font-size: 15.5px; }
+  .space-k { font-size: 12.5px !important; color: var(--key-ink) !important; touch-action: none !important; }
+  .space-k svg { width: 24px; height: 20px; opacity: 0.88; }
+  .space-k.is-sliding { color: var(--accent) !important; background: var(--accent-soft) !important; }
+  .lang-k .hi { font-weight: 400; color: var(--key-ink); font-size: 15.5px; }
+  .lang-k .lo { font-size: 11px; font-weight: 400; color: var(--key-sub); margin-left: 1px; }
+  .bs-k { touch-action: none !important; }
+
+  /* 26 键 */
+  .q-wrap { display: flex; flex-direction: column; gap: 5px; }
+  .q-row { display: grid; gap: 4px; }
+  .q-row.r1 { grid-template-columns: repeat(10, 1fr); }
+  .q-row.r2 { grid-template-columns: 0.45fr repeat(9, 1fr) 0.45fr; }
+  .q-row.r3 { grid-template-columns: 1.45fr repeat(7, 1fr) 1.45fr; }
+  .q-row .k { height: 49px; font-size: 20px; font-weight: 400; border-radius: 8px; touch-action: none; padding-top: 8px; }
+  .q-row .k.alt { font-size: 13px; font-weight: 400; padding-top: 0; }
+  .q-hint { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); font-size: 10.5px; color: var(--key-sub); font-weight: 400; line-height: 1; }
+  .q-spacer { pointer-events: none; }
+
+  .key-popup {
+    position: fixed; width: 46px; height: 54px; border-radius: 10px 10px 16px 16px;
+    background: #1c2438; border: 1px solid rgba(185, 212, 255, 0.25); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.50);
+    color: #fff; font-size: 26px; font-weight: 700;
+    display: none; align-items: center; justify-content: center; pointer-events: none; z-index: 200;
+  }
+  body[data-skin="light"] .key-popup { background: #fff; color: #11161d; border-color: rgba(0,0,0,0.14); }
+  .key-popup.show { display: flex; }
+
+  /* 展开候选面板 */
+  .exp-wrap { display: flex; flex-direction: column; background: var(--panel-bg); }
+  .exp-main { display: grid; grid-template-columns: 1fr 54px; height: 196px; border-bottom: 1px solid var(--kb-sep); }
+  .exp-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 39.2px;
+    gap: 1px; background: var(--kb-sep); overflow-y: auto; align-content: start; scrollbar-width: none;
+  }
+  .exp-grid::-webkit-scrollbar { display: none; }
+  .exp-cell {
+    border: none; background: var(--panel-cell); color: var(--key-ink);
+    font-family: inherit; font-size: 16px; padding: 0 6px;
+    cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .exp-cell.span2 { grid-column: span 2; }
+  .exp-cell.first { color: var(--accent); font-weight: 700; }
+  .exp-cell:hover, .exp-cell:active { background: var(--accent-soft); }
+  .exp-side { display: grid; grid-template-rows: repeat(4, 1fr); border-left: 1px solid var(--kb-sep); }
+  .exp-side-btn {
+    border: none; border-bottom: 1px solid var(--kb-sep); background: transparent; color: var(--key-ink);
+    font-family: inherit; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .exp-side-btn:last-child { border-bottom: none; }
+  .exp-side-btn:hover, .exp-side-btn:active { background: var(--accent-soft); color: var(--accent); }
+  .exp-side-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .exp-foot { height: 40px; display: grid; grid-template-columns: 58px 1fr 62px; align-items: center; }
+  .exp-tag { height: 100%; border: none; background: transparent; color: var(--key-sub); font-family: inherit; font-size: 12.5px; font-weight: 400; cursor: pointer; }
+  .exp-tag.active { color: var(--accent); }
+  .exp-syls {
+    height: 100%; display: flex; align-items: center; gap: 2px;
+    overflow-x: auto; scrollbar-width: none; border-left: 1px solid var(--kb-sep); border-right: 1px solid var(--kb-sep); padding: 0 4px;
+  }
+  .exp-syls::-webkit-scrollbar { display: none; }
+  .exp-syl-btn {
+    flex: 0 0 auto; height: 28px; padding: 0 10px; border: none; border-radius: 6px;
+    background: transparent; color: var(--key-ink); font-family: inherit; font-size: 13.5px; cursor: pointer;
+  }
+  .exp-syl-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+  /* 123 数字面板 */
+  .num-wrap { display: grid; grid-template-columns: 52px 1fr 62px; gap: 4px; }
+  .num-col { display: grid; grid-template-rows: repeat(3, 58px); gap: 4px; }
+  .num-col-4 { display: grid; grid-template-rows: repeat(4, 42.5px); gap: 4px; }
+  .num-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 58px); gap: 4px; }
+  .num-grid .k { font-size: 22px; font-weight: 400; }
+
+  /* 独立纯剪贴板面板（底部无多余标签栏） */
+  .clip-wrap {
+    height: 238px; overflow-y: auto; background: var(--panel-bg);
+    display: flex; flex-direction: column; gap: 1px;
+    scrollbar-width: thin; scrollbar-color: rgba(145, 165, 195, 0.35) transparent;
+  }
+  .clip-wrap::-webkit-scrollbar { width: 4px; }
+  .clip-wrap::-webkit-scrollbar-thumb { background: rgba(145, 165, 195, 0.35); border-radius: 999px; }
+  .clip-row {
+    display: flex; align-items: stretch; border-bottom: 1px solid var(--kb-sep);
+    background: var(--panel-cell); flex: 0 0 auto;
+  }
+  .clip-item {
+    flex: 1; min-width: 0; min-height: 46px; padding: 10px 12px 10px 14px; border: none;
+    background: transparent; color: var(--key-ink);
+    font-family: inherit; font-size: 14px; text-align: left; cursor: pointer;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .clip-item:hover, .clip-item:active { background: var(--accent-soft); color: #fff; }
+  body[data-skin="light"] .clip-item:hover { color: var(--accent); }
+  .clip-del {
+    flex: 0 0 38px; border: none; border-left: 1px solid var(--kb-sep);
+    background: transparent; color: var(--key-sub); font-size: 15px; cursor: pointer;
+  }
+  .clip-del:hover { color: #ff6b6b; background: rgba(255, 107, 107, 0.12); }
+  .clip-empty {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    color: var(--key-sub); font-size: 13px; text-align: center; padding: 0 20px; cursor: pointer;
+  }
+
+  /* 符号面板（去掉短语/历史/锁，扩充为 6 分类） */
+  .sym-wrap { display: flex; flex-direction: column; background: var(--panel-bg); }
+  .sym-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    height: 196px; overflow-y: auto; align-content: start;
+    background: var(--kb-sep); scrollbar-width: thin; scrollbar-color: rgba(145, 165, 195, 0.35) transparent;
+  }
+  .sym-grid::-webkit-scrollbar { width: 4px; }
+  .sym-grid::-webkit-scrollbar-thumb { background: rgba(145, 165, 195, 0.35); border-radius: 999px; }
+  .sym-cell {
+    height: 48.25px; border: none; background: var(--panel-cell); color: var(--key-ink);
+    font-family: inherit; font-size: 17px; padding: 0 8px;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .sym-cell:hover, .sym-cell:active { background: var(--accent-soft); color: var(--accent); }
+  .sym-foot {
+    height: 42px; display: flex; align-items: stretch;
+    border-top: 1px solid var(--kb-sep);
+  }
+  .sym-ret {
+    flex: 0 0 54px; border: none; border-right: 1px solid var(--kb-sep);
+    background: transparent; color: var(--key-ink); font-family: inherit; font-size: 12.5px; font-weight: 400; cursor: pointer;
+  }
+  .sym-tabs {
+    flex: 1; display: grid; grid-template-columns: repeat(6, 1fr);
+  }
+  .sym-fbtn {
+    border: none; border-right: 1px solid var(--kb-sep); background: transparent; color: var(--key-sub);
+    font-family: inherit; font-size: 12px; font-weight: 400; cursor: pointer; padding: 0 2px;
+  }
+  .sym-fbtn:last-child { border-right: none; }
+  .sym-fbtn.active { color: var(--accent); background: var(--accent-soft); }
+  body[data-skin="starry"] .sym-fbtn.active, body[data-skin="ocean"] .sym-fbtn.active { color: #fff; }
+
+  /* 左侧常用符号自定义面板 */
+  .pe-wrap { display: flex; flex-direction: column; height: 238px; padding: 8px 10px 10px; gap: 7px; background: var(--panel-bg); }
+  .pe-head { display: flex; align-items: center; gap: 7px; padding-bottom: 6px; border-bottom: 1px solid var(--kb-sep); }
+  .pe-btn {
+    height: 25px; padding: 0 8px; border: none; border-radius: 6px;
+    background: var(--panel-cell); color: var(--key-ink); font-family: inherit; font-size: 11.5px; font-weight: 400; cursor: pointer;
+  }
+  .pe-btn:hover { background: var(--accent-soft); color: var(--accent); }
+  .pe-title { font-size: 13px; font-weight: 700; color: var(--key-ink); }
+  .pe-reset { margin-left: auto; }
+  .pe-subhead { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--key-sub); }
+  .pe-actions { display: inline-flex; gap: 4px; }
+  .pe-actions button {
+    height: 21px; padding: 0 6px; border: 1px solid var(--kb-sep); border-radius: 5px;
+    background: transparent; color: var(--key-ink); font-family: inherit; font-size: 10.5px; cursor: pointer;
+  }
+  .pe-actions button:disabled { opacity: 0.35; cursor: default; }
+  .pe-selected {
+    display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; padding-bottom: 2px;
+    scrollbar-width: none; min-height: 30px; align-items: center;
+  }
+  .pe-selected::-webkit-scrollbar { display: none; }
+  .pe-chip {
+    flex: 0 0 auto; min-width: 32px; height: 28px; padding: 0 7px;
+    border: 1px solid var(--kb-sep); border-radius: 7px;
+    background: var(--panel-cell); color: var(--key-ink);
+    font-family: inherit; font-size: 14px; cursor: pointer;
+  }
+  .pe-chip.active { border-color: var(--accent); background: var(--accent-soft); color: #fff; font-weight: 700; }
+  body[data-skin="light"] .pe-chip.active { color: var(--accent); }
+  .pe-pool {
+    flex: 1; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;
+    overflow-y: auto; align-content: start; scrollbar-width: thin; scrollbar-color: rgba(145,165,195,0.35) transparent;
+  }
+  .pe-pool::-webkit-scrollbar { width: 4px; }
+  .pe-pool::-webkit-scrollbar-thumb { background: rgba(145,165,195,0.35); border-radius: 999px; }
+  .pe-pool-btn {
+    height: 30px; border: 1px solid transparent; border-radius: 6px;
+    background: var(--panel-cell); color: var(--key-ink); font-family: inherit; font-size: 14px; cursor: pointer;
+  }
+  .pe-pool-btn.picked { border-color: var(--accent); background: var(--accent-soft); color: #fff; }
+  body[data-skin="light"] .pe-pool-btn.picked { color: var(--accent); }
+
+  /* 内置键盘设置面板 */
+  .set-wrap { display: flex; flex-direction: column; min-height: 238px; padding: 9px 12px 12px; gap: 8px; background: var(--panel-bg); }
+  .set-head { display: flex; align-items: center; gap: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--kb-sep); cursor: grab; touch-action: none; }
+  .set-back {
+    height: 26px; padding: 0 9px; border: none; border-radius: 7px;
+    background: var(--panel-cell); color: var(--key-ink); font-family: inherit; font-size: 12px; font-weight: 400; cursor: pointer;
+  }
+  .set-title { font-size: 13.5px; font-weight: 700; color: var(--key-ink); }
+  .set-group { display: flex; flex-direction: column; gap: 5px; }
+  .set-label { font-size: 11px; color: var(--key-sub); font-weight: 400; }
+  .set-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .set-row.r4 { grid-template-columns: repeat(4, 1fr); }
+  .set-chip {
+    height: 34px; border: 1px solid var(--kb-sep); border-radius: 9px;
+    background: var(--panel-cell); color: var(--key-ink);
+    font-family: inherit; font-size: 12.5px; font-weight: 400; cursor: pointer;
+  }
+  .set-chip:hover { border-color: var(--accent); }
+  .set-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  body[data-skin="starry"] .set-chip.active, body[data-skin="ocean"] .set-chip.active { color: #fff; }
+
+  .toast {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-8px);
+    padding: 6px 13px; border-radius: 999px; background: #1c2430; color: #fff;
+    font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.18s ease; z-index: 250;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* MaxTool 原生免抢焦点浮窗宿主模式 (?host=maxtool) */
+  html.maxtool-host, html.maxtool-host body, body.maxtool-host { margin: 0 !important; padding: 0 !important; width: 100% !important; height: 100% !important; background: color-mix(in srgb, #0b1522 calc(14% + var(--ime-card-alpha, 0.94) * 86%), transparent) !important; overflow: hidden !important; }
+  html.maxtool-host body[data-skin="light"], body.maxtool-host[data-skin="light"] { background: color-mix(in srgb, #e8f0fc calc(14% + var(--ime-card-alpha, 0.94) * 86%), transparent) !important; }
+  html.maxtool-host .stage, body.maxtool-host .stage { margin: 0 !important; padding: 0 !important; min-height: 0 !important; display: block !important; width: auto !important; height: auto !important; }
+  html.maxtool-host .sim-card, body.maxtool-host .sim-card { display: none !important; }
+  html.maxtool-host #imeShell, body.maxtool-host #imeShell { position: relative !important; left: 0 !important; top: 0 !important; margin: 0 !important; padding: 0 !important; max-width: none !important; transform-origin: top left !important; }
+  html.maxtool-host #imeShell:has(.pre-bubble.show), body.maxtool-host #imeShell:has(.pre-bubble.show) { padding-top: 24px !important; }
+  html.maxtool-host .phone-ime, body.maxtool-host .phone-ime { border: none !important; border-radius: 0 !important; box-shadow: none !important; position: relative !important; isolation: isolate !important; background: transparent !important; opacity: 1 !important; }
+  html.maxtool-host .phone-ime::before, body.maxtool-host .phone-ime::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--kb-bg); opacity: calc(0.14 + var(--ime-card-alpha, 0.94) * 0.86); }
+  html.maxtool-host .phone-ime-clip, body.maxtool-host .phone-ime-clip { border-radius: 0 !important; position: relative; z-index: 1; }
+  html.maxtool-host .pre-bubble, body.maxtool-host .pre-bubble { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; max-width: none !important; border-radius: 0 !important; box-shadow: none !important; }
+  html.maxtool-host .toast, body.maxtool-host .toast { top: 8px !important; }
+  /* v0.66 hostTheme sync palettes (preserves exact original compact keyboard layout) */
+  body[data-host-theme="aurora"] { --accent: #22d3ee; --accent-press: #06b6d4; --accent-soft: rgba(34,211,238,0.20); --bubble-bg: #0891b2; --kb-border: rgba(34,211,238,0.22); }
+  body[data-host-theme="nebula-violet"] { --accent: #f472b6; --accent-press: #ec4899; --accent-soft: rgba(244,114,182,0.20); --bubble-bg: #be185d; --kb-border: rgba(244,114,182,0.24); --kb-bg: linear-gradient(155deg,#12081f 0%,#1f1038 52%,#110a24 100%); }
+  body[data-host-theme="emerald-tactical"] { --accent: #34d399; --accent-press: #10b981; --accent-soft: rgba(52,211,153,0.20); --bubble-bg: #059669; --kb-border: rgba(52,211,153,0.22); --kb-bg: linear-gradient(155deg,#051715 0%,#0b2824 52%,#061816 100%); }
+  body[data-host-theme="crimson-forge"] { --accent: #fbbf24; --accent-press: #f59e0b; --accent-soft: rgba(251,191,36,0.20); --bubble-bg: #b45309; --kb-border: rgba(251,191,36,0.24); --kb-bg: linear-gradient(155deg,#1a0c21 0%,#2b1428 52%,#1b0d1e 100%); }
+  body[data-host-theme="crimson-shadow"] { --accent: #fb7185; --accent-press: #e11d48; --accent-soft: rgba(251,113,133,0.20); --bubble-bg: #be123c; --kb-border: rgba(251,113,133,0.24); --kb-bg: linear-gradient(155deg,#1d080f 0%,#2f1018 52%,#1b080d 100%); }
+  body[data-host-theme="frost"] { --accent: #2563eb; --accent-press: #1d4ed8; --accent-soft: rgba(37,99,235,0.14); --bubble-bg: #2563eb; --kb-bg: #e8f0fc; --kb-border: rgba(37,99,235,0.18); --kb-sep: rgba(15,23,42,0.09); --key-bg: #ffffff; --key-alt: #d8e3f4; --key-press: #c7d7f0; --key-shadow: 0 1px 0 rgba(15,23,42,0.14); --key-ink: #0f172a; --key-sub: #475569; --panel-bg: #e8f0fc; --panel-cell: #ffffff; }
+  body[data-host-theme="liquid-light"] { --accent: #0f766e; --accent-press: #0d9488; --accent-soft: rgba(15,118,110,0.14); --bubble-bg: #0f766e; --kb-bg: #dff2ec; --kb-border: rgba(15,118,110,0.18); --kb-sep: rgba(15,23,42,0.09); --key-bg: #ffffff; --key-alt: #cde8e0; --key-press: #bae0d5; --key-shadow: 0 1px 0 rgba(15,23,42,0.14); --key-ink: #0f172a; --key-sub: #334155; --panel-bg: #dff2ec; --panel-cell: #ffffff; }
+  body[data-host-theme="oat-honey"] { --accent: #be123c; --accent-press: #9f1239; --accent-soft: rgba(190,18,60,0.13); --bubble-bg: #be123c; --kb-bg: #fae9ee; --kb-border: rgba(190,18,60,0.16); --kb-sep: rgba(15,23,42,0.09); --key-bg: #ffffff; --key-alt: #efd8df; --key-press: #e7c8d1; --key-shadow: 0 1px 0 rgba(15,23,42,0.14); --key-ink: #1f1720; --key-sub: #5c4b52; --panel-bg: #fae9ee; --panel-cell: #ffffff; }
+  /* v0.66p host style / fontScale / cardOpacity sync (D06: backdrop-only monotonic transparency, text stays 100% opaque) */
+  body.maxtool-host { --ime-font-scale: 1; --ime-card-alpha: 0.94; }
+  body.maxtool-host .phone-ime { opacity: 1 !important; font-size: calc(14px * var(--ime-font-scale, 1)); }
+  body.maxtool-host[data-skin="light"] .k { background: color-mix(in srgb, var(--key-bg) calc(36% + var(--ime-card-alpha, 0.94) * 64%), transparent); }
+  body.maxtool-host[data-skin="light"] .k.alt { background: color-mix(in srgb, var(--key-alt) calc(36% + var(--ime-card-alpha, 0.94) * 64%), transparent); }
+  body.maxtool-host .k { font-size: calc(15.5px * var(--ime-font-scale, 1)) !important; }
+  body.maxtool-host .t9-key .main { font-size: calc(20px * var(--ime-font-scale, 1)) !important; }
+  body.maxtool-host .t9-key .num { font-size: calc(10.5px * var(--ime-font-scale, 1)) !important; }
+  body.maxtool-host .t9-side .zero-k .main { font-size: calc(18.5px * var(--ime-font-scale, 1)) !important; }
+  body.maxtool-host .cand-btn { font-size: calc(16px * var(--ime-font-scale, 1)) !important; }
+  body.maxtool-host .tb-btn { font-size: calc(14px * var(--ime-font-scale, 1)) !important; }
+  body.maxtool-host[data-ui-style="capsule"] .k,
+  body.maxtool-host[data-ui-style="capsule"] .cand-btn,
+  body.maxtool-host[data-ui-style="capsule"] .tb-btn { border-radius: 999px !important; }
+  body.maxtool-host[data-ui-style="bevel"] .k,
+  body.maxtool-host[data-ui-style="bevel"] .cand-btn,
+  body.maxtool-host[data-ui-style="bevel"] .tb-btn { border-radius: 9px !important; }
+  body.maxtool-host[data-ui-style="cyber"] .k,
+  body.maxtool-host[data-ui-style="cyber"] .cand-btn { border-radius: 4px !important; box-shadow: inset 0 0 0 1px var(--kb-border) !important; }
+  body.maxtool-host[data-ui-style="glass"] .k { backdrop-filter: blur(8px); }
+  body.maxtool-host[data-ui-style="minimal"] .k { box-shadow: none !important; border: 1px solid var(--kb-sep) !important; border-radius: 7px !important; }
+</style>
+</head>
+<body data-skin="starry" data-frameless="1">
+<div class="stage">
+  <div class="sim-card">
+    <div class="sim-head">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>MaxTool 手机式触屏输入法</span>
+      </div>
+      <div class="ctrl-bar">
+        <button class="ctrl-btn active" data-skin="starry">星夜</button>
+        <button class="ctrl-btn" data-skin="ocean">深海</button>
+        <button class="ctrl-btn" data-skin="dark">暗夜</button>
+        <button class="ctrl-btn" data-skin="light">浅白</button>
+        <button class="ctrl-btn active" id="btnAutoPopup">自动弹出</button>
+        <button class="ctrl-btn" id="btnResetPos">复位</button>
+        <button class="ctrl-btn" id="btnToggleIme">呼出</button>
+        <button class="ctrl-btn" id="btnClear">清空</button>
+        <a class="ctrl-link" href="./maxtool-gamepad-ime.html">手柄版 →</a>
+      </div>
+    </div>
+    <textarea id="targetInput" placeholder="点击此输入框自动弹出键盘，点空白处自动收起；顶栏空白处可拖动，四角短按可缩放。试打 9426749653（笑死我了）。"></textarea>
+    <div class="sim-foot">
+      <span id="statusText">全拼 9键 / 26键 · 默认单手尺寸 · 45,860 词现代离线词库</span>
+      <span id="statMeta">字数 0 ｜ 光标 0</span>
+    </div>
+  </div>
+
+  <div id="imeShell" class="ime-shell">
+    <div id="preBubble" class="pre-bubble"></div>
+    <div id="phoneIme" class="phone-ime" role="application" aria-label="MaxTool 手机式触屏输入法">
+      <div class="phone-ime-clip">
+        <div id="kbTop" class="kb-top"></div>
+        <div id="kbPad" class="kb-pad">
+          <div id="kbBody"></div>
+          <div id="kbBottom"></div>
+        </div>
+      </div>
+      <div class="rz-zone rz-n" data-resize-edge="n"></div>
+      <div class="rz-zone rz-s" data-resize-edge="s"></div>
+      <div class="rz-zone rz-w" data-resize-edge="w"></div>
+      <div class="rz-zone rz-e" data-resize-edge="e"></div>
+      <div class="rz-zone rz-nw" data-resize-edge="nw"></div>
+      <div class="rz-zone rz-ne" data-resize-edge="ne"></div>
+      <div class="rz-zone rz-sw" data-resize-edge="sw"></div>
+      <div class="rz-zone rz-se" data-resize-edge="se"></div>
+    </div>
+  </div>
+</div>
+
+<div id="keyPopup" class="key-popup"></div>
+<div id="toast" class="toast"></div>
+<div id="autotestResult" hidden></div>
+
+<script src="./ime-dict.js?v=20261229v072c"></script>
+<script src="./ime-engine.js?v=20261229v072c"></script>
+<script>
+(function () {
+  'use strict';
+  const HOST_MODE = (new URLSearchParams(location.search).get('host') === 'maxtool') && !!(window.chrome && window.chrome.webview);
+  const DARK_SKIN_KEY = 'maxtool_touch_ime_dark_skin_v1';
+  var lastHostThemeKey = '';
+  function hostPost(msg) {
+    if (HOST_MODE) { try { window.chrome.webview.postMessage(msg); } catch (e) {} }
+  }
+  if (HOST_MODE) {
+    document.body.classList.add('maxtool-host');
+    window.chrome.webview.addEventListener('message', (ev) => {
+      const d = ev && ev.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.type === 'clipboardSync' && d.text) {
+        try { pushClip(String(d.text)); if (state.layout === 'clip') render(); } catch (e) {}
+      } else if (d.type === 'sendFailed') {
+        try { if (typeof statusEl !== 'undefined' && statusEl) statusEl.textContent = '发送未受理，请确认目标窗口焦点后重试'; } catch (e) {}
+      } else if (d.type === 'focusReset') {
+        try { showIme(); } catch (e) {}
+      } else if (d.type === 'hostTheme' && d.theme) {
+        const th = String(d.theme).toLowerCase();
+        const hostKey = th + '|' + (d.isLight ? '1' : '0');
+        if (d.style) document.body.dataset.uiStyle = String(d.style).toLowerCase();
+        if (Number.isFinite(Number(d.fontScale))) {
+          const fs = Math.max(0.85, Math.min(1.25, Number(d.fontScale) / 100));
+          document.body.style.setProperty('--ime-font-scale', fs.toFixed(3));
+        }
+        if (Number.isFinite(Number(d.cardOpacity))) {
+          const op = Math.max(0, Math.min(1, Number(d.cardOpacity) / 100));
+          document.body.style.setProperty('--ime-card-alpha', op.toFixed(3));
+          document.body.dataset.imeAlpha = String(Math.round(op * 100));
+        }
+        if (hostKey !== lastHostThemeKey) {
+          lastHostThemeKey = hostKey;
+          if (typeof applySkin === 'function') {
+            if (d.isLight) {
+              document.body.dataset.hostTheme = th;
+              applySkin('light', false, true);
+            } else {
+              const prefDark = loadPreferredDarkSkin();
+              if (prefDark) {
+                delete document.body.dataset.hostTheme;
+                applySkin(prefDark, false, true);
+              } else {
+                document.body.dataset.hostTheme = th;
+                if (state.skin === 'light' || document.body.dataset.skin === 'light') applySkin('starry', false, true);
+              }
+            }
+          }
+        }
+        if (typeof window.__maxtoolTouchReportSize === 'function') window.__maxtoolTouchReportSize();
+      }
+    });
+  }
+  const engine = window.MaxToolImeEngine;
+  const input = document.getElementById('targetInput');
+  const shell = document.getElementById('imeShell');
+  const preBubble = document.getElementById('preBubble');
+  const ime = document.getElementById('phoneIme');
+  const kbTop = document.getElementById('kbTop');
+  const kbPad = document.getElementById('kbPad');
+  const kbBody = document.getElementById('kbBody');
+  const kbBottom = document.getElementById('kbBottom');
+  const keyPopup = document.getElementById('keyPopup');
+  const toastEl = document.getElementById('toast');
+  const statusEl = document.getElementById('statusText');
+  const statMeta = document.getElementById('statMeta');
+
+  const ICON_GEAR = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+  const ICON_CLIP = '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 4v2h6V4"/><path d="M9 11h6M9 15h4"/></svg>';
+  const ICON_CUT = '<svg viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M20 4L8.3 15.7M14.5 14.5L20 20M8.3 8.3L12 12"/></svg>';
+  const ICON_COPY = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const ICON_PASTE = '<svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>';
+  const ICON_SELALL = '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/><path d="M8 9h8M8 12h8M8 15h5"/></svg>';
+  const TOOLBAR_KEY = 'maxtool_touch_ime_toolbar_v1';
+  const DEFAULT_TOOLBAR = ['trad', 'clip', 'cut', 'copy', 'paste'];
+  const TOOLBAR_DEFS = [
+    { id: 'trad', label: '简繁' },
+    { id: 'clip', label: '剪贴板' },
+    { id: 'cut', label: '剪切' },
+    { id: 'copy', label: '复制' },
+    { id: 'paste', label: '粘贴' },
+    { id: 'selall', label: '全选' },
+    { id: 'layout', label: '9/26键' }
+  ];
+  const VALID_TB_IDS = new Set(TOOLBAR_DEFS.map(x => x.id));
+  function loadToolbar() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(TOOLBAR_KEY) || '[]');
+      const clean = Array.isArray(arr) ? arr.filter(id => VALID_TB_IDS.has(id)).slice(0, 6) : [];
+      return clean.length ? clean : DEFAULT_TOOLBAR.slice();
+    } catch (e) { return DEFAULT_TOOLBAR.slice(); }
+  }
+  function saveToolbar() {
+    try { localStorage.setItem(TOOLBAR_KEY, JSON.stringify(state.toolbarItems.slice(0, 6))); } catch (e) {}
+  }
+  const ICON_DEL = '<svg viewBox="0 0 24 24"><path d="M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M16 9l-6 6M10 9l6 6"/></svg>';
+  const ICON_DOWN = '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+  const ICON_UP = '<svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>';
+  const ICON_ENTER = '<svg viewBox="0 0 24 24"><path d="M9 10l-5 5 5 5"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>';
+  const ICON_SPACE = '<svg viewBox="0 0 28 20"><path d="M4 11v4h20v-4" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_CUSTOM = '<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+
+  /* 高频 1 对 1 简繁映射表 */
+  const S_CHARS = '这个们来时过没还进动话为么样经画图标号语让给请帮带听见觉应该错买卖钱车门东长热难爱乐气风云鱼鸟龙飞变级数据码录记载处统环显触钮换选择确认删复制贴历词库写读连断线蓝声温帧锁隐启游戏电脑键盘设简体说问马网页里后开关机输谢发总实对会现产与专严丝两丧临举义乌书争于亏亚亮亲仅从仓仪价任份伤伦伪体余佛作佣侠侧侦侨俩保信修俱倾偿储儿克兑入兴军农决况凉净凌减几凤凭凯击划则创初别利剂制刹刺刻前剧剩功劳务势勋化医区千协单卖卢卧卫厅压厌厕厚厢厨去参双反变发叙叠口只叫台叶叹吃各合吉吊同后向吓吗君吟听启吴吸吹吻呆呈告员鸣周味呵呼命和品哄哈响哪哭哲哺哦哨唤喜喝喷喻嗅';
+  const T_CHARS = '這個們來時過沒還進動話為麼樣經畫圖標號語讓給請幫帶聽見覺應該錯買賣錢車門東長熱難愛樂氣風雲魚鳥龍飛變級數據碼錄記載處統環顯觸鈕換選擇確認刪複製貼歷詞庫寫讀連斷線藍聲溫幀鎖隱啟遊戲電腦鍵盤設簡體說問馬網頁裡後開關機輸謝發總實對會現產與專嚴絲兩喪臨舉義烏書爭於虧亞亮親僅從倉儀價任份傷倫偽體餘佛作傭俠側偵僑倆保信修俱傾償儲兒克兌入興軍農決況涼淨凌減幾鳳憑凱擊劃則創初別利劑製剎刺刻前劇剩功勞務勢勳化醫區千協單賣盧臥衛廳壓厭廁厚廂廚去參雙反變發敘疊口只叫台葉嘆吃各合吉吊同後向嚇嗎君吟聽啟吳吸吹吻呆呈告員鳴周味呵呼命和品哄哈響哪哭哲哺哦哨喚喜喝噴喻嗅';
+  const S2T_MAP = Object.create(null);
+  for (let i = 0; i < Math.min(S_CHARS.length, T_CHARS.length); i++) {
+    if (S_CHARS[i] !== T_CHARS[i]) S2T_MAP[S_CHARS[i]] = T_CHARS[i];
+  }
+  function toDisplayText(str) {
+    if (!state.tradMode || !str) return str;
+    let out = '';
+    for (const ch of str) out += S2T_MAP[ch] || ch;
+    return out;
+  }
+
+  const T9_KEYS = [
+    { d: '1', num: '1', main: '>_<' },
+    { d: '2', num: '2', main: 'ABC' }, { d: '3', num: '3', main: 'DEF' },
+    { d: '4', num: '4', main: 'GHI' }, { d: '5', num: '5', main: 'JKL' }, { d: '6', num: '6', main: 'MNO' },
+    { d: '7', num: '7', main: 'PQRS' }, { d: '8', num: '8', main: 'TUV' }, { d: '9', num: '9', main: 'WXYZ' }
+  ];
+  const QWERTY = [
+    ['q','w','e','r','t','y','u','i','o','p'],
+    ['a','s','d','f','g','h','j','k','l'],
+    ['z','x','c','v','b','n','m']
+  ];
+  const KEY_HINTS = {
+    q:'1', w:'2', e:'3', r:'4', t:'5', y:'6', u:'7', i:'8', o:'9', p:'0',
+    a:'~', s:'@', d:'#', f:'%', g:'*', h:'-', j:'_', k:'/', l:"'",
+    z:'(', x:')', c:'?', v:'!', b:':', n:';', m:'"'
+  };
+
+  /* 扩充后的 6 类符号表 */
+  const SYM_CATS = {
+    cn: ['，','。','？','！','、','；','：','“','”','‘','’','（','）','《','》','【','】','—','…','·','～','￥','％','＃','＠','＆','＋','－','×','÷','＝','/'],
+    en: [',','.','?','!',';',':','\'','"','(',')','[',']','{','}','<','>','-','_','+','=','*','/','\\','|','@','#','$','%','^','&','~','`'],
+    math: ['＋','－','×','÷','＝','≠','≈','＜','＞','≤','≥','±','∞','√','∑','∏','∫','∂','∠','⊥','∥','°','′','″','‰','²','³','½','¼','¾'],
+    arrow: ['←','→','↑','↓','↔','↕','↖','↗','↘','↙','⇐','⇒','⇑','⇓','⇔','➔','➜','➤','↺','↻','◀','▶','▲','▼'],
+    num: ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ','Ⅸ','Ⅹ','㈠','㈡','㈢','㈣','㈤','⑴','⑵','⑶','⑷','⑸'],
+    spec: ['★','☆','●','○','◆','◇','■','□','▲','△','♥','♡','♠','♣','✓','✔','✕','✖','※','§','©','®','™','℃','℉','€','£','¥','¢','Ω','μ']
+  };
+  const DEFAULT_QUICK_PUNCTS = ['，','。','？','！','、','：','；','“','”','…','～','@'];
+  const PUNCT_POOL = [
+    '，','。','？','！','、','：','；','“','”','‘','’','…','～','—','·','《','》','（','）','【','】',
+    ',','.','?','!',':',';','@','#','%','&','*','-','+','=','/','_','~','(',')','[',']','★','✓','→','℃'
+  ];
+  const KAOMOJI_BAR = ['，','。','？','！','(・∀・)','(ง •̀_•́)ง','(¬_¬)','…','～','@'];
+
+  const CLIP_KEY = 'maxtool_touch_ime_clip_v1';
+  const PUNCT_KEY = 'maxtool_touch_ime_puncts_v1';
+  const SCALE_KEY = 'maxtool_touch_ime_scale_v1';
+
+  function loadClip() {
+    try {
+      const c = JSON.parse(localStorage.getItem(CLIP_KEY) || '[]');
+      return Array.isArray(c) ? c.slice(0, 20) : [];
+    } catch (e) { return []; }
+  }
+  function saveClip() {
+    try { localStorage.setItem(CLIP_KEY, JSON.stringify(state.clipboard.slice(0, 20))); } catch (e) {}
+  }
+  function pushClip(t) {
+    const clean = String(t || '').trim();
+    if (!clean) return;
+    if (state.clipboard[0] === clean) return;
+    state.clipboard = [clean].concat(state.clipboard.filter(x => x !== clean)).slice(0, 20);
+    saveClip();
+  }
+  function syncSystemClipboard() {
+    if (!navigator.clipboard || typeof navigator.clipboard.readText !== 'function') return;
+    navigator.clipboard.readText().then(txt => {
+      if (txt && txt.trim()) {
+        const before = state.clipboard[0];
+        pushClip(txt);
+        if (state.layout === 'clip' && state.clipboard[0] !== before) render();
+      }
+    }).catch(() => {});
+  }
+  function loadPuncts() {
+    try {
+      const p = JSON.parse(localStorage.getItem(PUNCT_KEY) || '[]');
+      return Array.isArray(p) && p.length ? p : DEFAULT_QUICK_PUNCTS.slice();
+    } catch (e) { return DEFAULT_QUICK_PUNCTS.slice(); }
+  }
+  function savePuncts() {
+    try { localStorage.setItem(PUNCT_KEY, JSON.stringify(state.quickPuncts)); } catch (e) {}
+  }
+  function loadScale() {
+    try {
+      const v = parseFloat(localStorage.getItem(SCALE_KEY) || '1');
+      return Number.isFinite(v) ? Math.max(0.70, Math.min(1.55, v)) : 1;
+    } catch (e) { return 1; }
+  }
+  function saveScale() {
+    try { localStorage.setItem(SCALE_KEY, String(Math.round(state.scale * 100) / 100)); } catch (e) {}
+  }
+
+  const SKIN_KEY = 'maxtool_ime_skin_v1';
+  const VALID_SKINS = ['starry', 'ocean', 'dark', 'light'];
+  function loadSharedSkin() {
+    try { const s = localStorage.getItem(SKIN_KEY); return VALID_SKINS.includes(s) ? s : 'starry'; } catch (e) { return 'starry'; }
+  }
+  const urlParams = new URLSearchParams(location.search);
+  const initSkin = VALID_SKINS.includes(urlParams.get('skin')) ? urlParams.get('skin') : loadSharedSkin();
+  const pParam = urlParams.get('panel');
+  const initLayout = ['settings','clip','sym','punct-edit','toolbar-edit'].includes(pParam)
+    ? pParam
+    : (urlParams.get('layout') === 'qwerty' ? 'qwerty' : 't9');
+
+  const initVisible = urlParams.has('demo') || urlParams.has('panel') || urlParams.has('layout') || urlParams.get('show') === '1';
+
+  const state = {
+    visible: initVisible,
+    autoPopup: true,
+    skin: initSkin,
+    layout: initLayout,
+    zhLayout: urlParams.get('layout') === 'qwerty' ? 'qwerty' : 't9',
+    lang: 'zh',
+    tradMode: false,
+    soundOn: false,
+    scale: loadScale(),
+    shiftMode: 0, lastShiftTap: 0,
+    digits: '', pinyin: '', lockedSyl: '',
+    pendingParts: [],
+    lastCommitted: '',
+    candidates: [], syllables: [], displayPinyin: '',
+    gridExpanded: false,
+    expFilter: 'all',
+    predictions: [], punctBarOpen: false,
+    symTab: 'cn', prevLayout: 't9',
+    clipboard: loadClip(),
+    toolbarItems: loadToolbar(),
+    editTbIdx: 0,
+    quickPuncts: loadPuncts(),
+    editPunctIdx: 0
+  };
+
+  function loadPreferredDarkSkin() {
+    try {
+      const s = localStorage.getItem(DARK_SKIN_KEY);
+      if (s && s !== 'light' && VALID_SKINS.includes(s)) return s;
+    } catch (e) {}
+    return '';
+  }
+
+  function applySkin(skin, persist, fromHost) {
+    if (!VALID_SKINS.includes(skin)) skin = 'starry';
+    state.skin = skin;
+    if (!fromHost && persist) delete document.body.dataset.hostTheme;
+    document.body.dataset.skin = skin;
+    document.body.dataset.frameless = (skin === 'starry' || skin === 'ocean') ? '1' : '0';
+    document.querySelectorAll('.ctrl-bar [data-skin]').forEach(b => b.classList.toggle('active', b.dataset.skin === skin));
+    if (HOST_MODE && !fromHost) hostPost({ type: 'skin', skin });
+    if (persist && !location.search.includes('autotest=1')) {
+      try {
+        localStorage.setItem(SKIN_KEY, skin);
+        if (!fromHost && skin !== 'light') localStorage.setItem(DARK_SKIN_KEY, skin);
+      } catch (e) {}
+    }
+  }
+  function applyScale() {
+    shell.style.transform = Math.abs(state.scale - 1) < 0.005 ? '' : `scale(${state.scale.toFixed(3)})`;
+    if (HOST_MODE) {
+      shell.classList.remove('is-dragged');
+      shell.style.left = '';
+      shell.style.top = '';
+      if (typeof window.__maxtoolTouchReportSize === 'function') window.__maxtoolTouchReportSize();
+    }
+  }
+  applySkin(initSkin);
+  applyScale();
+
+  let audioCtx = null;
+  function playTap() {
+    if (!state.soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, t); osc.frequency.exponentialRampToValueAtTime(180, t + 0.028);
+      gain.gain.setValueAtTime(0.06, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.032);
+    } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1300); }
+  function escHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+  function updateMeta() { statMeta.textContent = `字数 ${(input.value || '').length} ｜ 光标 ${input.selectionStart || 0}`; }
+  input.addEventListener('input', updateMeta); input.addEventListener('click', updateMeta); input.addEventListener('keyup', updateMeta);
+
+  function insertText(text) {
+    if (!text) return;
+    if (HOST_MODE) { hostPost({ type: 'sendText', text: String(text) }); return; }
+    const s = input.selectionStart ?? input.value.length, e = input.selectionEnd ?? input.value.length;
+    input.value = input.value.slice(0, s) + text + input.value.slice(e);
+    input.setSelectionRange(s + text.length, s + text.length);
+    updateMeta();
+  }
+  function deleteBackward() {
+    if (HOST_MODE) { hostPost({ type: 'sendKey', vk: 0x08 }); return; }
+    const s = input.selectionStart ?? input.value.length, e = input.selectionEnd ?? input.value.length;
+    if (s !== e) { input.value = input.value.slice(0, s) + input.value.slice(e); input.setSelectionRange(s, s); }
+    else if (s > 0) { input.value = input.value.slice(0, s - 1) + input.value.slice(s); input.setSelectionRange(s - 1, s - 1); }
+    updateMeta();
+  }
+  function moveCaret(delta) {
+    if (HOST_MODE) { hostPost({ type: 'sendKey', vk: delta < 0 ? 0x25 : 0x27 }); return; }
+    const len = input.value.length, next = Math.max(0, Math.min(len, (input.selectionStart ?? len) + delta));
+    input.setSelectionRange(next, next); updateMeta();
+  }
+
+  function hasComposing() {
+    return (state.layout === 't9' && state.lang === 'zh' && (state.digits.length > 0 || state.pendingParts.length > 0))
+        || (state.layout === 'qwerty' && state.lang === 'zh' && (state.pinyin.length > 0 || state.pendingParts.length > 0));
+  }
+
+  function getFilteredCandidates() {
+    if (state.expFilter === 'char') {
+      const chars = state.candidates.filter(c => [...c.text].length === 1);
+      return chars.length ? chars : state.candidates;
+    }
+    return state.candidates;
+  }
+
+  function refreshQuery() {
+    if (state.layout === 't9' && state.lang === 'zh' && state.digits) {
+      const res = engine.queryT9(state.digits, { lockedSyllable: state.lockedSyl });
+      state.displayPinyin = res.displayPinyin; state.syllables = res.syllables;
+      state.lockedSyl = res.lockedSyllable; state.candidates = res.candidates;
+      state.predictions = [];
+    } else if (state.layout === 'qwerty' && state.lang === 'zh' && state.pinyin) {
+      const res = engine.queryPinyin(state.pinyin);
+      state.displayPinyin = res.displayPinyin; state.candidates = res.candidates;
+      state.syllables = []; state.predictions = [];
+    } else { state.displayPinyin = ''; state.candidates = []; state.syllables = []; }
+  }
+
+  function commitCandidate(cand) {
+    if (!cand) return;
+    const isT9 = state.layout === 't9', curRaw = isT9 ? state.digits : state.pinyin;
+    const consumedLen = cand.consumed || curRaw.replace(/'/g, '').length;
+    const consumedSlice = curRaw.slice(0, consumedLen);
+    const rest = engine.consumeInput(curRaw, consumedLen);
+    if (rest.length > 0) {
+      state.pendingParts.push({ text: toDisplayText(cand.text), rawText: cand.text, raw: consumedSlice, pinyin: cand.pinyin || '' });
+      if (isT9) state.digits = rest; else state.pinyin = rest;
+      state.lockedSyl = ''; state.gridExpanded = false; state.expFilter = 'all';
+      refreshQuery(); render(); return;
+    }
+    const fullText = state.pendingParts.map(p => p.text).join('') + toDisplayText(cand.text);
+    const rawFullText = state.pendingParts.map(p => p.rawText || p.text).join('') + cand.text;
+    const fullPinyin = state.pendingParts.map(p => p.pinyin).concat([cand.pinyin || '']).filter(Boolean).join("'");
+    state.pendingParts = []; state.digits = ''; state.pinyin = ''; state.lockedSyl = '';
+    state.gridExpanded = false; state.expFilter = 'all'; state.punctBarOpen = false;
+    insertText(fullText);
+    engine.recordCommit(rawFullText, fullPinyin, state.lastCommitted);
+    state.lastCommitted = rawFullText;
+    state.predictions = engine.getPredictions(rawFullText);
+    statusEl.textContent = `已上屏「${fullText}」`;
+    refreshQuery(); render();
+  }
+
+  function clearComposing() {
+    state.digits = ''; state.pinyin = ''; state.lockedSyl = ''; state.pendingParts = [];
+    state.gridExpanded = false; state.expFilter = 'all'; state.punctBarOpen = false;
+    state.candidates = []; state.syllables = []; state.displayPinyin = '';
+    render();
+  }
+
+  function handleBackspace() {
+    if (state.layout === 't9' && state.lang === 'zh' && state.digits) {
+      state.digits = state.digits.slice(0, -1).replace(/'+$/, '');
+      if (!state.digits) { state.lockedSyl = ''; state.gridExpanded = false; }
+      refreshQuery(); render(); return;
+    }
+    if (state.layout === 'qwerty' && state.lang === 'zh' && state.pinyin) {
+      state.pinyin = state.pinyin.slice(0, -1).replace(/'+$/, '');
+      if (!state.pinyin) state.gridExpanded = false;
+      refreshQuery(); render(); return;
+    }
+    if (state.pendingParts.length > 0) {
+      const last = state.pendingParts.pop();
+      if (state.layout === 't9') state.digits = last.raw + state.digits; else state.pinyin = last.raw + state.pinyin;
+      refreshQuery(); render(); return;
+    }
+    state.predictions = []; state.punctBarOpen = false; deleteBackward(); render();
+  }
+
+  function handleSpace() {
+    if (hasComposing() && state.candidates.length > 0) commitCandidate(state.candidates[0]);
+    else { insertText(' '); state.predictions = []; state.punctBarOpen = false; render(); }
+  }
+  function handleEnter() {
+    if (hasComposing() && state.candidates.length > 0) {
+      commitCandidate(state.candidates[0]);
+    }
+    insertText('\n');
+    state.predictions = [];
+    state.punctBarOpen = false;
+    statusEl.textContent = '已发送换行';
+    render();
+  }
+  function showPopup(el, label) {
+    const r = el.getBoundingClientRect();
+    keyPopup.textContent = label;
+    keyPopup.style.left = Math.round(r.left + r.width / 2 - 23) + 'px';
+    keyPopup.style.top = Math.round(r.top - 58) + 'px';
+    keyPopup.classList.add('show');
+  }
+
+  let holdTimer = null, repeatTimer = null, hintTimer = null, hintState = null;
+  let dragState = null, spaceSlide = null, bsSlide = null, trackSlide = null;
+  let cornerTimer = null, cornerPending = null, resizeState = null;
+  let activePointers = new Map(), pinchState = null, suppressUntilAllUp = false;
+
+  function clampScale(v) {
+    return Math.max(0.70, Math.min(1.55, v));
+  }
+
+  function clearTimers() {
+    clearTimeout(holdTimer); clearInterval(repeatTimer); clearTimeout(hintTimer); clearTimeout(cornerTimer);
+    holdTimer = repeatTimer = hintTimer = cornerTimer = null;
+  }
+
+  function ensureFixedAtCurrentRect() {
+    const r = shell.getBoundingClientRect();
+    shell.classList.add('is-dragged');
+    shell.style.transformOrigin = '0 0';
+    shell.style.left = r.left + 'px';
+    shell.style.top = r.top + 'px';
+    return r;
+  }
+
+  let hostEdgeResizeRaf = 0;
+  let hostEdgeResizePayload = null;
+  function scheduleHostEdgeResize(w, h, edge) {
+    hostEdgeResizePayload = { type: 'resize', width: w, height: h, edge };
+    if (hostEdgeResizeRaf) return;
+    hostEdgeResizeRaf = requestAnimationFrame(() => {
+      hostEdgeResizeRaf = 0;
+      if (hostEdgeResizePayload) {
+        if (typeof window.__maxtoolTouchSyncLastSize === 'function') {
+          window.__maxtoolTouchSyncLastSize(hostEdgeResizePayload.width, hostEdgeResizePayload.height);
+        }
+        hostPost(hostEdgeResizePayload);
+        hostEdgeResizePayload = null;
+      }
+    });
+  }
+
+  function startEdgeResize(edge, e) {
+    const baseW = shell.offsetWidth || 404;
+    const baseH = shell.offsetHeight || 290;
+    if (HOST_MODE) {
+      shell.classList.remove('is-dragged');
+      shell.style.left = '';
+      shell.style.top = '';
+      const sx0 = Number.isFinite(e?.screenX) ? e.screenX : (Number.isFinite(e?.clientX) ? e.clientX : 0);
+      const sy0 = Number.isFinite(e?.screenY) ? e.screenY : (Number.isFinite(e?.clientY) ? e.clientY : 0);
+      resizeState = {
+        edge,
+        hostEdge: true,
+        pointerId: e?.pointerId,
+        baseW,
+        baseH,
+        startScale: Number.isFinite(state.scale) ? state.scale : 1,
+        startScreenX: sx0,
+        startScreenY: sy0
+      };
+      try { if (e?.pointerId != null) shell.setPointerCapture(e.pointerId); } catch (_) {}
+      return;
+    }
+    const r = ensureFixedAtCurrentRect();
+    resizeState = {
+      edge,
+      pointerId: e.pointerId,
+      baseW,
+      baseH,
+      anchorLeft: r.left,
+      anchorTop: r.top,
+      anchorRight: r.right,
+      anchorBottom: r.bottom,
+      anchorCx: r.left + r.width / 2,
+      anchorCy: r.top + r.height / 2
+    };
+    try { shell.setPointerCapture(e.pointerId); } catch (_) {}
+  }
+
+  function applyEdgeResize(e) {
+    if (!resizeState) return;
+    const rs = resizeState;
+    const hasE = rs.edge.includes('e'), hasW = rs.edge.includes('w');
+    const hasS = rs.edge.includes('s'), hasN = rs.edge.includes('n');
+
+    if (rs.hostEdge) {
+      const curX = Number.isFinite(e.screenX) ? e.screenX : rs.startScreenX;
+      const curY = Number.isFinite(e.screenY) ? e.screenY : rs.startScreenY;
+      const dx = curX - rs.startScreenX;
+      const dy = curY - rs.startScreenY;
+      let sx = rs.startScale, sy = rs.startScale;
+      if (hasE) sx = (rs.baseW * rs.startScale + dx) / rs.baseW;
+      else if (hasW) sx = (rs.baseW * rs.startScale - dx) / rs.baseW;
+      if (hasS) sy = (rs.baseH * rs.startScale + dy) / rs.baseH;
+      else if (hasN) sy = (rs.baseH * rs.startScale - dy) / rs.baseH;
+
+      let nextScale;
+      if ((hasE || hasW) && (hasS || hasN)) nextScale = clampScale((sx + sy) / 2);
+      else if (hasE || hasW) nextScale = clampScale(sx);
+      else nextScale = clampScale(sy);
+      if (!Number.isFinite(nextScale)) return;
+
+      state.scale = nextScale;
+      shell.style.transform = Math.abs(state.scale - 1) < 0.005 ? '' : `scale(${state.scale.toFixed(3)})`;
+      scheduleHostEdgeResize(Math.ceil(rs.baseW * nextScale), Math.ceil(rs.baseH * nextScale), rs.edge);
+      return;
+    }
+
+    let sx = state.scale, sy = state.scale;
+    if (hasE) sx = (e.clientX - rs.anchorLeft) / rs.baseW;
+    else if (hasW) sx = (rs.anchorRight - e.clientX) / rs.baseW;
+    if (hasS) sy = (e.clientY - rs.anchorTop) / rs.baseH;
+    else if (hasN) sy = (rs.anchorBottom - e.clientY) / rs.baseH;
+
+    let nextScale;
+    if ((hasE || hasW) && (hasS || hasN)) nextScale = clampScale((sx + sy) / 2);
+    else if (hasE || hasW) nextScale = clampScale(sx);
+    else nextScale = clampScale(sy);
+
+    const w = rs.baseW * nextScale;
+    const h = rs.baseH * nextScale;
+    let left, top;
+    if (hasW) left = rs.anchorRight - w;
+    else if (hasE) left = rs.anchorLeft;
+    else left = rs.anchorCx - w / 2;
+
+    if (hasN) top = rs.anchorBottom - h;
+    else if (hasS) top = rs.anchorTop;
+    else top = rs.anchorCy - h / 2;
+
+    left = Math.max(4, Math.min(window.innerWidth - 80, left));
+    top = Math.max(4, Math.min(window.innerHeight - 60, top));
+
+    state.scale = nextScale;
+    applyScale();
+    shell.style.left = left + 'px';
+    shell.style.top = top + 'px';
+  }
+
+  function startPinchFromActive() {
+    const pts = Array.from(activePointers.values());
+    if (pts.length < 2) return;
+    const p1 = pts[0], p2 = pts[1];
+    clearTimers();
+    dragState = null; resizeState = null; cornerPending = null;
+    spaceSlide = null; bsSlide = null; trackSlide = null; hintState = null;
+    keyPopup.classList.remove('show');
+    document.querySelectorAll('.is-pressed').forEach(el => el.classList.remove('is-pressed'));
+
+    if (HOST_MODE) {
+      shell.classList.remove('is-dragged');
+      shell.style.left = '';
+      shell.style.top = '';
+      pinchState = {
+        hostPinch: true,
+        startDist: Math.max(20, Math.hypot(p2.x - p1.x, p2.y - p1.y)),
+        startScale: Number.isFinite(state.scale) ? state.scale : 1,
+        baseW: shell.offsetWidth || 404,
+        baseH: shell.offsetHeight || 290
+      };
+      suppressUntilAllUp = true;
+      return;
+    }
+    const r = ensureFixedAtCurrentRect();
+    const midX = (p1.x + p2.x) / 2;
+    const midY = (p1.y + p2.y) / 2;
+    pinchState = {
+      startDist: Math.max(20, Math.hypot(p2.x - p1.x, p2.y - p1.y)),
+      startScale: state.scale,
+      baseW: shell.offsetWidth || 404,
+      baseH: shell.offsetHeight || 290,
+      relX: r.width > 0 ? (midX - r.left) / r.width : 0.5,
+      relY: r.height > 0 ? (midY - r.top) / r.height : 0.5
+    };
+    suppressUntilAllUp = true;
+  }
+
+  function detectCorner(e) {
+    const r = ime.getBoundingClientRect();
+    const rx = e.clientX - r.left, ry = e.clientY - r.top;
+    const z = 20;
+    if (rx >= 0 && ry >= 0 && rx <= z && ry <= z) return 'nw';
+    if (rx >= r.width - z && rx <= r.width && ry >= 0 && ry <= z) return 'ne';
+    if (rx >= 0 && rx <= z && ry >= r.height - z && ry <= r.height) return 'sw';
+    if (rx >= r.width - z && rx <= r.width && ry >= r.height - z && ry <= r.height) return 'se';
+    return null;
+  }
+
+  function dispatch(btn) {
+    const act = btn.dataset.act, val = btn.dataset.val || '';
+    switch (act) {
+      case 't9':
+        if (val === '1') {
+          if (state.digits) { if (!state.digits.endsWith("'")) { state.digits += "'"; refreshQuery(); render(); } }
+          else { state.predictions = []; state.punctBarOpen = !state.punctBarOpen; render(); }
+        } else { state.punctBarOpen = false; state.digits += val; refreshQuery(); render(); }
+        break;
+      case 'qkey':
+        if (state.lang === 'zh') { state.pinyin += val; refreshQuery(); render(); }
+        else { insertText(state.shiftMode > 0 ? val.toUpperCase() : val); if (state.shiftMode === 1) { state.shiftMode = 0; render(); } }
+        break;
+      case 'shift':
+        if (state.lang === 'zh') { if (state.pinyin && !state.pinyin.endsWith("'")) { state.pinyin += "'"; refreshQuery(); render(); } }
+        else {
+          const now = Date.now();
+          state.shiftMode = (now - state.lastShiftTap < 360) ? (state.shiftMode === 2 ? 0 : 2) : (state.shiftMode > 0 ? 0 : 1);
+          state.lastShiftTap = now; render();
+        }
+        break;
+      case 'cand': {
+        const list = state.gridExpanded ? getFilteredCandidates() : state.candidates;
+        const i = parseInt(val, 10);
+        if (!Number.isNaN(i) && list[i]) commitCandidate(list[i]);
+        break;
+      }
+      case 'pred':
+        insertText(toDisplayText(val));
+        engine.recordCommit(val, '', state.lastCommitted);
+        state.lastCommitted = val;
+        state.predictions = engine.getPredictions(val);
+        render();
+        break;
+      case 'punct-pick': insertText(val); state.punctBarOpen = false; render(); break;
+      case 'close-punct': state.punctBarOpen = false; render(); break;
+      case 'close-pred': state.predictions = []; render(); break;
+      case 'syl': state.lockedSyl = state.lockedSyl === val ? '' : val; refreshQuery(); render(); break;
+      case 'unlock-syl': state.lockedSyl = ''; refreshQuery(); render(); break;
+      case 'more': state.gridExpanded = !state.gridExpanded; render(); break;
+      case 'exp-filter': state.expFilter = state.expFilter === 'all' ? 'char' : 'all'; render(); break;
+      case 'exp-page': {
+        const grid = kbBody.querySelector('.exp-grid');
+        if (grid) grid.scrollTop += (val === 'up' ? -120 : 120);
+        break;
+      }
+      case 'backspace': handleBackspace(); break;
+      case 'clear-or-dot':
+        if (hasComposing()) clearComposing();
+        else showToast('当前无待清空拼音');
+        break;
+      case 'enter': handleEnter(); break;
+      case 'lang':
+        clearComposing(); state.predictions = []; state.punctBarOpen = false;
+        if (state.lang === 'zh') {
+          if (state.layout === 't9' || state.layout === 'qwerty') state.zhLayout = state.layout;
+          state.lang = 'en'; state.layout = 'qwerty'; state.shiftMode = 0;
+        } else {
+          state.lang = 'zh'; state.layout = state.zhLayout || 't9'; state.shiftMode = 0;
+        }
+        render();
+        break;
+      case 'layout':
+        if (val !== state.layout) {
+          clearComposing(); state.predictions = [];
+          if (val === 't9') { state.lang = 'zh'; state.zhLayout = 't9'; }
+          else if (val === 'qwerty' && state.lang === 'zh') { state.zhLayout = 'qwerty'; }
+          state.layout = val; render();
+        }
+        break;
+      case 'toggle-trad':
+        state.tradMode = !state.tradMode;
+        showToast(state.tradMode ? '已切换为繁体输出' : '已切换为简体输出');
+        render();
+        break;
+      case 'open-clip':
+        if (state.layout === 'clip') state.layout = state.prevLayout || 't9';
+        else {
+          clearComposing(); state.predictions = [];
+          if (!['sym','num','settings','clip','punct-edit','toolbar-edit'].includes(state.layout)) state.prevLayout = state.layout;
+          state.layout = 'clip';
+          syncSystemClipboard();
+        }
+        render();
+        break;
+      case 'tb-copy': {
+        if (HOST_MODE) { hostPost({ type: 'sendChord', vk: 0x43, ctrl: true, syncClip: true }); showToast('已发送复制'); break; }
+        const s = input.selectionStart ?? 0, e = input.selectionEnd ?? 0;
+        const txt = e > s ? input.value.slice(s, e) : input.value;
+        if (!txt) { showToast('当前无可复制内容'); break; }
+        pushClip(txt);
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+        showToast('已复制');
+        if (state.layout === 'clip') render();
+        break;
+      }
+      case 'tb-cut': {
+        if (HOST_MODE) { hostPost({ type: 'sendChord', vk: 0x58, ctrl: true, syncClip: true }); showToast('已发送剪切'); break; }
+        const s = input.selectionStart ?? 0, e = input.selectionEnd ?? 0;
+        if (e <= s) { showToast('请先选中要剪切的文字'); break; }
+        const txt = input.value.slice(s, e);
+        pushClip(txt);
+        input.value = input.value.slice(0, s) + input.value.slice(e);
+        input.setSelectionRange(s, s);
+        updateMeta();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+        showToast('已剪切');
+        if (state.layout === 'clip') render();
+        break;
+      }
+      case 'tb-paste': {
+        if (HOST_MODE) { hostPost({ type: 'sendChord', vk: 0x56, ctrl: true }); showToast('已发送粘贴'); break; }
+        const doInsert = (t) => {
+          if (!t) { showToast('剪贴板为空'); return; }
+          insertText(t);
+          pushClip(t);
+          showToast('已粘贴');
+        };
+        if (state.clipboard.length > 0 && !(navigator.clipboard && typeof navigator.clipboard.readText === 'function')) {
+          doInsert(state.clipboard[0]);
+        } else if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+          navigator.clipboard.readText().then(txt => {
+            doInsert((txt && txt.trim()) ? txt : (state.clipboard[0] || ''));
+          }).catch(() => doInsert(state.clipboard[0] || ''));
+        } else {
+          showToast('剪贴板为空');
+        }
+        break;
+      }
+      case 'tb-selall':
+        if (HOST_MODE) { hostPost({ type: 'sendChord', vk: 0x41, ctrl: true }); showToast('已全选'); break; }
+        input.focus();
+        input.setSelectionRange(0, input.value.length);
+        updateMeta();
+        showToast('已全选');
+        break;
+      case 'open-toolbar-edit':
+        state.editTbIdx = Math.min(state.editTbIdx, Math.max(0, state.toolbarItems.length - 1));
+        state.layout = 'toolbar-edit';
+        render();
+        break;
+      case 'tb-select': state.editTbIdx = parseInt(val, 10) || 0; render(); break;
+      case 'tb-move-left': {
+        const i = state.editTbIdx;
+        if (i > 0) { const t = state.toolbarItems[i-1]; state.toolbarItems[i-1] = state.toolbarItems[i]; state.toolbarItems[i] = t; state.editTbIdx = i - 1; saveToolbar(); render(); }
+        break;
+      }
+      case 'tb-move-right': {
+        const i = state.editTbIdx;
+        if (i < state.toolbarItems.length - 1) { const t = state.toolbarItems[i+1]; state.toolbarItems[i+1] = state.toolbarItems[i]; state.toolbarItems[i] = t; state.editTbIdx = i + 1; saveToolbar(); render(); }
+        break;
+      }
+      case 'tb-remove': {
+        if (state.toolbarItems.length <= 1) { showToast('至少保留 1 个工具'); break; }
+        state.toolbarItems.splice(state.editTbIdx, 1);
+        state.editTbIdx = Math.max(0, Math.min(state.editTbIdx, state.toolbarItems.length - 1));
+        saveToolbar(); render();
+        break;
+      }
+      case 'tb-toggle': {
+        const idx = state.toolbarItems.indexOf(val);
+        if (idx >= 0) {
+          if (state.toolbarItems.length <= 1) { showToast('至少保留 1 个工具'); break; }
+          state.toolbarItems.splice(idx, 1);
+          state.editTbIdx = Math.max(0, Math.min(state.editTbIdx, state.toolbarItems.length - 1));
+        } else {
+          if (state.toolbarItems.length >= 6) { showToast('顶部栏最多放 6 个工具'); break; }
+          state.toolbarItems.push(val);
+          state.editTbIdx = state.toolbarItems.length - 1;
+        }
+        saveToolbar(); render();
+        break;
+      }
+      case 'reset-toolbar':
+        state.toolbarItems = DEFAULT_TOOLBAR.slice();
+        state.editTbIdx = 0; saveToolbar(); showToast('已恢复默认顶部栏'); render();
+        break;
+      case 'clip-sync': syncSystemClipboard(); showToast('已尝试读取系统剪贴板'); break;
+      case 'clip-pick': insertText(val); break;
+      case 'clip-del': {
+        const ci = parseInt(val, 10);
+        if (!Number.isNaN(ci) && ci >= 0) { state.clipboard.splice(ci, 1); saveClip(); render(); }
+        break;
+      }
+      case 'open-settings': state.layout = 'settings'; render(); break;
+      case 'toggle-settings':
+        if (state.layout === 'settings' || state.layout === 'toolbar-edit') state.layout = state.prevLayout || 't9';
+        else {
+          clearComposing(); state.predictions = [];
+          if (!['sym','num','settings','clip','punct-edit','toolbar-edit'].includes(state.layout)) state.prevLayout = state.layout;
+          state.layout = 'settings';
+        }
+        render();
+        break;
+      case 'set-skin': applySkin(val, true); render(); break;
+      case 'reset-pos':
+        shell.classList.remove('is-dragged'); shell.style.left = ''; shell.style.top = ''; shell.style.transformOrigin = '';
+        state.scale = 1; applyScale(); saveScale();
+        if (HOST_MODE) hostPost({ type: 'resetPos' });
+        showToast('已复位位置与大小');
+        break;
+      case 'toggle-sym':
+        if (state.layout === 'sym') state.layout = state.prevLayout || 't9';
+        else {
+          clearComposing(); state.predictions = [];
+          if (!['sym','num','settings','clip','punct-edit'].includes(state.layout)) state.prevLayout = state.layout;
+          state.symTab = 'cn'; state.layout = 'sym';
+        }
+        render();
+        break;
+      case 'toggle-num':
+        if (state.layout === 'num') state.layout = state.prevLayout || 't9';
+        else {
+          clearComposing(); state.predictions = [];
+          if (!['sym','num','settings','clip','punct-edit'].includes(state.layout)) state.prevLayout = state.layout;
+          state.layout = 'num';
+        }
+        render();
+        break;
+      case 'sym-tab': state.symTab = val; render(); break;
+      case 'sym-return': state.layout = state.prevLayout || 't9'; render(); break;
+      case 'open-punct-edit':
+        if (!['sym','num','settings','clip','punct-edit'].includes(state.layout)) state.prevLayout = state.layout;
+        state.editPunctIdx = Math.min(state.editPunctIdx, Math.max(0, state.quickPuncts.length - 1));
+        state.layout = 'punct-edit';
+        render();
+        break;
+      case 'close-punct-edit': state.layout = state.prevLayout || 't9'; render(); break;
+      case 'pe-select': state.editPunctIdx = parseInt(val, 10) || 0; render(); break;
+      case 'pe-move-left': {
+        const i = state.editPunctIdx;
+        if (i > 0) { const t = state.quickPuncts[i-1]; state.quickPuncts[i-1] = state.quickPuncts[i]; state.quickPuncts[i] = t; state.editPunctIdx = i - 1; savePuncts(); render(); }
+        break;
+      }
+      case 'pe-move-right': {
+        const i = state.editPunctIdx;
+        if (i < state.quickPuncts.length - 1) { const t = state.quickPuncts[i+1]; state.quickPuncts[i+1] = state.quickPuncts[i]; state.quickPuncts[i] = t; state.editPunctIdx = i + 1; savePuncts(); render(); }
+        break;
+      }
+      case 'pe-remove': {
+        if (state.quickPuncts.length <= 1) { showToast('至少保留 1 个符号'); break; }
+        state.quickPuncts.splice(state.editPunctIdx, 1);
+        state.editPunctIdx = Math.max(0, Math.min(state.editPunctIdx, state.quickPuncts.length - 1));
+        savePuncts(); render();
+        break;
+      }
+      case 'pe-toggle': {
+        const idx = state.quickPuncts.indexOf(val);
+        if (idx >= 0) {
+          if (state.quickPuncts.length <= 1) { showToast('至少保留 1 个符号'); break; }
+          state.quickPuncts.splice(idx, 1);
+          state.editPunctIdx = Math.max(0, Math.min(state.editPunctIdx, state.quickPuncts.length - 1));
+        } else {
+          state.quickPuncts.push(val);
+          state.editPunctIdx = state.quickPuncts.length - 1;
+        }
+        savePuncts(); render();
+        break;
+      }
+      case 'reset-puncts':
+        state.quickPuncts = DEFAULT_QUICK_PUNCTS.slice();
+        state.editPunctIdx = 0; savePuncts(); showToast('已恢复默认符号'); render();
+        break;
+      case 'insert': insertText(val); break;
+      case 'toggle-sound': state.soundOn = !state.soundOn; showToast(state.soundOn ? '按键音已开启' : '按键音已关闭'); render(); break;
+      case 'toggle-fuzzy':
+        engine.setFuzzy(!engine.getFuzzy());
+        showToast(engine.getFuzzy() ? '模糊音已开启' : '模糊音已关闭');
+        render();
+        break;
+      case 'toggle-autopopup':
+        state.autoPopup = !state.autoPopup;
+        document.getElementById('btnAutoPopup').classList.toggle('active', state.autoPopup);
+        showToast(state.autoPopup ? '点输入框自动弹出：开' : '点输入框自动弹出：关');
+        render();
+        break;
+      case 'hide': hideIme(); break;
+    }
+  }
+
+  function startBlankDrag(e) {
+    if (HOST_MODE) { dragState = { hostMove: true, sx: e.screenX, sy: e.screenY }; return; }
+    const rect = ensureFixedAtCurrentRect();
+    dragState = { ox: e.clientX - rect.left, oy: e.clientY - rect.top };
+  }
+
+  ime.addEventListener('pointerdown', (e) => {
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size >= 2) {
+      e.preventDefault();
+      startPinchFromActive();
+      return;
+    }
+    if (suppressUntilAllUp) { e.preventDefault(); return; }
+
+    /* 隐形 8 向边框/四角热区：按住即 1:1 锚点精准缩放 */
+    const rz = e.target.closest('[data-resize-edge]');
+    if (rz) {
+      e.preventDefault();
+      startEdgeResize(rz.dataset.resizeEdge, e);
+      return;
+    }
+
+    const btn = e.target.closest('[data-act]');
+    const corner = e.isTrusted ? detectCorner(e) : null;
+
+    /* 若指腹稍偏进四角按键内缘，短按 200ms 同样可进入 1:1 缩放，短点不影响按键 */
+    if (corner) {
+      e.preventDefault();
+      cornerPending = {
+        corner, pointerId: e.pointerId, startX: e.clientX, startY: e.clientY,
+        startScreenX: e.screenX, startScreenY: e.screenY,
+        btn: btn || null, resized: false
+      };
+      cornerTimer = setTimeout(() => {
+        if (cornerPending && activePointers.size === 1) {
+          cornerPending.resized = true;
+          startEdgeResize(cornerPending.corner, {
+            pointerId: cornerPending.pointerId,
+            clientX: cornerPending.startX,
+            clientY: cornerPending.startY,
+            screenX: cornerPending.startScreenX,
+            screenY: cornerPending.startScreenY
+          });
+        }
+      }, 200);
+      return;
+    }
+
+    /* 点击任何空白处（如顶栏空白区域、键距缝隙、设置栏空白）直接拖动整个键盘 */
+    if (!btn) {
+      e.preventDefault();
+      startBlankDrag(e);
+      return;
+    }
+
+    e.preventDefault(); playTap(); btn.classList.add('is-pressed');
+
+    /* 左侧符号栏支持指针拖拽下拉滚动，与点击插入互不冲突 */
+    if (btn.closest('.t9-track')) {
+      const track = btn.closest('.t9-track');
+      trackSlide = { track, startY: e.clientY, startScroll: track.scrollTop, moved: false, btn };
+      return;
+    }
+
+    if (btn.dataset.act === 'space') {
+      spaceSlide = { startX: e.clientX, lastX: e.clientX, moved: false, el: btn };
+      return;
+    }
+    if (btn.dataset.act === 'qkey' && KEY_HINTS[btn.dataset.val]) {
+      const ch = btn.dataset.val, hint = KEY_HINTS[ch];
+      hintState = { ch, hint, startY: e.clientY, fired: false, el: btn };
+      showPopup(btn, state.lang === 'en' && state.shiftMode > 0 ? ch.toUpperCase() : ch);
+      hintTimer = setTimeout(() => {
+        if (hintState && !hintState.fired) {
+          hintState.fired = true;
+          showPopup(btn, hint);
+          insertText(hint);
+        }
+      }, 320);
+      return;
+    }
+    if (btn.dataset.act === 'qkey') {
+      showPopup(btn, state.lang === 'en' && state.shiftMode > 0 ? btn.dataset.val.toUpperCase() : btn.dataset.val);
+    }
+    if (btn.dataset.act === 'backspace') {
+      bsSlide = { startX: e.clientX, cleared: false };
+      dispatch(btn);
+      clearTimers();
+      holdTimer = setTimeout(() => { repeatTimer = setInterval(handleBackspace, 80); }, 380);
+      return;
+    }
+    dispatch(btn);
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (activePointers.has(e.pointerId)) {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+    if (pinchState && activePointers.size >= 2) {
+      const pts = Array.from(activePointers.values());
+      const p1 = pts[0], p2 = pts[1];
+      const dist = Math.max(20, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+      const nextScale = clampScale(pinchState.startScale * (dist / pinchState.startDist));
+      if (!Number.isFinite(nextScale)) return;
+      state.scale = nextScale;
+      if (pinchState.hostPinch) {
+        shell.style.transform = Math.abs(state.scale - 1) < 0.005 ? '' : `scale(${state.scale.toFixed(3)})`;
+        scheduleHostEdgeResize(Math.ceil(pinchState.baseW * nextScale), Math.ceil(pinchState.baseH * nextScale), 'se');
+        return;
+      }
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2;
+      const w = pinchState.baseW * nextScale;
+      const h = pinchState.baseH * nextScale;
+      let left = midX - pinchState.relX * w;
+      let top = midY - pinchState.relY * h;
+      left = Math.max(4, Math.min(window.innerWidth - 80, left));
+      top = Math.max(4, Math.min(window.innerHeight - 60, top));
+      applyScale();
+      shell.style.left = left + 'px';
+      shell.style.top = top + 'px';
+      return;
+    }
+    if (resizeState) {
+      applyEdgeResize(e);
+      return;
+    }
+    if (cornerPending && !resizeState) {
+      if (Math.hypot(e.clientX - cornerPending.startX, e.clientY - cornerPending.startY) > 10) {
+        clearTimeout(cornerTimer);
+        if (!cornerPending.btn) { startBlankDrag(e); }
+        cornerPending = null;
+      }
+    }
+    if (dragState && dragState.hostMove) {
+      const dx = Math.round(e.screenX - dragState.sx), dy = Math.round(e.screenY - dragState.sy);
+      if (dx || dy) { dragState.sx = e.screenX; dragState.sy = e.screenY; hostPost({ type: 'moveBy', dx, dy }); }
+      return;
+    }
+    if (dragState) {
+      shell.style.left = Math.max(6, Math.min(window.innerWidth - 140, e.clientX - dragState.ox)) + 'px';
+      shell.style.top = Math.max(6, Math.min(window.innerHeight - 100, e.clientY - dragState.oy)) + 'px';
+      return;
+    }
+    if (trackSlide) {
+      const dy = e.clientY - trackSlide.startY;
+      if (Math.abs(dy) > 6) trackSlide.moved = true;
+      if (trackSlide.moved) trackSlide.track.scrollTop = trackSlide.startScroll - dy;
+    }
+    if (spaceSlide) {
+      const dx = e.clientX - spaceSlide.lastX;
+      if (Math.abs(e.clientX - spaceSlide.startX) > 8) { spaceSlide.moved = true; spaceSlide.el.classList.add('is-sliding'); }
+      if (Math.abs(dx) >= 12) { const steps = Math.trunc(dx / 12); moveCaret(steps); spaceSlide.lastX += steps * 12; }
+    }
+    if (hintState && !hintState.fired && (hintState.startY - e.clientY) >= 18) {
+      clearTimeout(hintTimer); hintState.fired = true; showPopup(hintState.el, hintState.hint); insertText(hintState.hint);
+    }
+    if (bsSlide && !bsSlide.cleared && (bsSlide.startX - e.clientX) >= 36) {
+      bsSlide.cleared = true; clearTimers();
+      if (hasComposing()) { clearComposing(); showToast('已清空拼音'); }
+    }
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    activePointers.delete(e.pointerId);
+    if (pinchState) {
+      if (activePointers.size < 2) { pinchState = null; saveScale(); }
+      if (activePointers.size === 0) suppressUntilAllUp = false;
+      clearTimers(); keyPopup.classList.remove('show');
+      document.querySelectorAll('.is-pressed').forEach(el => el.classList.remove('is-pressed'));
+      return;
+    }
+    if (activePointers.size === 0) suppressUntilAllUp = false;
+    if (resizeState && !cornerPending) {
+      resizeState = null; saveScale();
+      clearTimers();
+      return;
+    }
+    if (cornerPending) {
+      clearTimeout(cornerTimer);
+      const pending = cornerPending;
+      cornerPending = null;
+      if (resizeState) { resizeState = null; saveScale(); }
+      else if (pending.btn && !pending.resized) { playTap(); dispatch(pending.btn); }
+    }
+    if (trackSlide) {
+      const t = trackSlide; trackSlide = null;
+      if (!t.moved && t.btn) dispatch(t.btn);
+    }
+    if (hintState) {
+      clearTimeout(hintTimer);
+      if (!hintState.fired) dispatch(hintState.el);
+      hintState = null;
+    }
+    if (spaceSlide) {
+      const moved = spaceSlide.moved;
+      spaceSlide.el.classList.remove('is-sliding');
+      spaceSlide = null;
+      if (!moved) handleSpace();
+    }
+    bsSlide = null;
+    clearTimers(); keyPopup.classList.remove('show'); dragState = null;
+    document.querySelectorAll('.is-pressed').forEach(el => el.classList.remove('is-pressed'));
+  });
+  window.addEventListener('pointercancel', (e) => {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size < 2 && pinchState) { pinchState = null; saveScale(); }
+    if (activePointers.size === 0) suppressUntilAllUp = false;
+    clearTimers(); cornerPending = null; resizeState = null; trackSlide = null; hintState = null; bsSlide = null;
+    keyPopup.classList.remove('show'); dragState = null; spaceSlide = null;
+    document.querySelectorAll('.is-pressed').forEach(el => el.classList.remove('is-pressed'));
+  });
+
+  function renderBubble() {
+    if (hasComposing()) {
+      const confirmed = state.pendingParts.map(p => p.text).join('');
+      const pyText = state.displayPinyin || (state.layout === 't9' ? state.digits : state.pinyin);
+      preBubble.innerHTML =
+        (confirmed ? `<span class="pb-confirmed">${escHtml(confirmed)}</span><span class="pb-sep">|</span>` : '')
+        + `<span class="pb-py">${escHtml(pyText)}</span>`
+        + (state.lockedSyl ? `<button type="button" class="pb-lock" data-act="unlock-syl">${escHtml(state.lockedSyl)} ×</button>` : '');
+      preBubble.classList.add('show');
+    } else {
+      preBubble.classList.remove('show');
+      preBubble.innerHTML = '';
+    }
+  }
+  preBubble.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('[data-act="unlock-syl"]');
+    if (btn) { e.preventDefault(); dispatch(btn); }
+  });
+
+  function renderTop() {
+    const hasDiv = state.gridExpanded || ['sym','settings','clip','punct-edit','toolbar-edit'].includes(state.layout) || hasComposing();
+    kbTop.classList.toggle('has-divider', hasDiv);
+
+    if (hasComposing()) {
+      kbTop.innerHTML = `<div class="kb-cands">
+        <div class="cand-scroll">${state.candidates.slice(0, 26).map((c, i) => `<button type="button" class="cand-btn${i===0?' first':''}" data-act="cand" data-val="${i}">${escHtml(toDisplayText(c.text))}</button>`).join('')}</div>
+        <button type="button" class="cand-more" data-act="more" title="展开候选">${state.gridExpanded ? ICON_UP : ICON_DOWN}</button>
+      </div>`;
+      return;
+    }
+    if (state.punctBarOpen) {
+      kbTop.innerHTML = `<div class="kb-cands"><div class="cand-scroll">${KAOMOJI_BAR.map(p => `<button type="button" class="cand-btn pred" data-act="punct-pick" data-val="${escHtml(p)}">${escHtml(p)}</button>`).join('')}</div><button type="button" class="cand-more" data-act="close-punct">×</button></div>`;
+      return;
+    }
+    if (state.predictions.length && state.lang === 'zh' && (state.layout === 't9' || state.layout === 'qwerty')) {
+      kbTop.innerHTML = `<div class="kb-cands"><div class="cand-scroll">${state.predictions.map(w => `<button type="button" class="cand-btn pred" data-act="pred" data-val="${escHtml(w)}">${escHtml(toDisplayText(w))}</button>`).join('')}</div><button type="button" class="cand-more" data-act="close-pred">×</button></div>`;
+      return;
+    }
+    /* 可自定义顶部栏：⚙设置 | 用户勾选的工具 | 空白拖拽区 | 收起∨ */
+    const nextLayout = state.layout === 'qwerty' ? 't9' : 'qwerty';
+    const tbHtml = state.toolbarItems.map(id => {
+      switch (id) {
+        case 'trad': return `<button type="button" class="tb-btn tb-trad${state.tradMode?' active':''}" data-act="toggle-trad" title="简繁切换">${state.tradMode ? '繁' : '简'}</button>`;
+        case 'clip': return `<button type="button" class="tb-btn${state.layout==='clip'?' active':''}" data-act="open-clip" title="剪贴板">${ICON_CLIP}</button>`;
+        case 'cut': return `<button type="button" class="tb-btn" data-act="tb-cut" title="剪切">${ICON_CUT}</button>`;
+        case 'copy': return `<button type="button" class="tb-btn" data-act="tb-copy" title="复制">${ICON_COPY}</button>`;
+        case 'paste': return `<button type="button" class="tb-btn" data-act="tb-paste" title="粘贴">${ICON_PASTE}</button>`;
+        case 'selall': return `<button type="button" class="tb-btn" data-act="tb-selall" title="全选">${ICON_SELALL}</button>`;
+        case 'layout': return `<button type="button" class="tb-btn tb-layout" data-act="layout" data-val="${nextLayout}" title="切换9/26键">${nextLayout === 'qwerty' ? '26' : '9'}</button>`;
+        default: return '';
+      }
+    }).join('');
+    kbTop.innerHTML = `<div class="kb-toolbar">
+      <button type="button" class="tb-btn tb-gear${(state.layout==='settings'||state.layout==='toolbar-edit')?' active':''}" data-act="toggle-settings" title="设置">${ICON_GEAR}</button>
+      ${tbHtml}
+      <span class="tb-spacer"></span>
+      <button type="button" class="tb-btn tb-hide" data-act="hide" title="收起">${ICON_DOWN}</button>
+    </div>`;
+  }
+
+  function renderBody() {
+    if (state.layout === 'clip') {
+      kbPad.classList.add('is-flat');
+      kbBody.innerHTML = `<div class="clip-wrap">${state.clipboard.length
+        ? state.clipboard.map((s, i) => `<div class="clip-row"><button type="button" class="clip-item" data-act="clip-pick" data-val="${escHtml(s)}">${escHtml(s)}</button><button type="button" class="clip-del" data-act="clip-del" data-val="${i}" title="删除">×</button></div>`).join('')
+        : '<button type="button" class="clip-empty" data-act="clip-sync" style="border:none;background:transparent;">暂无剪贴板内容<br><span style="font-size:11.5px;opacity:.75;">Ctrl+C 复制文字，或点此读取系统剪贴板</span></button>'}</div>`;
+      return;
+    }
+
+    if (state.layout === 'punct-edit') {
+      kbPad.classList.add('is-flat');
+      const idx = state.editPunctIdx;
+      kbBody.innerHTML = `<div class="pe-wrap">
+        <div class="pe-head">
+          <button type="button" class="pe-btn" data-act="close-punct-edit">‹ 返回</button>
+          <span class="pe-title">自定义左侧符号</span>
+          <button type="button" class="pe-btn pe-reset" data-act="reset-puncts">恢复默认</button>
+        </div>
+        <div class="pe-subhead">
+          <span>已选（点击选中可调顺序）</span>
+          <span class="pe-actions">
+            <button type="button" data-act="pe-move-left"${idx <= 0 ? ' disabled' : ''}>←</button>
+            <button type="button" data-act="pe-move-right"${idx >= state.quickPuncts.length - 1 ? ' disabled' : ''}>→</button>
+            <button type="button" data-act="pe-remove"${state.quickPuncts.length <= 1 ? ' disabled' : ''}>移除</button>
+          </span>
+        </div>
+        <div class="pe-selected">${state.quickPuncts.map((p, i) => `<button type="button" class="pe-chip${i===idx?' active':''}" data-act="pe-select" data-val="${i}">${escHtml(p)}</button>`).join('')}</div>
+        <div class="pe-subhead"><span>点击下方符号添加 / 取消</span></div>
+        <div class="pe-pool">${PUNCT_POOL.map(p => `<button type="button" class="pe-pool-btn${state.quickPuncts.includes(p)?' picked':''}" data-act="pe-toggle" data-val="${escHtml(p)}">${escHtml(p)}</button>`).join('')}</div>
+      </div>`;
+      return;
+    }
+
+    if (state.layout === 'toolbar-edit') {
+      kbPad.classList.add('is-flat');
+      const idx = state.editTbIdx;
+      const getLabel = (id) => (TOOLBAR_DEFS.find(x => x.id === id) || {}).label || id;
+      kbBody.innerHTML = `<div class="pe-wrap">
+        <div class="pe-head">
+          <button type="button" class="pe-btn" data-act="open-settings">‹ 返回</button>
+          <span class="pe-title">自定义顶部栏</span>
+          <button type="button" class="pe-btn pe-reset" data-act="reset-toolbar">恢复默认</button>
+        </div>
+        <div class="pe-subhead">
+          <span>已显示顺序（点选调整）</span>
+          <span class="pe-actions">
+            <button type="button" data-act="tb-move-left"${idx <= 0 ? ' disabled' : ''}>←</button>
+            <button type="button" data-act="tb-move-right"${idx >= state.toolbarItems.length - 1 ? ' disabled' : ''}>→</button>
+            <button type="button" data-act="tb-remove"${state.toolbarItems.length <= 1 ? ' disabled' : ''}>隐藏</button>
+          </span>
+        </div>
+        <div class="pe-selected">${state.toolbarItems.map((id, i) => `<button type="button" class="pe-chip${i===idx?' active':''}" data-act="tb-select" data-val="${i}">${escHtml(getLabel(id))}</button>`).join('')}</div>
+        <div class="pe-subhead"><span>点击添加 / 隐藏（最多 6 个）</span></div>
+        <div class="pe-pool" style="grid-template-columns:repeat(4,1fr);gap:6px;">${TOOLBAR_DEFS.map(d => `<button type="button" class="pe-pool-btn${state.toolbarItems.includes(d.id)?' picked':''}" style="height:34px;font-size:12.5px;" data-act="tb-toggle" data-val="${d.id}">${escHtml(d.label)}</button>`).join('')}</div>
+      </div>`;
+      return;
+    }
+
+    if (state.layout === 'settings') {
+      kbPad.classList.add('is-flat');
+      const is9 = (state.prevLayout || 't9') === 't9';
+      kbBody.innerHTML = `<div class="set-wrap">
+        <div class="set-head">
+          <button type="button" class="set-back" data-act="toggle-settings">‹ 返回</button>
+          <span class="set-title">键盘设置</span>
+          <button type="button" class="set-back" style="margin-left:auto;" data-act="open-toolbar-edit">自定义顶栏 ›</button>
+        </div>
+        <div class="set-group">
+          <span class="set-label">键盘布局</span>
+          <div class="set-row">
+            <button type="button" class="set-chip${is9?' active':''}" data-act="layout" data-val="t9">拼音 9 键</button>
+            <button type="button" class="set-chip${!is9?' active':''}" data-act="layout" data-val="qwerty">拼音 26 键</button>
+          </div>
+        </div>
+        <div class="set-group">
+          <span class="set-label">外观风格</span>
+          <div class="set-row r4">
+            <button type="button" class="set-chip${state.skin==='starry'?' active':''}" data-act="set-skin" data-val="starry">星夜无框</button>
+            <button type="button" class="set-chip${state.skin==='ocean'?' active':''}" data-act="set-skin" data-val="ocean">深海通透</button>
+            <button type="button" class="set-chip${state.skin==='dark'?' active':''}" data-act="set-skin" data-val="dark">暗夜键帽</button>
+            <button type="button" class="set-chip${state.skin==='light'?' active':''}" data-act="set-skin" data-val="light">浅白键帽</button>
+          </div>
+        </div>
+        <div class="set-group">
+          <span class="set-label">交互与设置</span>
+          <div class="set-row">
+            <button type="button" class="set-chip${state.autoPopup?' active':''}" data-act="toggle-autopopup">${state.autoPopup?'自动弹出：开':'自动弹出：关'}</button>
+            <button type="button" class="set-chip${engine.getFuzzy()?' active':''}" data-act="toggle-fuzzy">${engine.getFuzzy()?'模糊音：开':'模糊音：关'}</button>
+            <button type="button" class="set-chip${state.soundOn?' active':''}" data-act="toggle-sound">${state.soundOn?'按键音：开':'按键音：关'}</button>
+            <button type="button" class="set-chip" data-act="reset-pos">复位位置与大小</button>
+          </div>
+        </div>
+      </div>`;
+      return;
+    }
+
+    if (state.gridExpanded && hasComposing()) {
+      kbPad.classList.add('is-flat');
+      const list = getFilteredCandidates();
+      const cellsHtml = list.slice(0, 60).map((c, i) => {
+        const len = [...c.text].length;
+        return `<button type="button" class="exp-cell${len >= 3 ? ' span2' : ''}${i === 0 ? ' first' : ''}" data-act="cand" data-val="${i}">${escHtml(toDisplayText(c.text))}</button>`;
+      }).join('');
+      const sylsHtml = (state.layout === 't9' && state.syllables.length)
+        ? state.syllables.slice(0, 8).map(s => `<button type="button" class="exp-syl-btn${state.lockedSyl===s.syllable?' active':''}" data-act="syl" data-val="${escHtml(s.syllable)}">${escHtml(s.syllable)}</button>`).join('')
+        : `<span style="font-size:12px;color:var(--key-sub);padding:0 8px;">${escHtml(state.displayPinyin || '')}</span>`;
+      kbBody.innerHTML = `<div class="exp-wrap">
+        <div class="exp-main">
+          <div class="exp-grid">${cellsHtml}</div>
+          <div class="exp-side">
+            <button type="button" class="exp-side-btn" data-act="more" title="收起">${ICON_UP}</button>
+            <button type="button" class="exp-side-btn" data-act="backspace" title="退格">${ICON_DEL}</button>
+            <button type="button" class="exp-side-btn" data-act="exp-page" data-val="up" title="上翻">↑</button>
+            <button type="button" class="exp-side-btn" data-act="exp-page" data-val="down" title="下翻">↓</button>
+          </div>
+        </div>
+        <div class="exp-foot">
+          <button type="button" class="exp-tag" data-act="clear-or-dot">重输</button>
+          <div class="exp-syls">${sylsHtml}</div>
+          <button type="button" class="exp-tag${state.expFilter==='char'?' active':''}" data-act="exp-filter">${state.expFilter==='char'?'单字':'词/字'}</button>
+        </div>
+      </div>`;
+      return;
+    }
+
+    if (state.layout === 'sym') {
+      kbPad.classList.add('is-flat');
+      const list = SYM_CATS[state.symTab] || SYM_CATS.cn;
+      kbBody.innerHTML = `<div class="sym-wrap">
+        <div class="sym-grid">${list.map(s => `<button type="button" class="sym-cell" data-act="insert" data-val="${escHtml(s)}">${escHtml(s)}</button>`).join('')}</div>
+        <div class="sym-foot">
+          <button type="button" class="sym-ret" data-act="sym-return">返回</button>
+          <div class="sym-tabs">
+            <button type="button" class="sym-fbtn${state.symTab==='cn'?' active':''}" data-act="sym-tab" data-val="cn">中文</button>
+            <button type="button" class="sym-fbtn${state.symTab==='en'?' active':''}" data-act="sym-tab" data-val="en">英文</button>
+            <button type="button" class="sym-fbtn${state.symTab==='math'?' active':''}" data-act="sym-tab" data-val="math">数学</button>
+            <button type="button" class="sym-fbtn${state.symTab==='arrow'?' active':''}" data-act="sym-tab" data-val="arrow">箭头</button>
+            <button type="button" class="sym-fbtn${state.symTab==='num'?' active':''}" data-act="sym-tab" data-val="num">序号</button>
+            <button type="button" class="sym-fbtn${state.symTab==='spec'?' active':''}" data-act="sym-tab" data-val="spec">特殊</button>
+          </div>
+        </div>
+      </div>`;
+      return;
+    }
+
+    kbPad.classList.remove('is-flat');
+
+    if (state.layout === 't9') {
+      const trackHtml = (state.digits && state.syllables.length)
+        ? state.syllables.slice(0, 8).map(s => `<button type="button" class="track-btn${state.lockedSyl===s.syllable?' active':''}" data-act="syl" data-val="${escHtml(s.syllable)}">${escHtml(s.syllable)}</button>`).join('')
+        : state.quickPuncts.map(p => `<button type="button" class="track-btn" data-act="insert" data-val="${escHtml(p)}">${escHtml(p)}</button>`).join('')
+          + `<button type="button" class="track-btn custom-btn" data-act="open-punct-edit" title="自定义符号">${ICON_CUSTOM}</button>`;
+      const keysHtml = T9_KEYS.map(k => {
+        const main = k.d === '1' ? (state.digits ? '分词' : k.main) : k.main;
+        return `<button type="button" class="k t9-key" data-act="t9" data-val="${k.d}"><span class="num">${k.num}</span><span class="main">${main}</span></button>`;
+      }).join('');
+      kbBody.innerHTML = `<div class="t9-wrap">
+        <div class="t9-track">${trackHtml}</div>
+        <div class="t9-grid">${keysHtml}</div>
+        <div class="t9-side">
+          <button type="button" class="k alt bs-k" data-act="backspace">${ICON_DEL}</button>
+          <button type="button" class="k alt" data-act="clear-or-dot">重输</button>
+          <button type="button" class="k alt zero-k" data-act="insert" data-val="0"><span class="main">0</span></button>
+        </div>
+      </div>`;
+      return;
+    }
+
+    if (state.layout === 'qwerty') {
+      const upper = state.lang === 'en' && state.shiftMode > 0;
+      kbBody.innerHTML = `<div class="q-wrap">${QWERTY.map((keys, ri) => {
+        let h = '';
+        if (ri === 1) h += '<div class="q-spacer"></div>';
+        if (ri === 2) h += `<button type="button" class="k alt${state.shiftMode>0?' on':''}" data-act="shift">${state.lang==='zh'?'分词':(state.shiftMode===2?'CAPS':'⇧')}</button>`;
+        h += keys.map(ch => `<button type="button" class="k" data-act="qkey" data-val="${ch}">${KEY_HINTS[ch]?`<span class="q-hint">${KEY_HINTS[ch]}</span>`:''}${upper?ch.toUpperCase():ch}</button>`).join('');
+        if (ri === 1) h += '<div class="q-spacer"></div>';
+        if (ri === 2) h += `<button type="button" class="k alt bs-k" data-act="backspace">${ICON_DEL}</button>`;
+        return `<div class="q-row r${ri+1}">${h}</div>`;
+      }).join('')}</div>`;
+      return;
+    }
+
+    if (state.layout === 'num') {
+      kbBody.innerHTML = `<div class="num-wrap">
+        <div class="num-col-4">${['/','*','+','-'].map(s => `<button type="button" class="k alt" data-act="insert" data-val="${s}">${s}</button>`).join('')}</div>
+        <div class="num-grid">${['1','2','3','4','5','6','7','8','9'].map(n => `<button type="button" class="k" data-act="insert" data-val="${n}">${n}</button>`).join('')}</div>
+        <div class="num-col">
+          <button type="button" class="k alt bs-k" data-act="backspace">${ICON_DEL}</button>
+          <button type="button" class="k alt" data-act="insert" data-val=".">.</button>
+          <button type="button" class="k alt" data-act="insert" data-val="@">@</button>
+        </div>
+      </div>`;
+    }
+  }
+
+  function renderBottom() {
+    if ((state.gridExpanded && hasComposing()) || ['sym','settings','clip','punct-edit','toolbar-edit'].includes(state.layout)) {
+      kbBottom.innerHTML = ''; return;
+    }
+    const langHtml = state.lang === 'zh'
+      ? '<span class="hi">中</span><span class="lo">/英</span>'
+      : '<span class="hi">英</span><span class="lo">/中</span>';
+    const sendCls = 'k send is-idle';
+
+    if (state.layout === 'num') {
+      kbBottom.innerHTML = `<div class="kb-bottom for-num">
+        <button type="button" class="k alt" data-act="toggle-sym">符</button>
+        <button type="button" class="k alt on" data-act="toggle-num">返回</button>
+        <button type="button" class="k" data-act="insert" data-val="0" style="font-size:19px;">0</button>
+        <button type="button" class="k space-k" data-act="insert" data-val=" ">${ICON_SPACE}</button>
+        <button type="button" class="k send is-idle" data-act="enter">${ICON_ENTER}</button>
+      </div>`;
+      return;
+    }
+
+    if (state.layout === 'qwerty') {
+      kbBottom.innerHTML = `<div class="kb-bottom for-26">
+        <button type="button" class="k alt" data-act="toggle-sym">符</button>
+        <button type="button" class="k alt" data-act="toggle-num">123</button>
+        <button type="button" class="k" data-act="insert" data-val="${state.lang==='zh'?'，':','}">${state.lang==='zh'?'，':','}</button>
+        <button type="button" class="k space-k" data-act="space">${ICON_SPACE}</button>
+        <button type="button" class="k" data-act="insert" data-val="${state.lang==='zh'?'。':'.'}">${state.lang==='zh'?'。':'.'}</button>
+        <button type="button" class="k alt lang-k" data-act="lang"><span>${langHtml}</span></button>
+        <button type="button" class="${sendCls}" data-act="enter">${ICON_ENTER}</button>
+      </div>`;
+      return;
+    }
+
+    kbBottom.innerHTML = `<div class="kb-bottom">
+      <button type="button" class="k alt" data-act="toggle-sym">符</button>
+      <button type="button" class="k alt" data-act="toggle-num">123</button>
+      <button type="button" class="k space-k" data-act="space">${ICON_SPACE}</button>
+      <button type="button" class="k alt lang-k" data-act="lang"><span>${langHtml}</span></button>
+      <button type="button" class="${sendCls}" data-act="enter">${ICON_ENTER}</button>
+    </div>`;
+  }
+
+  function render() {
+    shell.classList.toggle('is-26', state.layout === 'qwerty');
+    renderBubble();
+    renderTop();
+    renderBody();
+    renderBottom();
+  }
+
+  let popAnimTimer = null;
+  function showIme() {
+    if (state.visible) return;
+    state.visible = true;
+    shell.classList.remove('is-hidden');
+    shell.classList.remove('just-shown');
+    void shell.offsetWidth;
+    shell.classList.add('just-shown');
+    clearTimeout(popAnimTimer);
+    popAnimTimer = setTimeout(() => shell.classList.remove('just-shown'), 200);
+    document.getElementById('btnToggleIme').textContent = '收起';
+  }
+  function hideIme() {
+    if (HOST_MODE) { hostPost({ type: 'close' }); return; }
+    if (!state.visible) return;
+    state.visible = false;
+    shell.classList.add('is-hidden');
+    shell.classList.remove('just-shown');
+    document.getElementById('btnToggleIme').textContent = '呼出';
+  }
+
+  /* 点输入框自动弹出，点外部空白自动收起（必须在捕获阶段用 composedPath 判断，防止 render 移除按钮后误判为外部点击） */
+  const ctrlBarEl = document.querySelector('.ctrl-bar');
+  input.addEventListener('pointerdown', () => { if (state.autoPopup) showIme(); });
+  input.addEventListener('focus', () => { if (state.autoPopup) showIme(); });
+  window.addEventListener('pointerdown', (e) => {
+    if (!state.autoPopup || !state.visible) return;
+    const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+    if (path.includes(shell) || path.includes(input) || (ctrlBarEl && path.includes(ctrlBarEl))) return;
+    if (e.target && e.target.closest && (e.target.closest('#imeShell') || e.target.closest('#targetInput') || e.target.closest('.ctrl-bar'))) return;
+    hideIme();
+  }, true);
+
+  /* 监听真实复制 / 剪切 / 粘贴事件写入剪贴板（不混入普通打字记录） */
+  function captureSelectedText() {
+    if (document.activeElement === input) {
+      const s = input.selectionStart ?? 0, e = input.selectionEnd ?? 0;
+      if (e > s) return input.value.slice(s, e);
+    }
+    const sel = window.getSelection ? String(window.getSelection()) : '';
+    return sel;
+  }
+  document.addEventListener('copy', () => {
+    const t = captureSelectedText();
+    if (t) { pushClip(t); if (state.layout === 'clip') render(); }
+  });
+  document.addEventListener('cut', () => {
+    const t = captureSelectedText();
+    if (t) { pushClip(t); if (state.layout === 'clip') render(); }
+  });
+  input.addEventListener('paste', (e) => {
+    const t = e.clipboardData ? e.clipboardData.getData('text') : '';
+    if (t) { pushClip(t); if (state.layout === 'clip') render(); }
+  });
+
+  document.querySelectorAll('.ctrl-bar [data-skin]').forEach(btn => {
+    btn.addEventListener('click', () => { applySkin(btn.dataset.skin, true); render(); });
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key === SKIN_KEY && VALID_SKINS.includes(e.newValue) && e.newValue !== state.skin) {
+      applySkin(e.newValue, false);
+      render();
+    }
+  });
+  document.getElementById('btnAutoPopup').addEventListener('click', (e) => {
+    state.autoPopup = !state.autoPopup;
+    e.currentTarget.classList.toggle('active', state.autoPopup);
+    showToast(state.autoPopup ? '点输入框自动弹出：开' : '点输入框自动弹出：关');
+    if (state.layout === 'settings') render();
+  });
+  document.getElementById('btnResetPos').addEventListener('click', () => {
+    shell.classList.remove('is-dragged'); shell.style.left = ''; shell.style.top = ''; shell.style.transformOrigin = '';
+    state.scale = 1; applyScale(); saveScale();
+  });
+  document.getElementById('btnToggleIme').addEventListener('click', () => {
+    if (state.visible) hideIme(); else showIme();
+  });
+  document.getElementById('btnClear').addEventListener('click', () => {
+    input.value = ''; clearComposing(); state.predictions = []; updateMeta(); input.focus();
+  });
+
+  if (HOST_MODE) { state.visible = true; state.autoPopup = false; }
+  shell.classList.toggle('is-hidden', !state.visible);
+  document.getElementById('btnToggleIme').textContent = state.visible ? '收起' : '呼出';
+
+  const demo = urlParams.get('demo');
+  if (demo) { state.digits = demo; refreshQuery(); }
+  if (urlParams.get('expand') === '1' && demo) { state.gridExpanded = true; }
+  render(); updateMeta();
+  if (HOST_MODE && typeof ResizeObserver === 'function') {
+    let rzRaf = 0, lastW = 0, lastH = 0;
+    window.__maxtoolTouchSyncLastSize = (w, h) => { lastW = w; lastH = h; };
+    const reportSize = () => {
+      rzRaf = 0;
+      if (resizeState || pinchState) return;
+      shell.classList.remove('is-dragged');
+      shell.style.left = '';
+      shell.style.top = '';
+      const r = shell.getBoundingClientRect();
+      const w = Math.ceil(r.width), h = Math.ceil(r.height);
+      if (w > 200 && h > 140 && (w !== lastW || h !== lastH)) {
+        lastW = w; lastH = h;
+        hostPost({ type: 'resize', width: w, height: h });
+      }
+    };
+    window.__maxtoolTouchReportSize = () => { if (!rzRaf) rzRaf = requestAnimationFrame(reportSize); };
+    const ro = new ResizeObserver(() => { if (!rzRaf) rzRaf = requestAnimationFrame(reportSize); });
+    ro.observe(shell);
+    ro.observe(ime);
+    setTimeout(reportSize, 40);
+  }
+
+  if (location.search.includes('autotest=1')) {
+    const fire = (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) throw new Error('missing ' + sel);
+      el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 1 }));
+      window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 1 }));
+      if (sel !== '[data-act="hide"]' && (!state.visible || shell.classList.contains('is-hidden'))) {
+        throw new Error('vanished after clicking ' + sel);
+      }
+    };
+    const resEl = document.getElementById('autotestResult');
+    try {
+      input.value = '';
+      // 0) 验证点输入框自动弹出、点空白处自动收起、再点自动弹出
+      if (state.visible || !shell.classList.contains('is-hidden')) throw new Error('should start hidden');
+      input.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+      if (!state.visible || shell.classList.contains('is-hidden')) throw new Error('did not auto-popup on input tap');
+      document.querySelector('.stage').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+      if (state.visible || !shell.classList.contains('is-hidden')) throw new Error('did not auto-hide on outside tap');
+      input.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+      if (!state.visible) throw new Error('did not re-popup');
+      if (S_CHARS.length !== T_CHARS.length) throw new Error('S_CHARS/T_CHARS mismatch');
+      // 1) 检查顶栏默认 5 工具与 32×32 尺寸对齐 + 无拖拽条
+      if (document.querySelector('.grab-zone')) throw new Error('grab-zone should be removed');
+      ['toggle-trad','open-clip','tb-cut','tb-copy','tb-paste'].forEach(a => {
+        if (!document.querySelector(`[data-act="${a}"]`)) throw new Error('missing tb ' + a);
+      });
+      const tbRects = Array.from(document.querySelectorAll('.kb-toolbar .tb-btn')).map(b => b.getBoundingClientRect());
+      if (tbRects.some(r => Math.abs(r.width - 32) > 1 || Math.abs(r.height - 32) > 1)) throw new Error('tb button size mismatch');
+      // 1b) 设置面板开/关 + 自定义顶栏开关与恢复默认
+      fire('[data-act="toggle-settings"]');
+      if (state.layout !== 'settings') throw new Error('settings did not open');
+      if (document.querySelector('[data-act="toggle-wide"]')) throw new Error('wide toggle should be removed');
+      fire('[data-act="open-toolbar-edit"]');
+      if (state.layout !== 'toolbar-edit') throw new Error('toolbar-edit did not open');
+      fire('[data-act="tb-toggle"][data-val="selall"]');
+      if (!document.querySelector('[data-act="tb-selall"]')) throw new Error('selall did not appear');
+      fire('[data-act="reset-toolbar"]');
+      if (document.querySelector('[data-act="tb-selall"]')) throw new Error('toolbar reset failed');
+      fire('[data-act="open-settings"]');
+      if (state.layout !== 'settings') throw new Error('did not return to settings');
+      fire('[data-act="set-skin"][data-val="ocean"]');
+      fire('[data-act="set-skin"][data-val="starry"]');
+      fire('[data-act="toggle-settings"]');
+      if (state.layout !== 't9') throw new Error('settings did not close');
+      // 2) 9键整句（空格内置上屏首选；底栏不出现「上屏首选」「上屏」文字）+ 展开半句上屏 + 分词
+      '9426749653'.split('').forEach(d => fire(`[data-act="t9"][data-val="${d}"]`));
+      if (kbBottom.textContent.includes('上屏')) throw new Error('bottom should not show 上屏 text');
+      fire('[data-act="space"]');
+      '9426749653'.split('').forEach(d => fire(`[data-act="t9"][data-val="${d}"]`));
+      fire('[data-act="more"]');
+      const xsBtn = Array.from(document.querySelectorAll('.exp-cell')).find(b => b.textContent === '笑死');
+      if (!xsBtn) throw new Error('missing 笑死');
+      xsBtn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+      window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+      fire('[data-act="cand"][data-val="0"]');
+      ['9','4','1','2','6'].forEach(d => fire(`[data-act="t9"][data-val="${d}"]`));
+      fire('[data-act="space"]');
+      // 3) 简繁切换：切繁后打 96894 -> 遊戲，再切回简
+      if (document.querySelector('[data-act="close-pred"]')) fire('[data-act="close-pred"]');
+      fire('[data-act="toggle-trad"]');
+      if (!state.tradMode) throw new Error('tradMode off');
+      '96894'.split('').forEach(d => fire(`[data-act="t9"][data-val="${d}"]`));
+      fire('[data-act="space"]');
+      if (!input.value.includes('遊戲')) throw new Error('trad convert failed: ' + input.value);
+      if (document.querySelector('[data-act="close-pred"]')) fire('[data-act="close-pred"]');
+      fire('[data-act="toggle-trad"]');
+      // 4) 纯剪贴板面板：不收录普通打字，只收录真实复制/剪切/粘贴
+      if (state.clipboard.includes('笑死我了')) throw new Error('typed text leaked into clipboard');
+      input.focus();
+      input.setSelectionRange(0, 4);
+      document.dispatchEvent(new Event('copy', { bubbles: true }));
+      if (state.clipboard[0] !== '笑死我了') throw new Error('copy event not captured');
+      fire('[data-act="open-clip"]');
+      if (state.layout !== 'clip') throw new Error('clip did not open');
+      if (document.querySelector('.sym-foot')) throw new Error('clip should have no footer');
+      if (!document.querySelector('.clip-item')) throw new Error('clip item missing');
+      fire('[data-act="open-clip"]');
+      if (state.layout !== 't9') throw new Error('clip did not close');
+      // 恢复光标到末尾以便后续断言
+      input.setSelectionRange(input.value.length, input.value.length);
+      // 5) 左侧符号自定义面板
+      if (document.querySelectorAll('.t9-track .track-btn').length <= 5) throw new Error('track should have >4 puncts + custom');
+      fire('[data-act="open-punct-edit"]');
+      if (state.layout !== 'punct-edit') throw new Error('punct-edit did not open');
+      fire('[data-act="close-punct-edit"]');
+      if (state.layout !== 't9') throw new Error('punct-edit did not close');
+      // 6) 符号面板 6 分类 + 无短语/历史/锁
+      fire('[data-act="toggle-sym"]');
+      if (document.querySelectorAll('.sym-fbtn').length !== 6) throw new Error('expected 6 sym tabs');
+      if (document.querySelector('[data-act="sym-lock"]')) throw new Error('lock should be removed');
+      fire('[data-act="insert"][data-val="！"]');
+      fire('[data-act="sym-tab"][data-val="spec"]');
+      fire('[data-act="insert"][data-val="★"]');
+      fire('[data-act="sym-return"]');
+      // 7) 123 面板
+      fire('[data-act="toggle-num"]');
+      fire('[data-act="insert"][data-val="8"]');
+      fire('[data-act="toggle-num"]');
+      // 8) 设置里切 26 键打中文 -> 英文 -> 回 9 键
+      fire('[data-act="toggle-settings"]');
+      fire('[data-act="layout"][data-val="qwerty"]');
+      'xiaosiwole'.split('').forEach(k => fire(`[data-act="qkey"][data-val="${k}"]`));
+      fire('[data-act="cand"][data-val="0"]');
+      if (!document.querySelector('.lang-k').textContent.includes('中/英')) throw new Error('zh lang label should be 中/英');
+      fire('[data-act="lang"]');
+      if (!document.querySelector('.lang-k').textContent.includes('英/中')) throw new Error('en lang label should be 英/中');
+      fire('[data-act="shift"]');
+      ['m','a','x'].forEach(k => fire(`[data-act="qkey"][data-val="${k}"]`));
+      fire('[data-act="lang"]');
+      fire('[data-act="toggle-settings"]');
+      fire('[data-act="layout"][data-val="t9"]');
+      fire('[data-act="lang"]');
+      ['h','i'].forEach(k => fire(`[data-act="qkey"][data-val="${k}"]`));
+      fire('[data-act="lang"]');
+      if (!document.querySelector('[data-act="t9"]')) throw new Error('did not restore t9');
+      '64426'.split('').forEach(d => fire(`[data-act="t9"][data-val="${d}"]`));
+      fire('[data-act="enter"]');
+      if (!input.value.endsWith('\n')) throw new Error('enter should send newline directly');
+      // 9) 验证隐形边框拉伸缩放与双指捏合拉伸缩放
+      const seZone = document.querySelector('[data-resize-edge="se"]');
+      const rSe = shell.getBoundingClientRect();
+      seZone.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 2, clientX: rSe.right, clientY: rSe.bottom }));
+      window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 2, clientX: rSe.right + 80, clientY: rSe.bottom + 55 }));
+      window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 2 }));
+      if (!(state.scale > 1.1) || !state.visible) throw new Error('edge resize failed scale=' + state.scale);
+
+      const rPinch = ime.getBoundingClientRect();
+      const cx = rPinch.left + rPinch.width / 2, cy = rPinch.top + rPinch.height / 2;
+      const beforePinch = state.scale;
+      ime.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 10, clientX: cx - 40, clientY: cy }));
+      ime.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 11, clientX: cx + 40, clientY: cy }));
+      window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 10, clientX: cx - 70, clientY: cy }));
+      window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 11, clientX: cx + 70, clientY: cy }));
+      window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 10 }));
+      window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 11 }));
+      if (!(state.scale > beforePinch) || !state.visible) throw new Error('pinch zoom failed');
+      if (document.querySelector('[data-act="close-pred"]')) fire('[data-act="close-pred"]');
+      fire('[data-act="toggle-settings"]');
+      fire('[data-act="reset-pos"]');
+      if (Math.abs(state.scale - 1) > 0.01) throw new Error('reset scale failed');
+      fire('[data-act="toggle-settings"]');
+
+      const expected = '笑死我了笑死我了西安遊戲！★8笑死我了Maxhi你好\n';
+      resEl.textContent = (input.value === expected ? 'PASS' : 'FAIL') + '|' + input.value.replace(/\n/g, '\\n');
+    } catch (err) { resEl.textContent = 'FAIL|' + err.message; }
+  }
+})();
+</script>
+</body>
+</html>

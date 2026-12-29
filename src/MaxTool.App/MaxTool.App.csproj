@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>MaxTool</AssemblyName>
+    <OutputType>WinExe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>MaxTool.App</RootNamespace>
+    <Product>MaxTool</Product>
+    <Company>MaxTool</Company>
+    <Version>0.7.2</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- 手柄输入法（柄输）以源码内置，依赖 Windows.Gaming.Input，最低平台 10.0.22621 -->
+    <TargetFramework>net8.0-windows10.0.22621.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>MaxTool.App.Program</StartupObject>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MaxTool.Core\MaxTool.Core.csproj" />
+    <ProjectReference Include="..\MaxTool.TaskMgr.Core\MaxTool.TaskMgr.Core.csproj" />
+  </ItemGroup>
+
+  <!-- 运行资源：界面文件、PawnIO 资产与内置数据目录。 -->
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\PawnIO\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="data\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="WebUI\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="tools\FrameGenHost\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 防止手工备份文件（*.bak*）被 publish 打进运行目录，污染基线哈希 -->
+    <Content Remove="WebUI\**\*.bak*" />
+    <None Remove="WebUI\**\*.bak*" />
+  </ItemGroup>
+
+</Project>

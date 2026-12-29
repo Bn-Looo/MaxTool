@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Keep existing nullable diagnostics in linked production sources as warnings. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);CS8600;CS8602;CS8604</WarningsNotAsErrors>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Bridge/OverlayReleaseEpoch.cs;../../src/MaxTool.App/MaxTool.App.Bridge/SleepRequestOwnership.cs;../../src/MaxTool.App/MaxTool.App.Native/Round2InputPolicy.cs" LinkBase="Isolation" />
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Native/WindowsOptimize*.cs;../../src/MaxTool.App/MaxTool.App.Native/*Preference*.cs" LinkBase="Native" />
+    <None Include="../../src/MaxTool.App/WebUI/optimize-catalog.json;../../src/MaxTool.App/WebUI/recommended-preset.json"
+          Link="WebUI/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/MaxTool.Core/MaxTool.Core.csproj"/>
+    <Compile Include="../../src/MaxTool.App/MaxTool.App.Services/LocalAiApiService.cs" Link="LocalAiApiService.cs" />
+  </ItemGroup>
+</Project>

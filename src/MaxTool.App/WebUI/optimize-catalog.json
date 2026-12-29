@@ -1,0 +1,2797 @@
+{
+ "meta": {
+  "format": "MaxTool.WindowsPreferences/1",
+  "categories": [
+   {
+    "id": "power",
+    "title": "电源与续航"
+   },
+   {
+    "id": "explorer",
+    "title": "窗口与显示"
+   },
+   {
+    "id": "contextmenu",
+    "title": "菜单与控件"
+   },
+   {
+    "id": "timelang",
+    "title": "键盘与鼠标"
+   },
+   {
+    "id": "notifications",
+    "title": "通知与声音"
+   },
+   {
+    "id": "gaming",
+    "title": "游戏与应用"
+   },
+   {
+    "id": "theme",
+    "title": "个性化"
+   },
+   {
+    "id": "privacy",
+    "title": "隐私与维护"
+   },
+   {
+    "id": "taskbar",
+    "title": "Windows 任务栏"
+   },
+   {
+    "id": "startmenu",
+    "title": "Windows 开始菜单"
+   },
+   {
+    "id": "sound",
+    "title": "系统声音"
+   },
+   {
+    "id": "updates",
+    "title": "Windows 更新"
+   },
+   {
+    "id": "maintenance",
+    "title": "系统维护"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "native.power.active-plan",
+   "name": "正在使用的电源计划",
+   "category": "power",
+   "group": "计划与用电",
+   "description": "只切换本机已有的计划，不创建、不复制。切换可能影响续航和处理器表现。",
+   "control": "dynamic"
+  },
+  {
+   "id": "window.drag-content",
+   "name": "拖动时显示窗口内容",
+   "category": "explorer",
+   "group": "窗口表现",
+   "description": "关闭后，支持此偏好的窗口在拖动时只显示边框。",
+   "control": "toggle"
+  },
+  {
+   "id": "window.transition-min-restore",
+   "name": "最小化与还原动画",
+   "category": "explorer",
+   "group": "窗口表现",
+   "description": "控制窗口收起与恢复的过渡，不改变 MaxTool 的主题。",
+   "control": "toggle"
+  },
+  {
+   "id": "native.ui.client-area-animation",
+   "name": "应用内容动效",
+   "category": "explorer",
+   "group": "窗口表现",
+   "description": "影响遵循系统动效偏好的应用。对闪烁或动态画面敏感时请保持关闭。",
+   "control": "toggle"
+  },
+  {
+   "id": "window.drop-shadow",
+   "name": "兼容窗口阴影",
+   "category": "explorer",
+   "group": "窗口表现",
+   "description": "只影响选择使用系统阴影样式的窗口；部分程序会自行绘制。",
+   "control": "toggle"
+  },
+  {
+   "id": "native.ui.menu-animation",
+   "name": "菜单展开动画",
+   "category": "contextmenu",
+   "group": "菜单响应",
+   "description": "仅改变使用传统系统菜单的应用；不会修改右键菜单内容。",
+   "control": "toggle"
+  },
+  {
+   "id": "menu.open-delay",
+   "name": "子菜单展开等待时间",
+   "category": "contextmenu",
+   "group": "菜单响应",
+   "description": "指针移到子菜单后，等待多久才自动展开。",
+   "control": "select"
+  },
+  {
+   "id": "menu.selection-fade",
+   "name": "选中项淡出",
+   "category": "contextmenu",
+   "group": "菜单响应",
+   "description": "选择菜单命令后，让选中项短暂淡出。",
+   "control": "toggle"
+  },
+  {
+   "id": "window.tooltip-animation",
+   "name": "提示框动效",
+   "category": "contextmenu",
+   "group": "传统控件",
+   "description": "设置系统提示框出现时是否使用动画。",
+   "control": "toggle"
+  },
+  {
+   "id": "window.combo-animation",
+   "name": "下拉框动效",
+   "category": "contextmenu",
+   "group": "传统控件",
+   "description": "设置系统下拉列表展开时的过渡效果。",
+   "control": "toggle"
+  },
+  {
+   "id": "window.list-scroll",
+   "name": "列表平滑滚动",
+   "category": "contextmenu",
+   "group": "传统控件",
+   "description": "只影响支持此偏好的列表控件，不控制网页的滚动方式。",
+   "control": "toggle"
+  },
+  {
+   "id": "wheel.vertical",
+   "name": "垂直滚轮",
+   "category": "timelang",
+   "group": "滚动与指针",
+   "description": "每格滚动指定行数或一页。原有不滚动设置可以还原。",
+   "control": "select"
+  },
+  {
+   "id": "wheel.horizontal",
+   "name": "水平滚轮",
+   "category": "timelang",
+   "group": "滚动与指针",
+   "description": "调整每格横向滚动的字符数，需要鼠标和应用支持。",
+   "control": "select"
+  },
+  {
+   "id": "native.input.mouse-hover-default-ms",
+   "name": "鼠标悬停等待时间",
+   "category": "timelang",
+   "group": "滚动与指针",
+   "description": "设置 Windows 默认鼠标悬停等待时间。系统计时最短约 10 毫秒，应用也可以使用自己的时间。",
+   "control": "select"
+  },
+  {
+   "id": "mouse.pointer-speed",
+   "name": "指针移动速度",
+   "category": "timelang",
+   "group": "滚动与指针",
+   "description": "数值越大指针移动越快。不改变鼠标硬件 DPI。",
+   "control": "select"
+  },
+  {
+   "id": "mouse.ctrl-locate",
+   "name": "按 Ctrl 定位指针",
+   "category": "timelang",
+   "group": "滚动与指针",
+   "description": "按下并松开 Ctrl，在指针周围显示定位圈。",
+   "control": "toggle"
+  },
+  {
+   "id": "mouse.hide-typing",
+   "name": "输入文字时隐藏指针",
+   "category": "timelang",
+   "group": "滚动与指针",
+   "description": "移动鼠标后重新显示指针，具体行为取决于应用。",
+   "control": "toggle"
+  },
+  {
+   "id": "mouse.shadow",
+   "name": "指针阴影",
+   "category": "timelang",
+   "group": "滚动与指针",
+   "description": "调整系统指针下方的阴影，不替换指针素材。",
+   "control": "toggle"
+  },
+  {
+   "id": "keys.repeat-delay",
+   "name": "按键首次重复延迟",
+   "category": "timelang",
+   "group": "键盘",
+   "description": "选择按住多久后开始连续输入；不会改变后续重复速度。",
+   "control": "select"
+  },
+  {
+   "id": "keys.cues",
+   "name": "始终显示菜单键提示",
+   "category": "timelang",
+   "group": "键盘",
+   "description": "在支持的传统菜单中持续显示访问键下划线。",
+   "control": "toggle"
+  },
+  {
+   "id": "alerts.duration",
+   "name": "通知停留时间",
+   "category": "notifications",
+   "group": "阅读节奏",
+   "description": "为支持此设置的系统通知指定阅读时间，不会关闭通知。",
+   "control": "select"
+  },
+  {
+   "id": "native.settings.power-sleep",
+   "name": "屏幕与睡眠",
+   "category": "power",
+   "group": "系统设置",
+   "description": "在 Windows 中分别检查接电与电池下的熄屏、睡眠时间。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.battery-use",
+   "name": "电池使用情况",
+   "category": "power",
+   "group": "系统设置",
+   "description": "在配有电池的设备上查看耗电记录。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.screens",
+   "name": "显示设置",
+   "category": "explorer",
+   "group": "系统设置",
+   "description": "调整屏幕排列和缩放。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.multi",
+   "name": "多任务处理",
+   "category": "explorer",
+   "group": "系统设置",
+   "description": "管理窗口贴靠与桌面切换。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.visuals",
+   "name": "辅助功能与视觉效果",
+   "category": "explorer",
+   "group": "系统设置",
+   "description": "检查 Windows 全局动画和透明效果的可用状态。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.mouse",
+   "name": "鼠标选项",
+   "category": "timelang",
+   "group": "系统设置",
+   "description": "在系统中检查鼠标主键与其他指针选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.keyboard",
+   "name": "辅助键盘",
+   "category": "timelang",
+   "group": "系统设置",
+   "description": "在 Windows 中调整键盘辅助选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.language",
+   "name": "语言和区域",
+   "category": "timelang",
+   "group": "系统设置",
+   "description": "选择 Windows 显示语言和区域格式。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.date-time",
+   "name": "日期与时间",
+   "category": "timelang",
+   "group": "系统设置",
+   "description": "在系统中核对时区和时间同步。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.notifications",
+   "name": "通知管理",
+   "category": "notifications",
+   "group": "系统设置",
+   "description": "按应用管理通知权限与显示规则。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.audio",
+   "name": "声音设备",
+   "category": "sound",
+   "group": "系统设置",
+   "description": "选择常用的播放与录音设备。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.game-mode",
+   "name": "游戏模式",
+   "category": "gaming",
+   "group": "游戏体验",
+   "description": "在系统中查看游戏模式是否开启。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.capture",
+   "name": "游戏录制",
+   "category": "gaming",
+   "group": "游戏体验",
+   "description": "在 Windows 中检查录制和捕获选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.graphics",
+   "name": "图形偏好",
+   "category": "gaming",
+   "group": "游戏体验",
+   "description": "按程序选择图形处理器，需要系统支持。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.startup",
+   "name": "启动应用",
+   "category": "gaming",
+   "group": "应用管理",
+   "description": "检查登录后自动启动的应用。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.storage",
+   "name": "存储空间",
+   "category": "maintenance",
+   "group": "应用管理",
+   "description": "查看存储占用，不会自动清理文件。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.theme",
+   "name": "Windows 主题",
+   "category": "theme",
+   "group": "桌面外观",
+   "description": "选择系统主题，不影响 MaxTool 的配色方案。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.colors",
+   "name": "系统配色",
+   "category": "theme",
+   "group": "桌面外观",
+   "description": "选择界面模式和强调色。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.taskbar",
+   "name": "任务栏",
+   "category": "taskbar",
+   "group": "桌面外观",
+   "description": "进入系统设置管理任务栏图标和显示方式。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.start",
+   "name": "开始菜单",
+   "category": "startmenu",
+   "group": "桌面外观",
+   "description": "选择开始菜单的布局和显示内容。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.privacy",
+   "name": "隐私选项",
+   "category": "privacy",
+   "group": "隐私管理",
+   "description": "进入 Windows 隐私设置检查应用权限。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.diagnostics",
+   "name": "诊断与反馈",
+   "category": "privacy",
+   "group": "隐私管理",
+   "description": "在 Windows 中查看诊断数据设置。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.update",
+   "name": "Windows 更新",
+   "category": "updates",
+   "group": "维护",
+   "description": "仅打开更新页，不触发更新操作。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.history",
+   "name": "更新历史",
+   "category": "updates",
+   "group": "维护",
+   "description": "查看 Windows 过去安装的更新记录。",
+   "control": "link"
+  },
+  {
+   "id": "window.font-smoothing",
+   "name": "字体边缘平滑",
+   "category": "explorer",
+   "group": "窗口表现",
+   "description": "修改支持此设置的 Windows 文字平滑方式，不更换字体。",
+   "control": "toggle"
+  },
+  {
+   "id": "menu.fade-style",
+   "name": "菜单使用淡入效果",
+   "category": "contextmenu",
+   "group": "菜单表现",
+   "description": "菜单动画已启用时，在淡入和滑入之间选择。",
+   "control": "toggle"
+  },
+  {
+   "id": "window.tooltip-fade-style",
+   "name": "提示框使用淡入效果",
+   "category": "contextmenu",
+   "group": "菜单表现",
+   "description": "提示框动画已启用时，在淡入和滑入之间选择。",
+   "control": "toggle"
+  },
+  {
+   "id": "window.snap",
+   "name": "拖动窗口时贴靠",
+   "category": "explorer",
+   "group": "窗口表现",
+   "description": "管理 Windows 基本的窗口贴靠；不批量更改子选项或布局设置。",
+   "control": "toggle"
+  },
+  {
+   "id": "keys.repeat-speed",
+   "name": "按住按键的重复速度",
+   "category": "timelang",
+   "group": "键盘输入",
+   "description": "改变按住键时的重复速度，实际速率取决于键盘与 Windows。",
+   "control": "select"
+  },
+  {
+   "id": "mouse.acceleration",
+   "name": "指针随移动速度加速",
+   "category": "timelang",
+   "group": "鼠标指针",
+   "description": "配置系统鼠标加速级别，不改指针速度或加速阈值。",
+   "control": "select"
+  },
+  {
+   "id": "taskbar.auto-hide",
+   "name": "自动隐藏 Windows 任务栏",
+   "category": "taskbar",
+   "group": "系统导航",
+   "description": "仅更改系统主任务栏的自动隐藏位，不更改始终置顶状态。",
+   "control": "toggle"
+  },
+  {
+   "id": "locale.week-start",
+   "name": "日历一周从哪天开始",
+   "category": "timelang",
+   "group": "国际格式",
+   "description": "设置当前账户的地区格式，影响遵循系统格式的日历和应用。",
+   "control": "select"
+  },
+  {
+   "id": "locale.measurement",
+   "name": "地区度量单位",
+   "category": "timelang",
+   "group": "国际格式",
+   "description": "切换当前账户的公制或美制度量，程序可自行决定是否采纳。",
+   "control": "toggle"
+  },
+  {
+   "id": "locale.short-date",
+   "name": "短日期显示格式",
+   "category": "timelang",
+   "group": "国际格式",
+   "description": "可在常用日期格式间切换。不更改系统时间、系统地区或已保存文件。",
+   "control": "select"
+  },
+  {
+   "id": "locale.decimal-separator",
+   "name": "普通数字的小数分隔符",
+   "category": "timelang",
+   "group": "国际格式",
+   "description": "可能影响表格和其他软件识别数字；将隐藏与当前千位符冲突的选项。",
+   "control": "select"
+  },
+  {
+   "id": "locale.list-separator",
+   "name": "文本列表的分隔符",
+   "category": "timelang",
+   "group": "国际格式",
+   "description": "影响遵循系统区域格式的列表和表格导入导出习惯；不编辑文件内容。",
+   "control": "toggle"
+  },
+  {
+   "id": "locale.currency-separator",
+   "name": "金额的小数分隔符",
+   "category": "timelang",
+   "group": "国际格式",
+   "description": "只更改货币小数的显示格式；不更改币种。",
+   "control": "select"
+  },
+  {
+   "id": "power.display-idle.plugged",
+   "name": "闲置后关闭屏幕（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "控制当前电源计划中的闲置息屏时间，与锁屏后的单独计时不同。",
+   "control": "select"
+  },
+  {
+   "id": "power.sleep-idle.plugged",
+   "name": "闲置后进入睡眠（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "控制当前电源计划的闲置睡眠计时。实际睡眠仍受设备状态及 Windows 策略影响。",
+   "control": "select"
+  },
+  {
+   "id": "power.disk-idle.plugged",
+   "name": "硬盘闲置停止计时（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "只设置 Windows 对支持此计时的磁盘的闲置时间，不改写 SSD 或固件功能。",
+   "control": "select"
+  },
+  {
+   "id": "power.hibernate-idle.plugged",
+   "name": "睡眠后转入休眠（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "控制从睡眠转入休眠的等待时间。设备未启用休眠时可能不生效。",
+   "control": "select"
+  },
+  {
+   "id": "power.hybrid-sleep.plugged",
+   "name": "允许混合睡眠（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "仅修改 Windows 电源计划选项，设备和睡眠模式决定是否使用。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.wake-timers.plugged",
+   "name": "计划任务唤醒（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "管理本计划的 Windows 唤醒定时器策略，不创建或删除计划任务。",
+   "control": "select"
+  },
+  {
+   "id": "power.display-idle.battery",
+   "name": "闲置后关闭屏幕（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "控制当前电源计划中的闲置息屏时间，与锁屏后的单独计时不同。",
+   "control": "select"
+  },
+  {
+   "id": "power.sleep-idle.battery",
+   "name": "闲置后进入睡眠（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "控制当前电源计划的闲置睡眠计时。实际睡眠仍受设备状态及 Windows 策略影响。",
+   "control": "select"
+  },
+  {
+   "id": "power.disk-idle.battery",
+   "name": "硬盘闲置停止计时（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "只设置 Windows 对支持此计时的磁盘的闲置时间，不改写 SSD 或固件功能。",
+   "control": "select"
+  },
+  {
+   "id": "power.hibernate-idle.battery",
+   "name": "睡眠后转入休眠（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "控制从睡眠转入休眠的等待时间。设备未启用休眠时可能不生效。",
+   "control": "select"
+  },
+  {
+   "id": "power.hybrid-sleep.battery",
+   "name": "允许混合睡眠（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "仅修改 Windows 电源计划选项，设备和睡眠模式决定是否使用。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.wake-timers.battery",
+   "name": "计划任务唤醒（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "管理本计划的 Windows 唤醒定时器策略，不创建或删除计划任务。",
+   "control": "select"
+  },
+  {
+   "id": "native.settings.advanced-power",
+   "name": "控制面板电源选项",
+   "category": "power",
+   "group": "系统电源",
+   "description": "查看高级电源选项。芯片驱动、设备和 Windows 版本决定哪些项目可设置。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.power-buttons",
+   "name": "电源按钮和合盖设置",
+   "category": "power",
+   "group": "系统电源",
+   "description": "在 Windows 核对电源按钮、睡眠按钮及合盖行为；MaxTool 不通过入口改写。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.battery-saver",
+   "name": "节能模式设置",
+   "category": "power",
+   "group": "系统电源",
+   "description": "打开系统节能选项；是否显示取决于设备、电池和 Windows 版本。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.folder-options",
+   "name": "文件夹选项",
+   "category": "explorer",
+   "group": "文件资源管理器",
+   "description": "在原生界面调整受支持的文件扩展名、隐藏项、导航与浏览方式。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.desktop-background",
+   "name": "Windows 桌面背景",
+   "category": "theme",
+   "group": "桌面外观",
+   "description": "管理壁纸、纯色及幻灯片。这不是 MaxTool 的应用外观设置。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.lock-screen",
+   "name": "Windows 锁屏外观",
+   "category": "theme",
+   "group": "桌面外观",
+   "description": "查看可用的背景和锁屏体验选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.lighting",
+   "name": "动态光效",
+   "category": "theme",
+   "group": "桌面外观",
+   "description": "查看兼容设备的灯光选项。页面需要 Windows 11 及支持的设备。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.game-bar",
+   "name": "Game Bar 设置",
+   "category": "gaming",
+   "group": "游戏体验",
+   "description": "查看游戏栏及适用的控制器打开方式。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.graphics-defaults",
+   "name": "默认图形设置",
+   "category": "gaming",
+   "group": "游戏体验",
+   "description": "检查 Windows 在本设备支持的默认图形选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.installed-apps",
+   "name": "已安装的应用",
+   "category": "gaming",
+   "group": "应用管理",
+   "description": "选择应用查看其后台权限、修复或其他选项。Windows 决定每个应用支持的操作。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.default-apps",
+   "name": "默认应用",
+   "category": "gaming",
+   "group": "应用管理",
+   "description": "在 Windows 选择支持的文件类型和协议关联。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.storage-sense",
+   "name": "存储感知设置",
+   "category": "maintenance",
+   "group": "存储管理",
+   "description": "查看自动清理的时间和范围；不会在这里立即清理任何文件。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.storage-recommendations",
+   "name": "存储清理建议",
+   "category": "maintenance",
+   "group": "存储管理",
+   "description": "先在系统中审阅建议，MaxTool 不移除其中的文件。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.indexing",
+   "name": "索引选项",
+   "category": "explorer",
+   "group": "查找与索引",
+   "description": "打开 Windows 索引控制面板，不禁用 Windows Search 服务。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.search-permissions",
+   "name": "搜索权限与历史",
+   "category": "privacy",
+   "group": "搜索偏好",
+   "description": "管理 Windows 提供的云搜索、查询历史和搜索重点选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.clipboard",
+   "name": "剪贴板设置",
+   "category": "explorer",
+   "group": "系统交互",
+   "description": "打开系统剪贴板选项，不读取或清除剪贴板内容。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.printers",
+   "name": "打印机和扫描仪",
+   "category": "explorer",
+   "group": "连接设备",
+   "description": "查看设备及默认打印机管理选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.autoplay",
+   "name": "自动播放",
+   "category": "explorer",
+   "group": "连接设备",
+   "description": "检查媒体接入后的默认处理方式。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.nearby-sharing",
+   "name": "跨设备共享（Windows 10）",
+   "category": "explorer",
+   "group": "连接设备",
+   "description": "打开 Windows 10 的共享体验。Windows 11 请在系统设置的「系统」中选择「就近共享」。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.usb-notifications",
+   "name": "USB 提醒",
+   "category": "notifications",
+   "group": "提醒与设备",
+   "description": "检查 Windows 提供的 USB 连接问题通知。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.narrator",
+   "name": "讲述人设置",
+   "category": "timelang",
+   "group": "辅助功能",
+   "description": "查看讲述人的快捷键、声音及启动方式。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.access-mouse",
+   "name": "鼠标键设置",
+   "category": "timelang",
+   "group": "辅助功能",
+   "description": "查看数字小键盘控制鼠标的辅助选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.contrast",
+   "name": "对比度主题",
+   "category": "theme",
+   "group": "桌面外观",
+   "description": "查看当前 Windows 支持的高对比度选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.access-audio",
+   "name": "听觉辅助设置",
+   "category": "sound",
+   "group": "声音与提示",
+   "description": "检查声音提示的视觉替代选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.classic-sound",
+   "name": "声音控制面板",
+   "category": "sound",
+   "group": "声音与提示",
+   "description": "查看系统声音和通信活动时的音量调整方式。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.typing",
+   "name": "文本输入设置",
+   "category": "timelang",
+   "group": "输入选项",
+   "description": "查看 Windows 的输入建议及辅助输入偏好。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.region",
+   "name": "地区和区域格式",
+   "category": "timelang",
+   "group": "国际格式",
+   "description": "在 Windows 查看当前国家或地区以及区域格式。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.regional-admin",
+   "name": "地区管理选项",
+   "category": "timelang",
+   "group": "国际格式",
+   "description": "查看适用于旧式程序的系统区域设置。MaxTool 不修改系统区域。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.delivery",
+   "name": "传递优化",
+   "category": "updates",
+   "group": "更新设置",
+   "description": "通过 Windows 查看更新下载来源设置。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.update-advanced",
+   "name": "Windows 更新的高级选项",
+   "category": "updates",
+   "group": "更新设置",
+   "description": "管理 Windows 提供的更新、通知和其他产品更新选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.update-optional",
+   "name": "可选更新",
+   "category": "updates",
+   "group": "更新设置",
+   "description": "审阅 Windows 列出的可选更新，不禁用更新或驱动。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.update-restart",
+   "name": "Windows 更新重启选项",
+   "category": "updates",
+   "group": "更新设置",
+   "description": "当 Windows 有待完成更新时查看可用时间选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.windows-security",
+   "name": "Windows 安全中心",
+   "category": "maintenance",
+   "group": "系统保护",
+   "description": "打开系统保护入口。MaxTool 不更改安全设置、保护策略或通知。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.device-encryption",
+   "name": "设备加密设置",
+   "category": "maintenance",
+   "group": "系统保护",
+   "description": "检查设备加密功能和状态；不启用或禁用加密。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.recovery",
+   "name": "Windows 恢复选项",
+   "category": "maintenance",
+   "group": "故障排查",
+   "description": "只打开恢复页面，不执行重置或修复。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.restore-control",
+   "name": "控制面板恢复工具",
+   "category": "maintenance",
+   "group": "故障排查",
+   "description": "从 Windows 查找系统还原与保护选项；不创建、清理或恢复还原点。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.troubleshoot",
+   "name": "Windows 疑难解答",
+   "category": "maintenance",
+   "group": "故障排查",
+   "description": "先在 Windows 选择适用的排查项目；不会从此处自动运行脚本。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.network",
+   "name": "网络和 Internet",
+   "category": "maintenance",
+   "group": "连接设置",
+   "description": "查看活动连接与网络属性。修改 DNS 或计量连接仍由你在系统中操作。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.network-advanced",
+   "name": "高级网络设置",
+   "category": "maintenance",
+   "group": "连接设置",
+   "description": "查看网络适配器，不从 MaxTool 设置 DNS 或协议。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.mobile-hotspot",
+   "name": "移动热点设置",
+   "category": "maintenance",
+   "group": "连接设置",
+   "description": "查看设备可用的热点选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.remote-desktop",
+   "name": "远程桌面设置",
+   "category": "maintenance",
+   "group": "连接设置",
+   "description": "查看设备是否受支持；MaxTool 不启用服务或更改防火墙。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.account-signin",
+   "name": "Windows 登录选项",
+   "category": "privacy",
+   "group": "账户选项",
+   "description": "打开 Windows 支持的登录方法和要求；不改自动登录或凭据。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.privacy-general",
+   "name": "常规隐私",
+   "category": "privacy",
+   "group": "权限管理",
+   "description": "在 Windows 查看广告、应用启动跟踪与个性化相关的可用选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.app-location",
+   "name": "位置权限",
+   "category": "privacy",
+   "group": "权限管理",
+   "description": "检查系统及应用的位置访问选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.app-camera",
+   "name": "摄像头权限",
+   "category": "privacy",
+   "group": "权限管理",
+   "description": "检查摄像头权限，不读取摄像头。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.app-microphone",
+   "name": "麦克风权限",
+   "category": "privacy",
+   "group": "权限管理",
+   "description": "检查麦克风权限，不录音。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.app-account",
+   "name": "账户资料访问",
+   "category": "privacy",
+   "group": "权限管理",
+   "description": "查看 Windows 提供的应用账户资料访问选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.app-diagnostics",
+   "name": "应用诊断权限",
+   "category": "privacy",
+   "group": "权限管理",
+   "description": "查看哪些应用可访问信息，不变更 Windows 诊断策略。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.online-speech",
+   "name": "在线语音隐私",
+   "category": "privacy",
+   "group": "权限管理",
+   "description": "通过系统管理在线语音识别。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.ink-personalization",
+   "name": "墨迹书写和键入个性化",
+   "category": "privacy",
+   "group": "权限管理",
+   "description": "查看系统提供的个性化和词典选项。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.voice-activation",
+   "name": "语音激活权限",
+   "category": "privacy",
+   "group": "权限管理",
+   "description": "查看应用的语音激活权限。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.activity-history",
+   "name": "活动历史记录",
+   "category": "privacy",
+   "group": "权限管理",
+   "description": "查看当前 Windows 版本提供的活动历史选项；不清除历史。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.video-playback",
+   "name": "视频播放设置",
+   "category": "sound",
+   "group": "媒体播放",
+   "description": "查看 Windows 提供的视频播放和电池选项，不更改游戏画面。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.start-folders",
+   "name": "开始菜单中的文件夹",
+   "category": "startmenu",
+   "group": "系统导航",
+   "description": "通过 Windows 选择系统提供的开始菜单文件夹。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.windows-insider",
+   "name": "Windows 预览体验设置",
+   "category": "updates",
+   "group": "更新设置",
+   "description": "只打开系统页面，不加入、退出或修改预览计划。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.copilot-key",
+   "name": "Copilot 键选项",
+   "category": "timelang",
+   "group": "输入选项",
+   "description": "仅在具有该功能的新版 Windows 里打开对应的按键页面。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.developer-options",
+   "name": "开发人员设置",
+   "category": "maintenance",
+   "group": "系统维护",
+   "description": "只打开 Windows 开发者选项，不变更安全要求。",
+   "control": "link"
+  },
+  {
+   "id": "native.settings.offline-maps",
+   "name": "脱机地图设置",
+   "category": "maintenance",
+   "group": "系统维护",
+   "description": "查看当前 Windows 版本仍支持的地图选项。",
+   "control": "link"
+  },
+  {
+   "id": "desktop.wallpaper-fit",
+   "name": "Windows 壁纸的显示方式",
+   "category": "theme",
+   "group": "桌面外观",
+   "description": "对系统桌面使用填充、适应等显示模式，不选择或读取壁纸文件。",
+   "control": "select"
+  },
+  {
+   "id": "desktop.slideshow-interval",
+   "name": "Windows 壁纸轮换间隔",
+   "category": "theme",
+   "group": "桌面外观",
+   "description": "已在系统中启用幻灯片时可更改间隔，不读取图片或文件夹。",
+   "control": "select"
+  },
+  {
+   "id": "desktop.slideshow-shuffle",
+   "name": "Windows 壁纸随机轮换",
+   "category": "theme",
+   "group": "桌面外观",
+   "description": "已在系统中启用幻灯片时可切换随机顺序，不替换任何图片。",
+   "control": "toggle"
+  },
+  {
+   "id": "keys.sticky-shortcut",
+   "name": "粘滞键的触发快捷键",
+   "category": "timelang",
+   "group": "辅助功能",
+   "description": "管理连续按 Shift 触发粘滞键的快捷方式，辅助功能正在使用时不调整。",
+   "control": "toggle"
+  },
+  {
+   "id": "keys.filter-shortcut",
+   "name": "筛选键的触发快捷键",
+   "category": "timelang",
+   "group": "辅助功能",
+   "description": "管理按住右 Shift 的筛选键快捷方式，不更改按键接受、延迟或重复设置。",
+   "control": "toggle"
+  },
+  {
+   "id": "keys.toggle-shortcut",
+   "name": "切换键的触发快捷键",
+   "category": "timelang",
+   "group": "辅助功能",
+   "description": "管理切换键的快捷触发，不调整声音或当前正在使用的辅助功能。",
+   "control": "toggle"
+  },
+  {
+   "id": "keys.mouse-shortcut",
+   "name": "鼠标键的触发快捷键",
+   "category": "timelang",
+   "group": "辅助功能",
+   "description": "管理鼠标键的快捷触发，不变更数字键盘的运行速度、按键映射或其他设置。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.pcie-link.plugged",
+   "name": "PCIe 链路节能（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "指定当前方案的 PCIe 链路节能级别。不同设备或驱动可能不使用该档位，不改变驱动本身。",
+   "control": "select"
+  },
+  {
+   "id": "power.usb-suspend.plugged",
+   "name": "USB 设备选择性挂起（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "控制受 Windows 电源方案管理的 USB 空闲设备；不改变设备管理器的逐设备选项。通常建议保留挂起。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.desktop-slideshow.plugged",
+   "name": "电源计划中的桌面轮播（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "决定 Windows 在当前供电模式是否暂停桌面壁纸轮播，不设置壁纸文件或轮播目录。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.video-bias.plugged",
+   "name": "视频播放质量与续航倾向（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "指定支持此方案设置的视频播放组件的倾向；不调节游戏画质或刷新率。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.usb3-link.plugged",
+   "name": "USB 3 链路节能模式（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "改变电源计划中的链路节能策略；不改变驱动、端口属性或高级选项的可见性。",
+   "control": "select"
+  },
+  {
+   "id": "power.wifi-power-saving.plugged",
+   "name": "Wi-Fi 网卡节电偏好（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "设置当前 Windows 电源计划的无线网卡节电偏好。节电可能影响连接稳定性或延迟，网卡驱动决定是否采用；本项不会开关网卡或更改网络配置。",
+   "control": "select"
+  },
+  {
+   "id": "power.legacy-energy-saver.plugged",
+   "name": "节能模式策略（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "Windows 11 22H2/23H2 修改当前方案（需可读电池）的旧节能策略；24H2 及以后修改“始终使用节能模式”（整机共享，需要管理员）。实际采用由 Windows 和设备决定。",
+   "control": "select"
+  },
+  {
+   "id": "power.low-battery-warning.plugged",
+   "name": "低电量提示（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "设置 Windows 是否显示普通低电量提醒。关闭可能让你错过提示，但不会关闭临界电量告警、改变阈值或休眠、关机保护；只适用于有状态可读电池的设备。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.perf-rise.plugged",
+   "name": "系统提高处理器性能状态的策略（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "仅针对由 Windows 管理性能状态的设备，现代自主调节平台可能不采用。不是线程调度，也不改功耗限制。",
+   "control": "select"
+  },
+  {
+   "id": "power.perf-fall.plugged",
+   "name": "系统降低处理器性能状态的策略（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "仅针对由 Windows 管理性能状态的设备，现代自主调节平台可能不采用。不是线程调度，也不改功耗限制。",
+   "control": "select"
+  },
+  {
+   "id": "power.pcie-link.battery",
+   "name": "PCIe 链路节能（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "指定当前方案的 PCIe 链路节能级别。不同设备或驱动可能不使用该档位，不改变驱动本身。",
+   "control": "select"
+  },
+  {
+   "id": "power.usb-suspend.battery",
+   "name": "USB 设备选择性挂起（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "控制受 Windows 电源方案管理的 USB 空闲设备；不改变设备管理器的逐设备选项。通常建议保留挂起。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.desktop-slideshow.battery",
+   "name": "电源计划中的桌面轮播（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "决定 Windows 在当前供电模式是否暂停桌面壁纸轮播，不设置壁纸文件或轮播目录。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.video-bias.battery",
+   "name": "视频播放质量与续航倾向（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "指定支持此方案设置的视频播放组件的倾向；不调节游戏画质或刷新率。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.usb3-link.battery",
+   "name": "USB 3 链路节能模式（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "改变电源计划中的链路节能策略；不改变驱动、端口属性或高级选项的可见性。",
+   "control": "select"
+  },
+  {
+   "id": "power.wifi-power-saving.battery",
+   "name": "Wi-Fi 网卡节电偏好（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "设置当前 Windows 电源计划的无线网卡节电偏好。节电可能影响连接稳定性或延迟，网卡驱动决定是否采用；本项不会开关网卡或更改网络配置。",
+   "control": "select"
+  },
+  {
+   "id": "power.legacy-energy-saver.battery",
+   "name": "节能模式策略（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "Windows 11 22H2/23H2 修改当前方案（需可读电池）的旧节能策略；24H2 及以后修改“始终使用节能模式”（整机共享，需要管理员）。实际采用由 Windows 决定。",
+   "control": "select"
+  },
+  {
+   "id": "power.low-battery-warning.battery",
+   "name": "低电量提示（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "设置 Windows 是否显示普通低电量提醒。关闭可能让你错过提示，但不会关闭临界电量告警、改变阈值或休眠、关机保护；只适用于有状态可读电池的设备。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.perf-rise.battery",
+   "name": "系统提高处理器性能状态的策略（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "仅针对由 Windows 管理性能状态的设备，现代自主调节平台可能不采用。不是线程调度，也不改功耗限制。",
+   "control": "select"
+  },
+  {
+   "id": "power.perf-fall.battery",
+   "name": "系统降低处理器性能状态的策略（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "仅针对由 Windows 管理性能状态的设备，现代自主调节平台可能不采用。不是线程调度，也不改功耗限制。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.folder-tip-details",
+   "name": "在文件夹提示中显示大小",
+   "category": "explorer",
+   "group": "文件资源管理器",
+   "description": "控制文件夹悬停提示中的大小信息；可恢复 Windows 默认，不更改任何文件。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.file-icon-on-thumbnail",
+   "name": "在缩略图上显示文件类型图标",
+   "category": "explorer",
+   "group": "文件资源管理器",
+   "description": "控制缩略图上的小型类型图标。本项不会打开或关闭缩略图。",
+   "control": "toggle"
+  },
+  {
+   "id": "explorer.folder-thumbnails",
+   "name": "资源管理器显示缩略图",
+   "category": "explorer",
+   "group": "文件资源管理器",
+   "description": "开启后使用适用的缩略图，关闭后只显示图标。保留 Windows 的组织策略和网络限制。",
+   "control": "toggle"
+  },
+  {
+   "id": "explorer.show-file-ext",
+   "name": "显示已知文件类型的扩展名",
+   "category": "explorer",
+   "group": "文件资源管理器",
+   "description": "例如让资源管理器显示文件名末尾的 .txt 或 .jpg。不会更改文件关联。",
+   "control": "toggle"
+  },
+  {
+   "id": "explorer.show-hidden-items",
+   "name": "显示隐藏的文件和文件夹",
+   "category": "explorer",
+   "group": "文件资源管理器",
+   "description": "在资源管理器中显示常规隐藏项目。受保护的系统文件仍由另一项单独控制。",
+   "control": "toggle"
+  },
+  {
+   "id": "explorer.show-protected-items",
+   "name": "显示受保护的系统文件",
+   "category": "explorer",
+   "group": "文件资源管理器",
+   "description": "只改变资源管理器的显示，不解除访问权限或保护。普通使用建议维持 Windows 现有设置。",
+   "control": "toggle"
+  },
+  {
+   "id": "explorer.open-folders-separately",
+   "name": "在独立进程打开文件夹窗口",
+   "category": "explorer",
+   "group": "文件资源管理器",
+   "description": "设置 Windows 资源管理器打开后续文件夹窗口时使用独立进程，不强制关闭或重启既有窗口。",
+   "control": "toggle"
+  },
+  {
+   "id": "explorer.file-popups",
+   "name": "显示文件和文件夹的悬停说明",
+   "category": "explorer",
+   "group": "文件资源管理器",
+   "description": "控制鼠标停在文件或文件夹时的说明。不改变提示内是否计算和显示文件夹大小。",
+   "control": "toggle"
+  },
+  {
+   "id": "explorer.show-status-bar",
+   "name": "显示资源管理器状态栏",
+   "category": "explorer",
+   "group": "文件资源管理器",
+   "description": "显示窗口底部的状态栏。布局与实际采用时机取决于 Windows。",
+   "control": "toggle"
+  },
+  {
+   "id": "explorer.select-checkboxes",
+   "name": "用复选框选择文件",
+   "category": "explorer",
+   "group": "文件资源管理器",
+   "description": "在资源管理器中用复选框选取文件和文件夹，不改变双击打开行为。",
+   "control": "toggle"
+  },
+  {
+   "id": "explorer.color-compressed-files",
+   "name": "用颜色区分 NTFS 加密或压缩项目",
+   "category": "explorer",
+   "group": "文件资源管理器",
+   "description": "在资源管理器中用不同颜色显示适用文件。只改显示，不加密或解压文件。",
+   "control": "toggle"
+  },
+  {
+   "id": "machine.cpu.foreground-quantum",
+   "name": "整机前后台处理器时间分配",
+   "category": "gaming",
+   "group": "Windows 整机调度（管理员）",
+   "description": "兼容 0.52 的整机前台应用与后台服务配置，不会调整任何单独游戏。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "machine.mmcss.responsiveness",
+   "name": "多媒体调度为低优先级任务保留的比例",
+   "category": "gaming",
+   "group": "Windows 整机调度（管理员）",
+   "description": "填写交给 Windows MMCSS 的整机配置比例，不代表为进程预留固定核心。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "machine.mmcss.games-priority",
+   "name": "MMCSS Games 配置的任务优先级值",
+   "category": "gaming",
+   "group": "Windows 整机调度（管理员）",
+   "description": "只涉及已加入 MMCSS Games 的线程。类别为 High 时 Windows 按 2 处理此字段。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "machine.mmcss.games-category",
+   "name": "MMCSS Games 配置的调度类别",
+   "category": "gaming",
+   "group": "Windows 整机调度（管理员）",
+   "description": "只涉及已加入 MMCSS Games 的线程。切换类别不自动改写同组优先级值。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "machine.mmcss.games-gpu-legacy",
+   "name": "MMCSS Games 的旧 GPU 优先级配置值",
+   "category": "gaming",
+   "group": "Windows 整机调度（管理员）",
+   "description": "仅保存和还原旧配置。微软文档说明 Windows 不使用此值调度 GPU；不会提升 GPU 优先级或帧率。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.xbox-networking",
+   "name": "Xbox Live 网络服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "只保存服务注册表的启动类型并读回，不启动、停止或重启服务；相关功能是否可用由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.sensor-monitoring",
+   "name": "传感器监视服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "只保存服务注册表的启动类型并读回，不启动、停止或重启服务；相关功能是否可用由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.sensor-data",
+   "name": "传感器数据服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "只保存服务注册表的启动类型并读回，不启动、停止或重启服务；相关功能是否可用由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.ai-fabric",
+   "name": "Windows AI 基础结构服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "只保存服务注册表的启动类型并读回，不启动、停止或重启服务；相关功能是否可用由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.compatibility-appraiser",
+   "name": "Microsoft 兼容性评估程序任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "为 Windows 升级收集程序兼容性遥测。与连接用户体验和遥测服务一起工作。禁用以减少遥测和后台系统活动。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.program-data-updater",
+   "name": "程序数据更新程序任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "使用有关已安装应用程序的信息更新程序兼容性数据库。禁用以减少遥测收集。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.ceip-consolidator",
+   "name": "客户体验改善计划整合器",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "作为客户体验改善计划的一部分，整合和上传使用数据。与连接用户体验和遥测服务一起工作。禁用以提高隐私。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.usb-ceip",
+   "name": "USB CEIP 任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "为客户体验改善计划收集与 USB 设备相关的遥测。禁用以减少遥测。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.disk-diagnostic",
+   "name": "磁盘诊断数据收集器任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "为 Microsoft 收集磁盘诊断信息和 S.M.A.R.T. 数据。禁用以减少后台磁盘活动和遥测。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.feedback-dmclient",
+   "name": "反馈 DmClient 任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "为 Microsoft 收集反馈和诊断数据。禁用以提高隐私和减少遥测。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.feedback-dmclient-download",
+   "name": "反馈 DmClient 方案下载任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "从 Microsoft 下载反馈方案和配置数据。禁用以减少遥测和网络活动。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.error-reporting-queue",
+   "name": "Windows 错误报告队列任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "排队崩溃报告和错误数据以发送到 Microsoft。与 Windows 错误报告服务一起工作。禁用两者以防止崩溃数据收集。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.sqm",
+   "name": "软件质量指标任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "为 Microsoft 遥测收集软件质量指标和可靠性数据。禁用以提高隐私。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.mare-backup",
+   "name": "MAR（恶意软件删除）备份任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "备份 Microsoft 辅助恢复数据。禁用以减少后台系统活动。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.startup-app",
+   "name": "启动应用任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "跟踪和监视启动应用程序以进行遥测和诊断。禁用以减少遥测。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.maps-update",
+   "name": "地图更新任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "为 Windows 地图应用更新离线地图数据。如果您不使用地图应用，则禁用以节省带宽和存储。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.autochk-proxy",
+   "name": "AutoChk 代理任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "执行磁盘检查操作并收集诊断数据。考虑保持启用以进行磁盘健康监视。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.family-safety",
+   "name": "家庭安全监视器任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "监视家庭安全设置和使用情况。如果您不使用家庭安全功能，则禁用。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.power-efficiency",
+   "name": "电源效率诊断任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "分析系统功耗并收集能效数据。禁用以减少遥测和后台分析。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.windows-ai",
+   "name": "Windows AI 任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "Windows AI 计划任务，包括 Recall 配置。禁用以防止 AI 功能在后台运行。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "task.office-actions-server",
+   "name": "Office 操作服务器任务",
+   "category": "gaming",
+   "group": "计划任务启用状态（管理员）",
+   "description": "Office AI Actions Server 计划任务。禁用以防止 Office AI 在后台运行。只改启用/禁用状态，不运行、不删除任务；实际后台活动是否停止由 Windows 决定。 仅已授权且有写权限的管理员可单项确认；不会自动提权或重启。",
+   "control": "select"
+  },
+  {
+   "id": "start.menu-all-apps-layout",
+   "name": "开始菜单应用列表布局",
+   "category": "startmenu",
+   "group": "布局与区块",
+   "description": "只保存类别、网格或列表的布局偏好，不改变已安装应用。当前开始菜单须支持相应布局。 仅核对当前账户的存储，不代表已出现桌面效果。",
+   "control": "select"
+  },
+  {
+   "id": "start.menu-size-compat",
+   "name": "开始菜单大小",
+   "category": "startmenu",
+   "group": "布局与区块",
+   "description": "保存自动、小或大的旧版兼容值，不调整显示缩放。Windows 可以忽略不适用于当前布局的档。 仅核对当前账户的存储，不代表已出现桌面效果。",
+   "control": "select"
+  },
+  {
+   "id": "start.pinned-section",
+   "name": "在开始菜单显示固定区",
+   "category": "startmenu",
+   "group": "布局与区块",
+   "description": "仅改变固定区可见性，不取消固定其中的应用。 仅核对当前账户的存储，不代表已出现桌面效果。",
+   "control": "toggle"
+  },
+  {
+   "id": "start.recent-section",
+   "name": "在开始菜单显示近期内容区",
+   "category": "startmenu",
+   "group": "布局与区块",
+   "description": "仅改变区域可见性，不清除历史或更改历史记录权限。 仅核对当前账户的存储，不代表已出现桌面效果。",
+   "control": "toggle"
+  },
+  {
+   "id": "start.all-apps-section",
+   "name": "在开始菜单显示全部应用区",
+   "category": "startmenu",
+   "group": "布局与区块",
+   "description": "仅改变全部应用区域的可见性，不卸载、禁用或隐藏任何单个应用。 仅核对当前账户的存储，不代表已出现桌面效果。",
+   "control": "toggle"
+  },
+  {
+   "id": "start.user-info",
+   "name": "在开始菜单显示账户信息",
+   "category": "startmenu",
+   "group": "布局与区块",
+   "description": "只改变开始菜单账户信息的显示，不改变账号、登录或身份验证。 仅核对当前账户的存储，不代表已出现桌面效果。",
+   "control": "select"
+  },
+  {
+   "id": "start.suggested-content",
+   "name": "开始菜单建议内容旧版偏好",
+   "category": "startmenu",
+   "group": "推荐内容",
+   "description": "只控制旧版的特定内容建议项，不关闭其他推荐，不删除历史或应用。 仅核对当前账户的存储，不代表已出现桌面效果。",
+   "control": "toggle"
+  },
+  {
+   "id": "taskbar.acrylic-opacity",
+   "name": "任务栏背景不透明度旧版偏好",
+   "category": "taskbar",
+   "group": "外观",
+   "description": "存储 Windows 旧值。它不等同于系统总透明度开关，任务栏可能不采用此值。 仅核对当前账户的存储，不代表已出现桌面效果。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.maximized-default",
+   "name": "兼容窗口默认最大化",
+   "category": "explorer",
+   "group": "窗口表现",
+   "description": "只改 Windows 当前账户的默认窗口偏好，不调整现有窗口，也不保证每个应用遵从。 仅核对当前账户的存储，不代表已出现桌面效果。",
+   "control": "toggle"
+  },
+  {
+   "id": "alerts.dst-adjustment-tip",
+   "name": "夏令时变更提示旧版偏好",
+   "category": "notifications",
+   "group": "系统普通提醒",
+   "description": "仅设置旧版的普通提醒，不改时间、时区或自动夏令时调整。 仅核对当前账户的存储，不代表已出现桌面效果。",
+   "control": "toggle"
+  },
+  {
+   "id": "login.legacy-startup-delay",
+   "name": "登录后启动应用的延迟偏好",
+   "category": "gaming",
+   "group": "启动兼容偏好",
+   "description": "只存储旧的普通登录启动延迟值。不启动应用、不选入启动项，也不保证登录加速。 只核对当前账户的存储，未核验桌面效果。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.classic-file-search-scope",
+   "name": "经典文件搜索的搜索范围偏好",
+   "category": "explorer",
+   "group": "搜索兼容偏好",
+   "description": "只切换 0.52 的经典资源管理器搜索范围旧偏好，不发起查询、不改变搜索索引或文件权限、不读取或传输文件。 只核对当前账户的存储，未核验桌面效果。",
+   "control": "select"
+  },
+  {
+   "id": "desktop.legacy-visual-effects-mode",
+   "name": "Windows 视觉效果模式旧版偏好",
+   "category": "theme",
+   "group": "显示兼容偏好",
+   "description": "只改旧模式编号，不逐项改写动画、辅助功能或显示设置；可能不改变当前视觉表现。 只核对当前账户的存储，未核验桌面效果。",
+   "control": "select"
+  },
+  {
+   "id": "taskbar.end-task-menu",
+   "name": "在任务栏右键显示「结束任务」",
+   "category": "taskbar",
+   "group": "右键菜单",
+   "description": "只调整右键菜单入口，不结束进程或打开开发者模式。限提供该选项的较新 Windows 11。 本项只验证存储读回，未验证当前桌面是否采用。",
+   "control": "toggle"
+  },
+  {
+   "id": "taskbar.notification-bell",
+   "name": "显示任务栏通知铃",
+   "category": "taskbar",
+   "group": "系统托盘",
+   "description": "只调整铃铛图标偏好，不关闭通知或勿扰提示。限提供该功能的 Windows 11。 本项只验证存储读回，未验证当前桌面是否采用。",
+   "control": "toggle"
+  },
+  {
+   "id": "taskbar.thumbnail-hover-delay",
+   "name": "任务栏缩略图的悬停延迟偏好",
+   "category": "taskbar",
+   "group": "缩略图",
+   "description": "仅任务栏缩略图悬停值。不改全局鼠标设置。Windows 可以采用自己的最短时长。 本项只验证存储读回，未验证当前桌面是否采用。",
+   "control": "select"
+  },
+  {
+   "id": "gaming.gamebar-onboarding",
+   "name": "Game Bar 首次提示偏好",
+   "category": "gaming",
+   "group": "游戏覆盖层",
+   "description": "不启动 Game Bar、不改变录制或游戏栏启停。交由 Game Bar 决定会移除显式选项。 本项只验证存储读回，未验证当前桌面是否采用。",
+   "control": "select"
+  },
+  {
+   "id": "desktop.wallpaper-import-quality",
+   "name": "新壁纸导入质量偏好",
+   "category": "theme",
+   "group": "桌面外观",
+   "description": "只改之后导入壁纸使用的兼容值，不会重新导入、覆盖壁纸或改变当前图片。 本项只验证存储读回，未验证当前桌面是否采用。",
+   "control": "select"
+  },
+  {
+   "id": "privacy.share-app-suggestions",
+   "name": "Windows 分享面板的应用推荐",
+   "category": "privacy",
+   "group": "推荐内容",
+   "description": "只改分享面板的应用推荐，不关闭分享，不安装或删除应用。 本项只验证存储读回，未验证当前桌面是否采用。",
+   "control": "toggle"
+  },
+  {
+   "id": "desktop.lock-screen-extra-content",
+   "name": "锁屏的趣闻和提示",
+   "category": "theme",
+   "group": "锁屏",
+   "description": "只调整锁屏的趣闻和提示，不改锁屏通知、身份验证或背景。Windows 可能因背景模式而忽略。 本项只验证存储读回，未验证当前桌面是否采用。",
+   "control": "toggle"
+  },
+  {
+   "id": "alerts.startup-app-tip",
+   "name": "新增启动应用的普通提醒",
+   "category": "notifications",
+   "group": "系统普通提醒",
+   "description": "只改新增启动应用的普通通知来源，不切换启动应用或安全提醒。Windows 必须已提供该来源。 本项只验证存储读回，未验证当前桌面是否采用。",
+   "control": "toggle"
+  },
+  {
+   "id": "explorer.compact-spacing",
+   "name": "文件资源管理器使用紧凑行距",
+   "category": "explorer",
+   "group": "文件列表",
+   "description": "仅改变 Windows 文件列表行距，不移动或编辑文件，也不替换 MaxTool 界面。 本项只验证存储读回，未验证当前桌面是否采用。",
+   "control": "toggle"
+  },
+  {
+   "id": "explorer.cloud-availability-icons",
+   "name": "资源管理器导航栏显示可用状态图标",
+   "category": "explorer",
+   "group": "导航栏",
+   "description": "不请求上传或下载；只改资源管理器导航栏的云可用状态显示偏好。 本项只验证存储读回，未验证当前桌面是否采用。",
+   "control": "toggle"
+  },
+  {
+   "id": "explorer.translucent-selection",
+   "name": "在文件列表中使用半透明选框",
+   "category": "explorer",
+   "group": "窗口表现",
+   "description": "写入当前 Windows 账户的选框外观偏好，不移动或修改文件。界面可能要在重新登录后更新。",
+   "control": "toggle"
+  },
+  {
+   "id": "desktop.icon-label-shadow",
+   "name": "桌面图标文字阴影",
+   "category": "theme",
+   "group": "桌面外观",
+   "description": "写入 Windows 桌面图标文字的阴影偏好，不影响 MaxTool 皮肤或应用窗口阴影。",
+   "control": "toggle"
+  },
+  {
+   "id": "taskbar.animations",
+   "name": "Windows 任务栏动画",
+   "category": "taskbar",
+   "group": "系统导航",
+   "description": "写入任务栏动画的用户偏好，Windows 版本和系统动效总开关决定显示效果。",
+   "control": "toggle"
+  },
+  {
+   "id": "taskbar.peek-desktop",
+   "name": "启用速览",
+   "category": "taskbar",
+   "group": "系统导航",
+   "description": "允许在悬停在“显示桌面”按钮上时偷看桌面；沿用 0.52 的同一用户偏好，Windows 11 实际显示效果待真机验证。",
+   "control": "toggle"
+  },
+  {
+   "id": "taskbar.cache-thumbnails",
+   "name": "保存任务栏缩略图预览",
+   "category": "taskbar",
+   "group": "系统导航",
+   "description": "保存任务栏窗口的缩略图预览以加快显示速度；沿用 0.52 的同一用户偏好，不会生成或删除缓存文件，实际显示效果待真机验证。",
+   "control": "toggle"
+  },
+  {
+   "id": "start.track-local-apps",
+   "name": "让 Windows 记录应用启动以提供常用项",
+   "category": "startmenu",
+   "group": "系统导航",
+   "description": "控制 Windows 跟踪本账户的应用启动以提供常用项建议。不会读取、上传或清空应用历史。",
+   "control": "toggle"
+  },
+  {
+   "id": "accessibility.feedback-activation-sound",
+   "name": "辅助功能开关的声音反馈",
+   "category": "notifications",
+   "group": "辅助功能反馈",
+   "description": "仅更改 26300 上当前用户的声音反馈偏好，不开启、关闭或改动辅助功能快捷键。读回的是设置值，不代表已听到提示。",
+   "control": "toggle"
+  },
+  {
+   "id": "accessibility.narrator-audio-ducking",
+   "name": "讲述人朗读时降低其他应用音量",
+   "category": "notifications",
+   "group": "辅助功能反馈",
+   "description": "只保存 26300 上当前用户的讲述人压低背景音偏好，不启动讲述人，也不直接更改应用音量。读回保存值，不验证实际音量变化。",
+   "control": "toggle"
+  },
+  {
+   "id": "accessibility.feedback-warning",
+   "name": "辅助功能快捷操作的警告反馈",
+   "category": "notifications",
+   "group": "辅助功能反馈",
+   "description": "仅更改 26300 上当前用户的警告反馈偏好，不改快捷键或辅助功能开启状态。关闭前请确认你不依赖此提示。",
+   "control": "toggle"
+  },
+  {
+   "id": "alerts.pane-suggestions",
+   "name": "在通知中心显示建议",
+   "category": "notifications",
+   "group": "提醒与设备",
+   "description": "在操作中心和通知中心显示建议；沿用 0.52 的同一用户偏好，不改应用通知、Windows 更新或安全提示，Windows 11 实际显示效果待真机验证。",
+   "control": "toggle"
+  },
+  {
+   "id": "desktop.icon.this-pc",
+   "name": "桌面显示「此电脑」",
+   "category": "theme",
+   "group": "系统桌面图标",
+   "description": "只写当前 Windows 11 账户的两个桌面图标偏好并分别核对。两处不一致时不当作关闭；可恢复各自原值或原本未设置。不管理桌面快捷方式，不重启资源管理器。",
+   "control": "select"
+  },
+  {
+   "id": "desktop.icon.recycle-bin",
+   "name": "桌面显示「回收站」",
+   "category": "theme",
+   "group": "系统桌面图标",
+   "description": "只写当前 Windows 11 账户的两个桌面图标偏好并分别核对。两处不一致时不当作关闭；可恢复各自原值或原本未设置。不管理桌面快捷方式，不重启资源管理器。",
+   "control": "select"
+  },
+  {
+   "id": "desktop.icon.users-files",
+   "name": "桌面显示「用户文件」",
+   "category": "theme",
+   "group": "系统桌面图标",
+   "description": "只写当前 Windows 11 账户的两个桌面图标偏好并分别核对。两处不一致时不当作关闭；可恢复各自原值或原本未设置。不管理桌面快捷方式，不重启资源管理器。",
+   "control": "select"
+  },
+  {
+   "id": "desktop.icon.control-panel",
+   "name": "桌面显示「控制面板」",
+   "category": "theme",
+   "group": "系统桌面图标",
+   "description": "只写当前 Windows 11 账户的两个桌面图标偏好并分别核对。两处不一致时不当作关闭；可恢复各自原值或原本未设置。不管理桌面快捷方式，不重启资源管理器。",
+   "control": "select"
+  },
+  {
+   "id": "desktop.icon.network",
+   "name": "桌面显示「网络」",
+   "category": "theme",
+   "group": "系统桌面图标",
+   "description": "只写当前 Windows 11 账户的两个桌面图标偏好并分别核对。两处不一致时不当作关闭；可恢复各自原值或原本未设置。不管理桌面快捷方式，不重启资源管理器。",
+   "control": "select"
+  },
+  {
+   "id": "start.shutdown-default",
+   "name": "关闭 Windows 对话框的默认选项",
+   "category": "startmenu",
+   "group": "系统导航",
+   "description": "仅保存该对话框显示时的预选项目，Windows 是否载入以实际界面为准。不会执行关机、重启、睡眠、注销或切换用户。",
+   "control": "select"
+  },
+  {
+   "id": "alerts.windows-tips-legacy",
+   "name": "Windows 提示旧版兼容偏好",
+   "category": "notifications",
+   "group": "提醒与设备",
+   "description": "只保存当前 Windows 11 账户的旧版提示偏好并核对其值。不控制全部通知、系统告警或 Windows 更新；不保证新版 Windows 采用旧偏好。",
+   "control": "select"
+  },
+  {
+   "id": "privacy.store-search-suggestions-legacy",
+   "name": "商店搜索建议旧版兼容偏好",
+   "category": "privacy",
+   "group": "系统建议",
+   "description": "只保存当前 Windows 11 账户的旧版搜索建议偏好并核对其值。不改 Microsoft Store 的安装、更新、网络或全局搜索策略。",
+   "control": "select"
+  },
+  {
+   "id": "notepad.classic.word-wrap",
+   "name": "经典记事本自动换行",
+   "category": "gaming",
+   "group": "应用偏好",
+   "description": "只处理 Windows 10 经典记事本已存在的用户设置，限系统构建 19041 至 19045。不改商店版记事本或文档；不会关闭或重开应用。",
+   "control": "select"
+  },
+  {
+   "id": "notepad.classic.status-bar",
+   "name": "经典记事本显示状态栏",
+   "category": "gaming",
+   "group": "应用偏好",
+   "description": "只处理 Windows 10 经典记事本已存在的用户设置，限系统构建 19041 至 19045。不同版本下自动换行可能影响状态栏可见性；不把写入成功当作界面已更新。",
+   "control": "select"
+  },
+  {
+   "id": "privacy.content-delivery-allowed",
+   "name": "内容交付",
+   "category": "privacy",
+   "group": "推荐内容",
+   "description": "只保存当前 Windows 用户的旧版内容交付偏好并核对存储读回；不安装应用、不更改更新策略，不保证系统组件已采用。",
+   "control": "toggle"
+  },
+  {
+   "id": "privacy.subscribed-content",
+   "name": "订阅内容",
+   "category": "privacy",
+   "group": "推荐内容",
+   "description": "只保存当前 Windows 用户的旧版订阅内容偏好并核对存储读回；不更改 Microsoft 账户、推送服务或推荐内容开关。",
+   "control": "toggle"
+  },
+  {
+   "id": "privacy.feature-management",
+   "name": "功能管理",
+   "category": "privacy",
+   "group": "推荐内容",
+   "description": "只保存当前 Windows 用户的旧版功能管理偏好并核对存储读回；不更改功能更新节奏或自动应用安装。",
+   "control": "toggle"
+  },
+  {
+   "id": "privacy.oem-preinstalled-apps",
+   "name": "OEM 预装应用",
+   "category": "privacy",
+   "group": "推荐内容",
+   "description": "只保存当前 Windows 用户的旧版 OEM 预装应用偏好并核对存储读回；不卸载已安装应用。",
+   "control": "toggle"
+  },
+  {
+   "id": "privacy.preinstalled-apps",
+   "name": "预装建议应用",
+   "category": "privacy",
+   "group": "推荐内容",
+   "description": "只保存当前 Windows 用户的旧版预装建议应用偏好并核对存储读回；不安装或推荐任何应用。",
+   "control": "toggle"
+  },
+  {
+   "id": "privacy.silent-installed-apps",
+   "name": "静默应用安装",
+   "category": "privacy",
+   "group": "推荐内容",
+   "description": "只保存当前 Windows 用户的旧版静默应用安装偏好并核对存储读回；不安装、不卸载、不更改商店设置。",
+   "control": "toggle"
+  },
+  {
+   "id": "privacy.account-notifications",
+   "name": "设置应用通知",
+   "category": "notifications",
+   "group": "系统普通提醒",
+   "description": "只保存当前 Windows 用户的旧版设置应用通知偏好并核对存储读回；不更改 Microsoft 账户或系统通知总开关。",
+   "control": "toggle"
+  },
+  {
+   "id": "privacy.narrator-scripting",
+   "name": "讲述人脚本支持",
+   "category": "notifications",
+   "group": "辅助功能反馈",
+   "description": "只保存当前 Windows 用户的旧版讲述人脚本偏好并核对存储读回；不启动讲述人、不更改辅助功能开关。",
+   "control": "toggle"
+  },
+  {
+   "id": "notifications.critical-toast-above-lock",
+   "name": "在锁屏界面显示提醒和 VoIP 来电",
+   "category": "notifications",
+   "group": "系统通知",
+   "description": "只保存当前 Windows 用户的旧版锁屏重要提醒偏好并核对存储读回；不更改通知总开关、锁屏策略或来电行为。",
+   "control": "toggle"
+  },
+  {
+   "id": "notifications.capability-access",
+   "name": "功能访问通知",
+   "category": "notifications",
+   "group": "系统通知",
+   "description": "只保存当前 Windows 用户的旧版权限请求通知偏好并核对存储读回；不更改通知总开关或权限本身。",
+   "control": "toggle"
+  },
+  {
+   "id": "notifications.app-location-request",
+   "name": "应用请求位置时发出通知",
+   "category": "notifications",
+   "group": "隐私通知",
+   "description": "只保存当前 Windows 用户的旧版位置请求提醒偏好并核对存储读回；不更改位置权限或系统通知开关。",
+   "control": "toggle"
+  },
+  {
+   "id": "taskbar.search-box",
+   "name": "任务栏搜索显示方式",
+   "category": "taskbar",
+   "group": "搜索",
+   "description": "保存旧版任务栏搜索显示方式（隐藏 / 仅图标 / 搜索框）并核对存储读回；不同 Windows 11 版本可能只接受部分档位。",
+   "control": "select"
+  },
+  {
+   "id": "taskbar.copilot-companion",
+   "name": "Copilot Companion 按钮",
+   "category": "taskbar",
+   "group": "任务栏按钮",
+   "description": "只保存当前 Windows 用户的旧版任务栏按钮偏好并核对存储读回；不安装或启动 Copilot，不保证按钮出现。",
+   "control": "toggle"
+  },
+  {
+   "id": "taskbar.recall-pin",
+   "name": "Recall 固定按钮",
+   "category": "taskbar",
+   "group": "任务栏按钮",
+   "description": "只保存当前 Windows 用户的旧版任务栏按钮偏好并核对存储读回；不启用或更改 Recall 功能本身。",
+   "control": "toggle"
+  },
+  {
+   "id": "taskbar.position",
+   "name": "任务栏位置",
+   "category": "taskbar",
+   "group": "位置与大小",
+   "description": "保存旧版任务栏位置偏好并核对存储读回；Windows 11 已移除任务栏位置入口，不保证桌面采用。",
+   "control": "select"
+  },
+  {
+   "id": "taskbar.size",
+   "name": "任务栏大小",
+   "category": "taskbar",
+   "group": "位置与大小",
+   "description": "保存旧版任务栏大小偏好并核对存储读回；Windows 11 可能不采用旧的小任务栏字段。",
+   "control": "select"
+  },
+  {
+   "id": "taskbar.tray-show-all",
+   "name": "始终显示所有系统托盘图标",
+   "category": "taskbar",
+   "group": "系统托盘",
+   "description": "保存旧版系统托盘自动隐藏偏好并核对存储读回；不更改单个图标的显示开关。",
+   "control": "select"
+  },
+  {
+   "id": "privacy.word-copilot",
+   "name": "Word Copilot",
+   "category": "privacy",
+   "group": "Office 隐私",
+   "description": "只保存当前 Windows 用户的旧版 Word Copilot 禁用偏好并核对存储读回；不启动 Word、不连接服务、不改文档。",
+   "control": "select"
+  },
+  {
+   "id": "privacy.excel-copilot",
+   "name": "Excel Copilot",
+   "category": "privacy",
+   "group": "Office 隐私",
+   "description": "只保存当前 Windows 用户的旧版 Excel Copilot 禁用偏好并核对存储读回；不启动 Excel、不连接服务、不改表格。",
+   "control": "select"
+  },
+  {
+   "id": "privacy.onenote-copilot",
+   "name": "OneNote Copilot",
+   "category": "privacy",
+   "group": "Office 隐私",
+   "description": "只保存当前 Windows 用户的旧版 OneNote Copilot 禁用偏好并核对存储读回；不启动 OneNote、不连接服务、不改笔记。",
+   "control": "select"
+  },
+  {
+   "id": "power.intel-gpu-power-plan.plugged",
+   "name": "Intel 显卡电源计划（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "保存当前活动电源计划的 Intel 显卡电源档位并核对读回；未检测到该电源设置时不写入。",
+   "control": "select"
+  },
+  {
+   "id": "power.intel-gpu-power-plan.battery",
+   "name": "Intel 显卡电源计划（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "保存当前活动电源计划的 Intel 显卡电源档位并核对读回；未检测到该电源设置时不写入。",
+   "control": "select"
+  },
+  {
+   "id": "power.amd-gpu-power-slider.plugged",
+   "name": "AMD 显卡电源滑块（叠加层）（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "保存当前活动电源计划的 AMD 显卡电源滑块档位并核对读回；未检测到该电源设置时不写入。",
+   "control": "select"
+  },
+  {
+   "id": "power.amd-gpu-power-slider.battery",
+   "name": "AMD 显卡电源滑块（叠加层）（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "保存当前活动电源计划的 AMD 显卡电源滑块档位并核对读回；未检测到该电源设置时不写入。",
+   "control": "select"
+  },
+  {
+   "id": "power.ati-powerplay.plugged",
+   "name": "ATI PowerPlay 设置（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "保存当前活动电源计划的 ATI PowerPlay 档位并核对读回；未检测到该电源设置时不写入。",
+   "control": "select"
+  },
+  {
+   "id": "power.ati-powerplay.battery",
+   "name": "ATI PowerPlay 设置（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "保存当前活动电源计划的 ATI PowerPlay 档位并核对读回；未检测到该电源设置时不写入。",
+   "control": "select"
+  },
+  {
+   "id": "power.switchable-gpu-preference.plugged",
+   "name": "可切换显卡 GPU 首选项（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "保存当前活动电源计划的可切换显卡性能偏好并核对读回；未检测到该电源设置时不写入。",
+   "control": "select"
+  },
+  {
+   "id": "power.switchable-gpu-preference.battery",
+   "name": "可切换显卡 GPU 首选项（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "保存当前活动电源计划的可切换显卡性能偏好并核对读回；未检测到该电源设置时不写入。",
+   "control": "select"
+  },
+  {
+   "id": "power.media-sharing-sleep.plugged",
+   "name": "共享媒体时的睡眠行为（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "保存当前活动电源计划的共享媒体睡眠行为并核对读回；未检测到该电源设置时不写入。",
+   "control": "select"
+  },
+  {
+   "id": "power.media-sharing-sleep.battery",
+   "name": "共享媒体时的睡眠行为（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "保存当前活动电源计划的共享媒体睡眠行为并核对读回；未检测到该电源设置时不写入。",
+   "control": "select"
+  },
+  {
+   "id": "gaming.webview2-search",
+   "name": "Windows 搜索中的 WebView2",
+   "category": "gaming",
+   "group": "游戏性能（管理员）",
+   "description": "允许 Windows 搜索使用 WebView2 呈现结果。启用写入已启用覆盖并移除其余覆盖值；禁用写入一组禁用覆盖。属于未公开功能存储，Windows 更新后可能变化。",
+   "control": "select"
+  },
+  {
+   "id": "gaming.svchost-split-threshold",
+   "name": "Svchost 拆分阈值",
+   "category": "gaming",
+   "group": "游戏性能（管理员）",
+   "description": "设置 Windows 何时把服务拆分为单独 svchost.exe 进程的内存阈值（KB）。只保存注册表值，不重启服务或系统。",
+   "control": "select"
+  },
+  {
+   "id": "gaming.directx-flip-model",
+   "name": "窗口化游戏优化",
+   "category": "gaming",
+   "group": "游戏图形（当前用户）",
+   "description": "在兼容游戏中启用 DirectX 翻转演示模型。只修改当前用户 DirectX 设置字符串中的对应子项。",
+   "control": "toggle"
+  },
+  {
+   "id": "gaming.nvidia-legacy-sharpening",
+   "name": "旧版 NVIDIA 锐化",
+   "category": "gaming",
+   "group": "游戏图形（管理员）",
+   "description": "为较旧 NVIDIA 驱动启用旧版图像锐化滤镜；系统未提供此注册表路径时只读。",
+   "control": "select"
+  },
+  {
+   "id": "gaming.fullscreen-optimizations",
+   "name": "全屏优化",
+   "category": "gaming",
+   "group": "游戏图形（当前用户）",
+   "description": "允许 Windows 优化全屏游戏。只保存当前用户偏好，是否生效由 Windows 与游戏决定。",
+   "control": "toggle"
+  },
+  {
+   "id": "gaming.auto-color-management",
+   "name": "自动管理应用的颜色",
+   "category": "gaming",
+   "group": "游戏图形（管理员）",
+   "description": "允许 Windows 自动管理支持此功能的显示器颜色配置文件。只枚举报告支持的显示器子键。",
+   "control": "select"
+  },
+  {
+   "id": "gaming.disable-mpo",
+   "name": "Multi-Plane Overlay (MPO)",
+   "category": "gaming",
+   "group": "游戏图形（管理员）",
+   "description": "使用 GPU 硬件合成多个显示层；禁用可修复多显示器闪烁、黑屏与卡顿。启用恢复默认，禁用写入 5。",
+   "control": "select"
+  },
+  {
+   "id": "gaming.hardware-overlays",
+   "name": "硬件叠加层",
+   "category": "gaming",
+   "group": "游戏图形（管理员）",
+   "description": "允许图形驱动使用硬件叠加表面。禁用会强制软件合成，可能破坏 Steam、Discord、RTSS 等叠加层。",
+   "control": "select"
+  },
+  {
+   "id": "gaming.mpo-min-fps",
+   "name": "MPO 最低帧速率要求",
+   "category": "gaming",
+   "group": "游戏图形（管理员）",
+   "description": "启用恢复默认，禁用写入 0。只保存注册表值，由 Windows 决定是否采用。",
+   "control": "select"
+  },
+  {
+   "id": "gaming.network-throttling",
+   "name": "网络限流",
+   "category": "gaming",
+   "group": "游戏性能（管理员）",
+   "description": "启用写入 10，禁用写入 -1（无符号 4294967295）。只保存注册表值，不核验网络吞吐。",
+   "control": "select"
+  },
+  {
+   "id": "gaming.nagle-algorithm",
+   "name": "Nagle 算法",
+   "category": "gaming",
+   "group": "游戏性能（管理员）",
+   "description": "按当前每个网络接口子键写入或删除 TcpAckFrequency 与 TCPNoDelay；接口集合变化后不会自动还原。",
+   "control": "select"
+  },
+  {
+   "id": "gaming.services-pipe-timeout",
+   "name": "优化后台服务",
+   "category": "gaming",
+   "group": "游戏性能（管理员）",
+   "description": "设置服务控制管道超时毫秒值（启用 30000、禁用 60000）。不启动、停止或重启服务。",
+   "control": "select"
+  },
+  {
+   "id": "gaming.prefetch",
+   "name": "预取功能",
+   "category": "gaming",
+   "group": "游戏性能（管理员）",
+   "description": "启用写入 3，禁用写入 0。只保存预取配置值，不清理预取文件、不重启系统。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.print-spooler",
+   "name": "打印后台处理程序服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "管理发送到打印机的打印作业。保持 Windows 默认设置，以便您需要时随时都能打印。如果您从不打印，请设置为禁用，以停止该服务在后台运行。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.compatibility-assistant",
+   "name": "程序兼容性助手服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "监视程序的兼容性问题并建议修复。禁用可防止兼容性提示并节省少量系统资源",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.error-reporting",
+   "name": "Windows 错误报告服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "收集并发送崩溃数据到 Microsoft。禁用可防止崩溃报告，减少网络流量，并在对系统影响最小的情况下提高隐私",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.geolocation",
+   "name": "地理位置服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "为应用和服务跟踪您的物理位置。禁用可提高隐私并防止位置跟踪，但应用将无法使用位置功能",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.retail-demo",
+   "name": "零售演示模式服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "在零售演示模式下控制设备活动。对于个人计算机可以安全禁用，因为它仅用于零售展示目的",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.insider",
+   "name": "Windows 预览体验服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "管理 Windows 预览体验计划功能和预览版本。如果您未参加 Windows 预览体验计划，则可以安全禁用",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.phone",
+   "name": "电话服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "管理设备上的电话状态。如果您不使用电话连接功能或从您的电脑拨打电话，则可以安全禁用",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.wallet",
+   "name": "钱包服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "为支付和 NFC 场景提供钱包功能。如果您不使用 Microsoft 钱包功能，则可以安全禁用",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.maps-broker",
+   "name": "地图服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "为应用程序提供对已下载地图的访问。设置为手动以在需要时允许地图访问，同时防止不必要的后台活动",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.fax",
+   "name": "传真服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "启用发送和接收传真。对于大多数用户来说可以安全禁用，因为在现代系统上很少使用传真功能",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.wmp-network",
+   "name": "Windows Media Player 网络共享服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "将 Windows 媒体播放器库共享给其他网络播放器和媒体设备。如果您不在网络上共享媒体，则可以安全禁用",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.mixed-reality",
+   "name": "混合现实 OpenXR 服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "在 Windows 混合现实设备上运行 OpenXR 应用程序。如果您不使用 VR 或 AR 头戴设备，则可以安全禁用",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.mobile-hotspot",
+   "name": "移动热点服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "提供与其他设备共享 Internet 连接的功能。设置为手动以在需要时保持功能可用，同时防止不必要的后台活动",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.sms-router",
+   "name": "短信路由服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "根据规则路由 SMS 消息。如果您不在您的电脑上使用 SMS 功能，则可以安全禁用",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.payments-nfc",
+   "name": "支付与 NFC 服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "管理支付和近场通信安全元件。如果您不使用 NFC 支付功能，则可以安全禁用",
+   "control": "select"
+  },
+  {
+   "id": "power.power-throttling",
+   "name": "后台电源限制（Power Throttling）",
+   "category": "power",
+   "group": "系统电源（管理员）",
+   "description": "允许 Windows 降低后台进程的 CPU 性能以节省电量",
+   "control": "select"
+  },
+  {
+   "id": "updates.metered-connection",
+   "name": "按流量计费连接自动下载更新",
+   "category": "updates",
+   "group": "更新设置（管理员）",
+   "description": "允许 Windows 在使用移动热点或数据受限的连接时下载更新",
+   "control": "select"
+  },
+  {
+   "id": "explorer.shortcut-arrow",
+   "name": "快捷方式箭头图标",
+   "category": "explorer",
+   "group": "文件资源管理器（管理员）",
+   "description": "控制桌面快捷方式图标上的小箭头叠加层",
+   "control": "select"
+  },
+  {
+   "id": "explorer.icon-cache-size",
+   "name": "图标缓存大小",
+   "category": "explorer",
+   "group": "文件资源管理器（管理员）",
+   "description": "设置资源管理器缓存图标的最大数量，以便在浏览包含大量文件的文件夹时较少从磁盘重新加载图标",
+   "control": "select"
+  },
+  {
+   "id": "explorer.long-file-paths",
+   "name": "长文件路径支持",
+   "category": "explorer",
+   "group": "文件资源管理器（管理员）",
+   "description": "启用对最多 32,767 个字符的文件路径的支持，而不是传统的 260 个字符限制",
+   "control": "select"
+  },
+  {
+   "id": "context-menu.block-ask-copilot",
+   "name": "右键菜单：Ask Copilot",
+   "category": "contextmenu",
+   "group": "菜单表现（管理员）",
+   "description": "在文件资源管理器中右键单击文件时显示 Copilot 应用添加的“询问 Copilot”选项",
+   "control": "select"
+  },
+  {
+   "id": "context-menu.block-windows-terminal",
+   "name": "右键菜单：Windows Terminal",
+   "category": "contextmenu",
+   "group": "菜单表现（管理员）",
+   "description": "在文件资源管理器中右键单击文件夹和背景时显示 Windows 终端选项",
+   "control": "select"
+  },
+  {
+   "id": "devices.numlock-at-startup",
+   "name": "启动时启用 Num Lock",
+   "category": "timelang",
+   "group": "键盘与鼠标（管理员）",
+   "description": "登录时开启 Num Lock 指示灯；同时写当前用户与登录屏幕默认用户的字符串值，需重新登录或重启。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.thumbnail-cache-cleanup",
+   "name": "自动清理缩略图缓存",
+   "category": "explorer",
+   "group": "文件资源管理器（管理员）",
+   "description": "允许 Windows 在自动磁盘维护期间清理缩略图缓存；同时处理 64 位与 32 位两个注册表视图。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.thispc-folder-desktop",
+   "name": "在此电脑中显示桌面",
+   "category": "explorer",
+   "group": "此电脑文件夹（管理员）",
+   "description": "在文件资源管理器的此电脑中显示桌面节点；同时处理 64 位与 32 位两个注册表视图。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.thispc-folder-documents",
+   "name": "在此电脑中显示文档",
+   "category": "explorer",
+   "group": "此电脑文件夹（管理员）",
+   "description": "在此电脑中显示文档节点；不改同步、重定向或实际文件位置。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.thispc-folder-downloads",
+   "name": "在此电脑中显示下载",
+   "category": "explorer",
+   "group": "此电脑文件夹（管理员）",
+   "description": "在此电脑中显示下载节点；不改浏览器下载目录。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.thispc-folder-music",
+   "name": "在此电脑中显示音乐",
+   "category": "explorer",
+   "group": "此电脑文件夹（管理员）",
+   "description": "在此电脑中显示音乐节点；不影响快速访问固定。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.thispc-folder-pictures",
+   "name": "在此电脑中显示图片",
+   "category": "explorer",
+   "group": "此电脑文件夹（管理员）",
+   "description": "在此电脑中显示图片节点；不改图片同步或实际目录。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.thispc-folder-videos",
+   "name": "在此电脑中显示视频",
+   "category": "explorer",
+   "group": "此电脑文件夹（管理员）",
+   "description": "在此电脑中显示视频节点；不改实际视频目录。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.duplicate-removable-drives",
+   "name": "在导航窗格额外显示可移动驱动器",
+   "category": "explorer",
+   "group": "文件资源管理器（管理员）",
+   "description": "除在此电脑下显示外，在导航窗格把可移动驱动器作为单独条目再显示一次；不改设备或挂载点。",
+   "control": "select"
+  },
+  {
+   "id": "machine.power.hibernation",
+   "name": "休眠",
+   "category": "power",
+   "group": "系统电源（管理员）",
+   "description": "允许 Windows 把会话保存到磁盘并完全断电，或关闭休眠；只改整机注册表开关，不删除休眠文件，不重启系统。",
+   "control": "select"
+  },
+  {
+   "id": "machine.installer.coinstallers",
+   "name": "驱动程序协同安装程序",
+   "category": "updates",
+   "group": "更新设置（管理员）",
+   "description": "允许或阻止硬件厂商在安装驱动时附带安装配套软件；只改整机注册表值，不卸载已安装的厂商软件。",
+   "control": "select"
+  },
+  {
+   "id": "machine.account.netplwiz-autologin",
+   "name": "在用户账户中显示自动登录选项",
+   "category": "privacy",
+   "group": "账户选项（管理员）",
+   "description": "在用户账户（netplwiz）窗口显示经典自动登录复选框的兼容值；不收集或保存密码，不改账户实际登录方式。",
+   "control": "select"
+  },
+  {
+   "id": "explorer.3d-objects",
+   "name": "在此电脑中显示 3D 对象",
+   "category": "explorer",
+   "group": "此电脑文件夹（管理员）",
+   "description": "在“此电脑”中显示 3D 对象节点；显示时确保键存在并保留已有内容，隐藏时删除 64/32 位两个视图中的键并先记录原值。",
+   "control": "select"
+  },
+  {
+   "id": "desktop.dwm-composition",
+   "name": "桌面窗口管理器视觉效果",
+   "category": "theme",
+   "group": "桌面外观",
+   "description": "启用由桌面窗口管理器管理的视觉效果；禁用可能帮助较旧硬件，但会关闭 Aero 等效果。只保存当前用户存储值。",
+   "control": "select"
+  },
+  {
+   "id": "taskbar.copilot-button",
+   "name": "Copilot 预览按钮",
+   "category": "taskbar",
+   "group": "任务栏按钮",
+   "description": "显示或隐藏任务栏上的 Copilot 预览按钮；只保存当前用户偏好，Windows 更新后可能不再提供该按钮。",
+   "control": "select"
+  },
+  {
+   "id": "taskbar.copilot-pwa-pin",
+   "name": "Copilot PWA 固定",
+   "category": "taskbar",
+   "group": "任务栏按钮",
+   "description": "显示或隐藏任务栏上的 Copilot PWA 固定入口；只保存当前用户偏好，实际显示由 Windows 决定。",
+   "control": "select"
+  },
+  {
+   "id": "taskbar.small-icons",
+   "name": "任务栏使用小图标",
+   "category": "taskbar",
+   "group": "位置与大小",
+   "description": "使用较小图标降低任务栏高度；只保存当前用户偏好，资源管理器刷新后生效。",
+   "control": "toggle"
+  },
+  {
+   "id": "privacy.preinstalled-apps-history",
+   "name": "预装应用历史跟踪",
+   "category": "privacy",
+   "group": "推荐内容",
+   "description": "禁用对预装应用是否曾被启用的历史跟踪；只保存当前用户偏好，不卸载预装应用。",
+   "control": "select"
+  },
+  {
+   "id": "privacy.timeline-suggestions",
+   "name": "时间线建议",
+   "category": "privacy",
+   "group": "推荐内容",
+   "description": "关闭 Windows 10 时间线活动中的建议内容；只保存当前用户偏好，不改活动历史开关。",
+   "control": "select"
+  },
+  {
+   "id": "privacy.copilot-availability",
+   "name": "Copilot 可用性",
+   "category": "privacy",
+   "group": "隐私管理",
+   "description": "将 Copilot 在 Windows 中设为不可用（写 0）；只保存当前用户存储值，实际功能可用性由 Windows 决定。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.smart-card",
+   "name": "智能卡服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "为安全身份验证启用智能卡读卡器功能；一个开关同步保存 SCardSvr、ScDeviceEnum、SCPolicySvc 三个服务的启动类型并逐个读回，不启停服务。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.parental-controls",
+   "name": "家长控制服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "启用家长控制和家庭安全功能；只保存服务启动类型并读回，不启停服务。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.spot-verifier",
+   "name": "Spot Verifier 服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "验证潜在的文件系统损坏；只保存服务启动类型并读回，不启停服务。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.remote-access-manager",
+   "name": "远程访问连接管理器服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "管理 VPN 和拨号连接；只保存服务启动类型并读回，不启停服务。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.remote-access-auto",
+   "name": "远程访问自动连接管理器服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "当程序引用远程资源时自动连接到远程网络；只保存服务启动类型并读回，不启停服务。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.remote-desktop-configuration",
+   "name": "远程桌面配置服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "管理远程桌面服务和相关配置；只保存服务启动类型并读回，不启停服务。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.remote-desktop-port-redirector",
+   "name": "远程桌面服务用户模式端口重定向器启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "允许为远程桌面连接重定向本地设备；只保存服务启动类型并读回，不启停服务。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.xbox-game-save",
+   "name": "Xbox Live 游戏保存服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "将游戏存档同步到 Xbox Live 云；只保存服务启动类型并读回，不启停服务。",
+   "control": "select"
+  },
+  {
+   "id": "machine.service.biometric",
+   "name": "Windows 生物识别服务启动类型",
+   "category": "gaming",
+   "group": "Windows 服务启动类型（管理员）",
+   "description": "通过 Windows Hello 启用指纹和面部识别登录；只保存服务启动类型并读回，不启停服务。",
+   "control": "select"
+  },
+  {
+   "id": "power.javascript-timer.plugged",
+   "name": "JavaScript 计时器频率（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "保存当前活动电源计划的 JavaScript 计时器频率并核对读回；Windows 11 已移除 Internet Explorer 桌面组件时该项不可用。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.javascript-timer.battery",
+   "name": "JavaScript 计时器频率（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "保存当前活动电源计划的 JavaScript 计时器频率并核对读回；Windows 11 已移除 Internet Explorer 桌面组件时该项不可用。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.system-cooling.plugged",
+   "name": "系统散热方式（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "保存当前活动电源计划的系统散热方式（被动/主动）并核对读回；不改风扇曲线或硬件保护策略。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.system-cooling.battery",
+   "name": "系统散热方式（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "保存当前活动电源计划的系统散热方式（被动/主动）并核对读回；不改风扇曲线或硬件保护策略。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.video-playback.plugged",
+   "name": "播放视频时的电源策略（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "保存当前活动电源计划的播放视频策略（优化视频质量/平衡/优化节能）并核对读回。",
+   "control": "select"
+  },
+  {
+   "id": "power.video-playback.battery",
+   "name": "播放视频时的电源策略（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "保存当前活动电源计划的播放视频策略（优化视频质量/平衡/优化节能）并核对读回。",
+   "control": "select"
+  },
+  {
+   "id": "power.critical-battery-notification.plugged",
+   "name": "低电池电量通知（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "保存当前活动电源计划的关键低电量通知开关并核对读回；不修改电量阈值。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.critical-battery-notification.battery",
+   "name": "低电池电量通知（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "保存当前活动电源计划的关键低电量通知开关并核对读回；不修改电量阈值。",
+   "control": "toggle"
+  },
+  {
+   "id": "power.critical-battery-action.plugged",
+   "name": "关键级别电池操作（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "保存当前活动电源计划的关键电量触发动作（不操作/睡眠/休眠/关机）并核对读回；不会主动触发该动作。",
+   "control": "select"
+  },
+  {
+   "id": "power.critical-battery-action.battery",
+   "name": "关键级别电池操作（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "保存当前活动电源计划的关键电量触发动作（不操作/睡眠/休眠/关机）并核对读回；不会主动触发该动作。",
+   "control": "select"
+  },
+  {
+   "id": "power.low-battery-action.plugged",
+   "name": "低电量操作（插电）",
+   "category": "power",
+   "group": "插电使用时",
+   "description": "保存当前活动电源计划的低电量触发动作（不操作/睡眠/休眠/关机）并核对读回；不会主动触发该动作。",
+   "control": "select"
+  },
+  {
+   "id": "power.low-battery-action.battery",
+   "name": "低电量操作（电池）",
+   "category": "power",
+   "group": "电池供电时",
+   "description": "保存当前活动电源计划的低电量触发动作（不操作/睡眠/休眠/关机）并核对读回；不会主动触发该动作。",
+   "control": "select"
+  },
+  {
+   "id": "privacy.ads-promotional-master",
+   "name": "广告、建议和促销内容",
+   "category": "privacy",
+   "group": "内容交付和广告",
+   "description": "保持 0.52 的总开关私存值（0 允许 / 1 拒绝 / 2 自定义）；实际广告与建议分别由下方内容交付等各项控制，本项只保存旧入口的模式记录。",
+   "control": "select"
+  }
+ ]
+}
